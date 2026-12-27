@@ -1,0 +1,40 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check the project overview and local Markdown links
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          from urllib.parse import unquote, urlsplit
+
+          root = Path.cwd()
+          readme = Path("README.md").read_text(encoding="utf-8")
+          if not readme.startswith("# Synaplicity\n") or not readme.partition("\n")[2].strip():
+              raise SystemExit("README.md needs a Synaplicity heading and project overview")
+          errors = []
+          for doc in root.rglob("*.md"):
+              content = doc.read_text(encoding="utf-8")
+              if re.search(r"^(<<<<<<< |>>>>>>> )", content, re.M):
+                  errors.append(f"{doc.name} contains a merge conflict")
+              for href in re.findall(r"\]\(([^)\s]+)\)", content):
+                  url = urlsplit(href)
+                  if url.scheme or url.netloc or not url.path:
+                      continue
+                  target = (doc.parent / unquote(url.path)).resolve()
+                  if not target.is_relative_to(root) or not target.exists():
+                      errors.append(f"{doc.relative_to(root)} links to missing path {href}")
+          if errors:
+              raise SystemExit("\n".join(errors))
+          PY
