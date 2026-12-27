@@ -42,7 +42,9 @@ Count distinct source roots when tracing an argument. Keep the intermediate docu
 
 For a long session, index by path, disclosure and reverse reference. Retrieve only the requested interval and the dependencies needed to explain it. Compare a rebuilt view with one using checkpoints. Key any cache by revision, permitted audience, cutoff, assumptions and rule version. Rebuild after a correction or an access change. A summary cannot be the sole copy of its sources.
 
-## What to implement first
+## Implementation checks
+
+The [local history](history.md) implements the first check. The reader tests compare reverse traversal with full recomputation. The incident exercise remains a proposal.
 
 1. Store the [witness example](witness.md) and reproduce its results after reload. A new justification must cite both sides of a comparison.
 2. Add a reverse index and compare [impact](queries.md) with full recomputation on every small case. Mark conclusions with no applicable rule for review.
