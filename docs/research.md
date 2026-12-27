@@ -58,3 +58,19 @@ A source reference explains where a value came from. A justification explains wh
 [Driscoll and colleagues](https://www.cs.cmu.edu/~sleator/papers/Persistence.htm) describe preserving access to earlier versions of data structures. Test a shared prefix against copying a small log. Version access alone says nothing about surviving a process failure. A separate restart test must recover every committed revision.
 
 The next comparison is deliberately modest. Implement [impact](queries.md) twice, once by recomputing the full allowed view and once using a reverse index. Reject the optimization if the answers or their explanations differ. Benchmark the number of visited records alongside elapsed time. Defer learned retrieval until it beats an explicit list on an unseen example.
+
+## Could a better memory make the evidence worse?
+
+The [early research log](https://github.com/vlad-ko/unspoken-geometry/issues/2) asks whether a connection that we use often should become easier to recall. Consider the briefing. Repeatedly opening it might put it first in a search. It still traces to the same interview.
+
+Keep the justification graph fixed for this comparison. Give a retrieval method access only to records visible at the cutoff. Save its ranking separately. Test the following ideas one at a time.
+
+| Precedent | Experiment | Control |
+| --- | --- | --- |
+| Chen, Petrovic and Clark, [SemMemDB](https://dsr.cise.ufl.edu/wp-content/uploads/2015/09/SemMemDB-In-Database-Knowledge-Activation.pdf) | Use ordinary relations to spread activation from the selected term through two rounds of references. Save which edges received weight. | Look up the cited sources directly. The two-round limit is our choice. |
+| [HippoRAG](https://proceedings.neurips.cc/paper_files/paper/2024/hash/6ddc001d07ca4f319af96a3024f6dbd1-Abstract-Conference.html) | Seed Personalized PageRank from the same query on a hand-checked graph. This isolates the ranking step from model extraction. | Compare with direct neighbors and the same number of returned passages. |
+| [Data-driven particles](https://blue-c.ethz.ch/publications/spie04.pdf) and [active memory models](https://doi.org/10.1103/PhysRevX.13.041043) | Have an application map a cue to a temporary force. Test a spatial ranking separately from the animation. | Turn off the drawing and change the layout seed. Check whether the same source is still retrieved. The physical model supplies an analogy only. |
+
+Before testing, have a reviewer identify relevant passages on unseen fixtures. Keep those judgments out of the inputs. Compare how many of the first five results are relevant, which relevant passages were missed and how often a derivative crowds out an independent source. Test again after ten visits to the briefing. The ordering may change. The support sets, the number of distinct origins and the answer to the witness exercise must stay fixed.
+
+A change that helps only when the picture is visible belongs in the application. If a retrieval rule helps across both a case and a conversation, expose it as an optional policy with a version. It must be possible to replay the same question with that policy disabled.
