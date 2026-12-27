@@ -1,0 +1,19 @@
+# Contributing to Synaplicity
+
+Start with a claim that could lose a reason. Describe the smallest change that would make it questionable. Show one conclusion that survives the same change. The [witness exercise](docs/witness.md) is an example.
+
+Use invented records. Keep case files, personal notes and credentials out of commits and issues. For a new rule, give its inputs, time units, scope and version. Include an earlier view and one incompatible set of assumptions. Reproduce the answer after replay. A result that still needs a person to interpret it can say so.
+
+## Writing a procedure
+
+Explain the consequence first. “Changing the clock moves every frame in this interval.” Then state where to run the example and what the reader will see. If the result can be mistaken for something else, put the distinction next to it.
+
+> The adjusted time is 20:58. If the comparison still says “same” after the interview is set aside, check the premises of the comparison. It needs both times.
+
+Use the verb that describes the operation. “Set aside” preserves the record. “Delete” would promise something else. Keep jokes out of diagnostics. Label a proposal before showing its syntax. Use uncertainty when the evidence warrants it, and give a direct instruction when the action is known.
+
+The [FreeBSD 11.0 Handbook, section 17.2](https://docs-archive.freebsd.org/doc/11.0-RELEASE/usr/local/share/doc/freebsd/en_US.ISO8859-1/books/handbook/disks-adding.html) works through one device by name. Follow one record in the same way. See also chapter 14 of the [archived Documentation Project Primer](https://archive.freebsd.org/old-docs/en_US.ISO8859-1/books/fdp-primer/book.pdf).
+
+## Before opening a draft
+
+Run each documented example from the stated revision. Compare the output with the page. Check relative links in the rendered Markdown. Cite the section of a paper that informed the design and give a case where the idea would fail. Keep domain rules in the example. Another application must be able to omit it.
