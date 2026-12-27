@@ -1,0 +1,50 @@
+# Supplying a view
+
+The query reader takes a synchronous function. Given a dataset ID, path and cutoff, it returns one pinned view or null. The [example catalog](../examples/catalog.mjs) supplies frozen arrays. A storage adapter can instead read the records from a versioned log. No code in the query reader imports the example catalog.
+
+## A minimal host
+
+```js
+import {reader} from './src/query.mjs';
+
+const records = [
+  {id:'released', kind:'claim', known:0,
+   data:{text:'The package left the warehouse.', by:'Dispatcher'}},
+  {id:'scan', kind:'source', known:2, occurred:1,
+   data:{text:'Outbound scan', by:'Door 7', supports:'released'}}
+];
+
+const run = reader((dataset, path) => {
+  if (dataset !== 'warehouse' || path !== 'main') return null;
+  return {revision:'warehouse-v1', mode:'record', unit:'minute', start:0,
+    records, rules:new Map(), allow:id => true};
+});
+console.log(run('IMPACT scan IN warehouse ON main AS OF 2').rows[0].change);
+```
+
+Expect `lost`. At minute 1 the scan has occurred, but the system has yet to learn of it. The same IMPACT request at minute 1 returns an unavailable error.
+
+## Rules for an adapter
+
+Return append-ordered rows with unique IDs. Pin a fork to the parent revision at creation, including the sequence within a timestamp. A later parent write with an identical time must stay outside the branch. Restrict the dataset in the host before returning the view. The example allowlist is an in-process filter. It offers no protection from a caller with access to the underlying data.
+
+Each row has an ID, integer disclosure `known`, optional integer `occurred`, a kind and a data object with `text` and `by`. Optional `refs` point to earlier non-claim records on this path. A claim must appear before its arguments. Claims are terminal questions in this version. Chain derived records to build longer explanations.
+
+| Input | Role |
+| --- | --- |
+| source, assumption | Supply an active input with an optional scalar `data.value`. Keep scenarios separate. |
+| derived | Require all references. With no rule, the conjunction suffices. A versioned `data.rule` receives the active input values in reference order. Return a scalar for support or null for no support. |
+| reading | Attribute a human interpretation to its author. Cite the records it uses. A changed premise flags the reading for review. |
+| claim | Collect alternatives as they arrive. A record's `data.supports` names the earlier question it can support. `data.about` attaches context only. |
+
+Use pure rules selected by the host. Give each version a distinct name. Prohibit hidden reads inside a rule. An unknown rule requires review. The engine does not parse statements for evidence.
+
+Declare `data.requires` for records whose wording reveals a source that is not a premise. If the source is hidden or unavailable, suppress the dependent record. In the camera case the question about vehicle identity mentions the interview. It must disappear with an access restriction on that interview, although withholding the interview in a permitted scenario leaves the question visible. These are deliberately different operations. Missing references are conservatively suppressed, so validate completeness at ingestion.
+
+## Cost of a question
+
+Build the permitted graph once per request. Evaluate inputs in append order and claims last. For IMPACT, follow reverse references from the withheld input. Reuse unaffected results in the second pass. Keep a full evaluation available through `reader(resolve, {fullScan:true})` and compare the two paths in tests.
+
+For a fixed number of selected fields, work and temporary space scale with visible records and references, plus the scan of the supplied snapshot, rule costs and output size. REVIEW still builds the index. Projections trim the reply. Neither projection nor a small WHERE result guarantees a small working set.
+
+Before changing memory layout, measure larger real workloads with permitted data. Try an index keyed by revision, access scope and cutoff if rebuilding dominates. If serialized results dominate, measure transport compression separately. Recheck the original answers after every optimization. There is no persistent storage backend in this package.

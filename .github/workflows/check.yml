@@ -38,3 +38,5 @@ jobs:
           if errors:
               raise SystemExit("\n".join(errors))
           PY
+      - name: Test the query reader
+        run: node --test tests/*.test.mjs
