@@ -1,49 +1,139 @@
 # Asking what would change
 
-**Design proposal.** The examples describe the interface we want to test. This repository does not ship a query server. The [witness calculation](witness.md) runs locally.
+The briefing quotes a digest. The digest quotes a witness. If the witness withdraws the statement, how many independent accounts do we have left?
 
-A reviewer selects the sentence “The times agree.” The first question is which times. The second is what remains if one of them is wrong.
+Use Node.js 24 at the repository root. The examples run on local, fictional data and need no dependencies. The query language borrows a few SQL clauses. Version 1 reads one snapshot at a time.
 
-## Look back with REVIEW
+## Follow the evidence
 
-```text
-REVIEW departure IN depot ON fast-clock AS OF 45
+```sh
+node query.mjs --pretty "REVIEW departure IN depot ON main AS OF 30"
 ```
 
-```json
-{"claim":"departure","dataset":"depot","path":"fast-clock","asOf":45}
+At 21:30 the interview is the only source for this claim. The references lead from the briefing `b1` to the digest `n1` and back to the interview `w1`. The camera record arrives at 21:45. Its earlier occurrence gives it no place in this answer.
+
+Ask for the individual comparison after the frame arrives.
+
+```sh
+node query.mjs --pretty "REVIEW agreement IN depot ON fast-clock AS OF 45"
 ```
 
-The operation name selects the handler. The two forms must resolve to the same validated request. In this example the cutoff counts minutes since 21:00 on the case date. The interview enters at minute 10. The digest and briefing arrive at 17 and 24. The frame arrives at 45. The hypothetical path starts at 45.
+The camera displays 21:02. In this scenario it runs four minutes fast. The adjusted value is 1258 minutes after midnight, or 20:58. The comparison needs the adjusted time **and** the interview. The interview gives an approximate time. Equality of the displayed minutes leaves the identity of the van open.
 
-At 30 on the original path, show the interview and its derivatives. At 45 on the scenario path, identify the four-minute offset as an assumption. Return the dataset revision, clock unit, original claim, attributed assessments, source locations and the references used by each assessment. A trace can follow only the links an author or evaluator supplied. Require a test for missing premises.
+## Set a premise aside
 
-## Look forward with IMPACT
-
-```text
-IMPACT w1 IN depot ON fast-clock AS OF 45
+```sh
+node query.mjs --pretty "IMPACT w1 IN depot ON fast-clock AS OF 45"
 ```
 
-```json
-{"record":"w1","dataset":"depot","path":"fast-clock","asOf":45}
-```
+IMPACT evaluates the same snapshot twice. For the second evaluation it withholds one record as a premise. It returns every visible row, including those that stayed the same. The original text remains available. Nothing is written.
 
-Here IMPACT means “set aside this record as a premise for this review.” It has no write effect. Run the original view and the changed view against the same pinned inputs. Return the changed reasons even if the final answer remains the same.
-
-| Item | Expected result | Reason |
+| Record | Change | Explanation |
 | --- | --- | --- |
-| Interview digest and briefing | Lose their basis for the estimate | Both trace to w1. Their texts remain available. |
-| Adjusted frame time | Still 20:58 under C4 | The frame and offset suffice. |
-| Same displayed minute as the estimate | Unsupported | The comparison has lost its second input. |
-| Support for an early exit | Survives with one fewer reason | The adjusted frame still supplies a route. |
-| Same vehicle | Unresolved throughout | No matching evidence was supplied. |
+| w1 | withheld | The query sets the interview aside. |
+| n1 and b1 | lost | The documents still exist. Their estimate traces to the interview. |
+| adjusted | unchanged | The camera and the four-minute assumption suffice. |
+| agreement | lost | The other side of the comparison is gone. |
+| departure | fewer-routes | The frame still supports an early exit. The interview no longer provides a second reason. |
+| identity | unchanged | The question remains unresolved in both views. |
+| match | review | A reader must reassess a reading that cited the interview. |
 
-Walk reverse references to find candidates. Re-evaluate each applicable group with its recorded rule version. Report the before and after reasons and whether evaluation finished. If a reading has no executable rule, flag it for its author. Traversing a reference alone never establishes that a conclusion changed.
+Run the same query on `on-time`. With a zero offset, the frame reads 21:02. Without the interview, the early exit loses its last supporting route. Losing support does not establish that the opposite happened.
 
-## Human and model clients
+## Ask for less
 
-A form, a text query and a tool call should reach the same handler. The host fixes access and resolves the revision. Reject unknown fields and out-of-scope paths. Treat quoted evidence as data. A model can propose a reading with citations. Keep the proposal distinct from the sources, including after repeated retrieval.
+```sh
+node query.mjs "SELECT id, change FROM depot ON fast-clock AS OF 45 WITHOUT w1 WHERE change = 'lost'"
+```
 
-Use the same fixtures through both interfaces. Compare normalized requests and full structured results. Check unavailable paths, hidden references, ties at the cutoff and a correction received after the fork. Test that an inaccessible record cannot affect a visible count, a suggestion or an explanation. Keep the experiment read-only until the access checks exist.
+The result contains these rows and a small envelope identifying the request and its scope.
 
-A future adapter can map this contract to [MCP tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools). Investigation-specific terms can stay in a [CASE](https://caseontology.org/ontology/intro.html) adapter. Neither integration is required for replay.
+```json
+[
+  {"id":"estimate","change":"lost"},
+  {"id":"n1","change":"lost"},
+  {"id":"b1","change":"lost"},
+  {"id":"agreement","change":"lost"}
+]
+```
+
+Omit the WHERE clause to include conclusions that kept another reason. Omit WITHOUT when reading a single view. The filter runs after evaluation and before field selection. An omitted field can still serve as a filter.
+
+## Try a conversation
+
+```sh
+node query.mjs --pretty "IMPACT staff IN booking ON main AS OF 19"
+node query.mjs "SELECT id, change FROM porch ON main AS OF 5 WITHOUT timer WHERE change = 'review'"
+```
+
+At turn 19, set the staffing report aside. Friday's closure loses its support. Monday stays closed under the scheduling rule from turn 9. Withholding the demand at turn 11 leaves both plans as they were. This is a small adaptation of [the booking study](fixtures.md).
+
+The porch query returns `qualification`. A reader used the timer to question whether Kit was awake. Removing that premise asks the reader to revisit the note. It cannot tell us what Kit intended.
+
+## Statement reference
+
+```text
+REVIEW record IN dataset ON path AS OF cutoff
+IMPACT record IN dataset ON path AS OF cutoff
+SELECT fields FROM dataset ON path AS OF cutoff
+       [WITHOUT record] [WHERE field = 'value']
+```
+
+Write one statement per call. Keywords and column names ignore case. IDs start with a lowercase ASCII letter followed by up to 39 lowercase letters, digits or hyphens. The cutoff is an inclusive integer from 0 through 999999999. Use no leading zeroes. A final semicolon is optional. The text parser accepts up to 4096 characters.
+
+- **Fields**. Use `*` or a comma-separated list of distinct names. Both views expose `id, kind, known, occurred, text, by, refs, rule`. A single view adds `state`. A comparison adds `before, after, change`.
+- **Filters**. One equality on `id` or `kind` is available in either view. Comparisons also accept `change`. Use a single-quoted identifier. There are no joins, expressions or writes.
+- **Time**. The host selects the path first. `known` determines visibility. `occurred` is the reported event time in the dataset clock, or null if unspecified. A source's value can use another unit, as the camera example does.
+- **Errors**. A bad statement or invalid object fails before execution. A hidden or missing target, denied path or premature scenario gives the same unavailable error. A valid filter with no matches returns an empty array of rows. CLI errors go to standard error with a nonzero exit code.
+
+| Dataset | Paths | Cutoff unit |
+| --- | --- | --- |
+| depot | main, fast-clock, on-time | Minutes since 21:00. Scenarios begin at 45 and exclude the later check at 90. |
+| booking | main | Turns 1–19 |
+| porch | main | Disclosures 1–5. The month-old custom becomes available at 4. |
+
+## Reading a result
+
+A reply carries `version`, the normalized `request`, the dataset `revision`, the clock `unit`, the path `mode` and `rows` in disclosure order. A hypothetical view labels its mode even if the selected fields omit the assumption. Results contain no probabilities.
+
+In a derived row, all `refs` are required together. In a claim, each reference provides a separate possible reason. `via` lists the immediate active reasons for support. Follow them to the sources before counting independent accounts. REVIEW and IMPACT also include `context`. A contextual note can help explain a claim without establishing it.
+
+| State | Meaning in this view |
+| --- | --- |
+| supported | The input is active or the stated rule has a complete supporting route. Assumptions remain labeled as such. |
+| unresolved | A claim has no available argument to evaluate. |
+| unsupported | Arguments are present but none supplies a complete reason. |
+| needs-review | A reading calls for human judgment or a rule is unavailable. |
+| withheld | This query set the record aside. |
+
+`change` compares these states and their immediate reasons. A claim can stay supported through a single route even when more distant sources change. Inspect the intermediate rows. A statement repeated in a briefing does not become another witness.
+
+## Applications and AI clients
+
+The caller passes one request to the same reader. Use `claim` for REVIEW, `record` for IMPACT, or `select` with optional `without` and `where`. The CLI also accepts a JSON object in place of the statement.
+
+```js
+import {reader} from './src/query.mjs';
+import {examples, scope} from './examples/catalog.mjs';
+import {format} from './src/language.mjs';
+
+const run = reader(scope(examples));
+const request = {
+  dataset: 'depot', path: 'fast-clock', asOf: 45,
+  select: ['id', 'change'], without: 'w1',
+  where: {field: 'change', value: 'lost'}
+};
+console.log(format(request));
+console.log(run(request).rows);
+```
+
+[The tool descriptor](../src/tool.mjs) exports JSON Schemas for a read-only client. It includes no network service, authentication or model. The host controls the revision, allowed paths, record visibility and rule registry. A request cannot grant itself additional access. Treat evidence as data. Review the [host contract](host.md) before adding an example.
+
+## Run the checks
+
+```sh
+node --test tests/*.test.mjs
+node --expose-gc examples/measure.mjs
+```
+
+The measurement script reports compact UTF-8 JSON sizes and a rough change in heap use during a query over 720 synthetic turns. A smaller reply can still require the full graph in memory. The fixture omits audio and storage overhead. Run `python3 tests/contract.py` separately with Python's `jsonschema` installed to validate the tool examples.

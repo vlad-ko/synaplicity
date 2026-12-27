@@ -1,0 +1,35 @@
+"""Optional schema check. Run from the repository root with Python jsonschema installed."""
+import json
+import subprocess
+
+from jsonschema import Draft202012Validator
+
+
+def run(*args):
+    return json.loads(subprocess.check_output(["node", *args], text=True))
+
+
+tool = run("--input-type=module", "-e",
+           "import {tool} from './src/tool.mjs'; console.log(JSON.stringify(tool))")
+for key in ("inputSchema", "outputSchema"):
+    Draft202012Validator.check_schema(tool[key])
+request = Draft202012Validator(tool["inputSchema"])
+response = Draft202012Validator(tool["outputSchema"])
+queries = [
+    "REVIEW departure IN depot ON main AS OF 30",
+    "IMPACT w1 IN depot ON fast-clock AS OF 45",
+    "REVIEW agreement IN depot ON on-time AS OF 45",
+    "IMPACT staff IN booking ON main AS OF 19",
+    "SELECT * FROM porch ON main AS OF 5",
+    "SELECT id, state FROM porch ON main AS OF 3 WHERE kind = 'reading'",
+    "SELECT id, change FROM depot ON fast-clock AS OF 45 WITHOUT w1 WHERE change = 'lost'",
+]
+for text in queries:
+    result = run("query.mjs", text)
+    request.validate(result["request"])
+    response.validate(result)
+    assert result == run("query.mjs", json.dumps(result["request"]))
+    if "select" in result["request"]:
+        assert all(list(row) == result["request"]["select"] for row in result["rows"])
+    assert not request.is_valid(dict(result["request"], role="admin"))
+print(len(queries), "query and response pairs passed")
