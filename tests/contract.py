@@ -16,6 +16,8 @@ for key in ("inputSchema", "outputSchema"):
 request = Draft202012Validator(tool["inputSchema"])
 response = Draft202012Validator(tool["outputSchema"])
 queries = [
+    "SELECT id, change FROM porch ON main AS OF 5 WITHOUT presence WHERE change <> 'unchanged'",
+    "SELECT id FROM booking ON main AS OF 8 WHERE kind <> 'source'",
     "REVIEW departure IN depot ON main AS OF 30",
     "IMPACT w1 IN depot ON fast-clock AS OF 45",
     "REVIEW agreement IN depot ON on-time AS OF 45",

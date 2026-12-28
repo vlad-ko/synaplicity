@@ -59,6 +59,24 @@ The result contains these rows and a small envelope identifying the request and 
 
 Omit the WHERE clause to include conclusions that kept another reason. Omit WITHOUT when reading a single view. The filter runs after evaluation and before field selection. An omitted field can still serve as a filter.
 
+## Leave out unaffected rows
+
+At turn 19 the vendor appears to be the only option. What depends on the buyer saying “Book Friday” at turn 2?
+
+```sh
+node query.mjs "SELECT id, change FROM booking ON main AS OF 19 WITHOUT book WHERE change <> 'unchanged'"
+```
+
+The reply includes `book` (withheld), `monday`, `closures` and `vendor` (lost). The staffing report still rules out Friday with the buyer’s crew. It stays out of this short reply. Omit WHERE to see what survived. Records keep their original order, so a claim can appear before the reasons for it.
+
+A change can also call for another look.
+
+```sh
+node query.mjs "SELECT id, before, after, change FROM porch ON main AS OF 5 WITHOUT presence WHERE change <> 'unchanged'"
+```
+
+The only reading in favor of `awake` is now withheld. The claim moves from `needs-review` to `unsupported`. Its change is `review`. No one established that Kit was asleep. A touched row also gets `review` when it still needs a reader after the omission.
+
 ## Try a conversation
 
 ```sh
@@ -76,13 +94,13 @@ The porch query returns `qualification`. A reader used the timer to question whe
 REVIEW record IN dataset ON path AS OF cutoff
 IMPACT record IN dataset ON path AS OF cutoff
 SELECT fields FROM dataset ON path AS OF cutoff
-       [WITHOUT record] [WHERE field = 'value']
+       [WITHOUT record] [WHERE field (= | <>) 'value']
 ```
 
 Write one statement per call. Keywords and column names ignore case. IDs start with a lowercase ASCII letter followed by up to 39 lowercase letters, digits or hyphens. The cutoff is an inclusive integer from 0 through 999999999. Use no leading zeroes. A final semicolon is optional. The text parser accepts up to 4096 characters.
 
 - **Fields**. Use `*` or a comma-separated list of distinct names. Both views expose `id, kind, known, occurred, text, by, refs, rule`. A single view adds `state`. A comparison adds `before, after, change`.
-- **Filters**. One equality on `id` or `kind` is available in either view. Comparisons also accept `change`. Use a single-quoted identifier. There are no joins, expressions or writes.
+- **Filters**. One comparison using `=` or `<>` (not equal) on `id` or `kind` is available in either view. Comparisons also accept `change`. Use a single-quoted identifier. There are no joins, expressions or writes.
 - **Time**. The host selects the path first. `known` determines visibility. `occurred` is the reported event time in the dataset clock, or null if unspecified. A source's value can use another unit, as the camera example does.
 - **Errors**. A bad statement or invalid object fails before execution. A hidden or missing target, denied path or premature scenario gives the same unavailable error. A valid filter with no matches returns an empty array of rows. CLI errors go to standard error with a nonzero exit code.
 
@@ -110,7 +128,7 @@ In a derived row, all `refs` are required together. In a claim, each reference p
 
 ## Applications and AI clients
 
-The caller passes one request to the same reader. Use `claim` for REVIEW, `record` for IMPACT, or `select` with optional `without` and `where`. The CLI also accepts a JSON object in place of the statement.
+The caller passes one request to the same reader. Use `claim` for REVIEW, `record` for IMPACT, or `select` with optional `without` and `where`. For `WHERE change <> 'unchanged'`, use `where: {field:'change', value:'unchanged', negate:true}`. Omit `negate` for equality. The CLI also accepts a JSON object in place of the statement.
 
 ```js
 import {reader} from './src/query.mjs';
