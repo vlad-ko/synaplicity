@@ -48,3 +48,11 @@ Build the permitted graph once per request. Evaluate inputs in append order and 
 For a fixed number of selected fields, work and temporary space scale with visible records and references, plus the scan of the supplied snapshot, rule costs and output size. REVIEW still builds the index. Projections trim the reply. Neither projection nor a small WHERE result guarantees a small working set.
 
 Before changing memory layout, measure larger real workloads with permitted data. Try an index keyed by revision, access scope and cutoff if rebuilding dominates. If serialized results dominate, measure transport compression separately. Recheck the original answers after every optimization. There is no persistent storage backend in this package.
+
+## Comparing disclosure times
+
+CHANGES resolves the host once at the upper cutoff. Return the complete permitted prefix in nondecreasing disclosure order. One revision, rule registry and visibility policy cover the entire interval. A baseline before the path start is unavailable. A late correction belongs at its disclosure time, even if it describes an earlier event.
+
+The result answers what this pinned record showed at each cutoff under the supplied access policy. A host that changes permissions or rules over time must supply an appropriate historical view before making claims about individual access. For distinct writes at the same timestamp, pin a revision to inspect an intermediate write.
+
+A derived record uses fixed, earlier inputs. Only terminal claims can gain new links. The reader evaluates each ordinary record once, collects simultaneous links, then evaluates each affected claim once per disclosure time. It skips empty ticks. A frequently updated claim can produce a large reply because each event includes its cumulative reasons and context.

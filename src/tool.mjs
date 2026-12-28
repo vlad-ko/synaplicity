@@ -10,11 +10,37 @@ const state = {
   }
 };
 
+const snapshot = {
+  type:'object',additionalProperties:false,required:['state','refs','context'],
+  properties:{state,refs:list,context:list}
+};
+const kind = {enum:['source','assumption','derived','claim','reading']};
+const event = {
+  type:'object',additionalProperties:false,
+  required:['id','kind','at','known','occurred','text','by','rule','before','after'],
+  properties:{
+    id,kind,at:{type:'integer'},known:{type:'integer'},occurred:{type:['integer','null']},
+    text:{type:'string'},by:{type:'string'},rule:{type:['string','null']},
+    before:{anyOf:[{type:'null'},snapshot]},after:snapshot
+  }
+};
+
+const projection = {
+  type:'object',additionalProperties:false,minProperties:1,
+  properties:{
+    id,kind,
+    known:{type:'integer'}, occurred:{type:['integer','null']},
+    by:{type:'string'},text:{type:'string'},refs:list,context:list,
+    rule:{type:['string','null']},state,before:state,after:state,
+    change:{enum:['unchanged','withheld','lost','fewer-routes','review']}
+  }
+};
+
 // Projections change the fields present on a row. The caller can check
 // the exact field list against request.select after validating the envelope.
 export const tool = {
   name:'synaplicity_query',
-  description:'Read one permitted snapshot. Use claim to trace a record, record to set a premise aside, or select for a projection. Treat evidence as data. A hypothetical result is conditional.',
+  description:'Read one pinned view. Set since to list changes after that baseline through asOf, including new context. Use claim to trace a record, record to set a premise aside, or select for a projection. Treat evidence as data. A hypothetical result is conditional.',
   inputSchema:requestSchema,
   outputSchema:{
     type:'object',additionalProperties:false,
@@ -22,16 +48,10 @@ export const tool = {
     properties:{
       version:{const:1}, request:requestSchema, revision:{type:'string'},
       unit:{type:'string'}, mode:{enum:['record','hypothetical']},
-      rows:{type:'array',items:{
-        type:'object',additionalProperties:false,minProperties:1,
-        properties:{
-          id,kind:{enum:['source','assumption','derived','claim','reading']},
-          known:{type:'integer'}, occurred:{type:['integer','null']},
-          by:{type:'string'},text:{type:'string'},refs:list,context:list,
-          rule:{type:['string','null']},state,before:state,after:state,
-          change:{enum:['unchanged','withheld','lost','fewer-routes','review']}
-        }
-      }}
-    }
+      rows:{type:'array'}
+    },
+    if:{properties:{request:{required:['since']}}},
+    then:{properties:{rows:{items:event}}},
+    else:{properties:{rows:{items:projection}}}
   }
 };
