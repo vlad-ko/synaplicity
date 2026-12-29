@@ -4,7 +4,7 @@ The reader and local SQLite history work today. The [open epics](https://github.
 
 ## 1. Which explanations still fit?
 
-[Epic #12](https://github.com/vlad-ko/synaplicity/issues/12) starts with [competing readings](https://github.com/vlad-ko/synaplicity/issues/24). Preserve each explanation and its citations on one history. Compare against an [independent answer key](https://github.com/vlad-ko/synaplicity/issues/15) before adding [incompatible choices](https://github.com/vlad-ko/synaplicity/issues/16) and [late corrections](https://github.com/vlad-ko/synaplicity/issues/17).
+[Epic #12](https://github.com/vlad-ko/synaplicity/issues/12) includes [the first implementation](readings.md) of [competing readings](https://github.com/vlad-ko/synaplicity/issues/24). Preserve each explanation and its citations on one history. Compare against an [independent answer key](https://github.com/vlad-ko/synaplicity/issues/15) before adding [incompatible choices](https://github.com/vlad-ko/synaplicity/issues/16) and [late corrections](https://github.com/vlad-ko/synaplicity/issues/17).
 
 ## 2. Can a person rerun what an agent did?
 

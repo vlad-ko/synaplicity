@@ -20,6 +20,28 @@ node query.mjs --pretty "REVIEW agreement IN depot ON fast-clock AS OF 45"
 
 The camera displays 21:02. In this scenario it runs four minutes fast. The adjusted value is 1258 minutes after midnight, or 20:58. The comparison needs the adjusted time **and** the interview. The interview gives an approximate time. Equality of the displayed minutes leaves the identity of the van open.
 
+## Where do the explanations differ?
+
+The release log, queue monitor and trace are visible to both reviewers. The developer suspects retries. The SRE suspects worker capacity. Which observations did they cite?
+
+~~~sh
+node query.mjs --pretty "READINGS FOR cause IN diagnosis ON main AS OF 6"
+~~~
+
+The equivalent JSON request is `{"dataset":"diagnosis","path":"main","asOf":6,"readings":"cause"}`.
+
+| Cutoff | Direct accounts | Sources cited |
+| --- | --- | --- |
+| 3 | None yet | The observations exist. No reading cites them yet. |
+| 4 | Developer | Release log, queue monitor and trace |
+| 6 | Developer and SRE | The SRE cites the queue and trace. Both accounts point to the same two records. |
+
+Follow each ID in `accounts` to its entry in `rows`. The entry contains the author, words, disclosure time and ordered `refs`. Follow those references to the evidence. Shared rows appear once. For all the facts on file, including records nobody cited, use SELECT.
+
+A `supports` relation links an offered reason to a claim. An `about` relation supplies context. Both interpretations remain `needs-review`. The order records disclosure. It implies no ranking. An empty list means this view contains no direct readings. An unavailable target or a target other than a claim produces the same unavailable error.
+
+[Why use one history?](readings.md)
+
 ## When was there enough evidence?
 
 By minute 90 the file contains a briefing, a digest and a camera frame. Which records were enough to support an early departure in the first place?
@@ -146,6 +168,7 @@ The porch query returns `qualification`. A reader used the timer to question whe
 ## Statement reference
 
 ```text
+READINGS FOR claim IN dataset ON path AS OF cutoff
 FIRST SUPPORT FOR record IN dataset ON path AS OF cutoff [WITHOUT record]
 CHANGES IN dataset ON path BETWEEN baseline AND cutoff
 REVIEW record IN dataset ON path AS OF cutoff
@@ -163,6 +186,7 @@ Write one statement per call. Keywords and column names ignore case. IDs start w
 
 | Dataset | Paths | Cutoff unit |
 | --- | --- | --- |
+| diagnosis | main | Minutes 0–6 in a separate incident review |
 | incident | main | Minutes since 10:00. Rollback starts at 5. |
 | depot | main, fast-clock, on-time | Minutes since 21:00. Scenarios begin at 45 and exclude the later check at 90. |
 | booking | main | Turns 1–19 |
@@ -186,7 +210,7 @@ In a derived row, all `refs` are required together. In a claim, each reference p
 
 ## Applications and AI clients
 
-The caller passes one request to the same reader. Use `claim` for REVIEW, `record` for IMPACT, or `select` with optional `without` and `where`. For `WHERE change <> 'unchanged'`, use `where: {field:'change', value:'unchanged', negate:true}`. Omit `negate` for equality. The CLI also accepts a JSON object in place of the statement.
+The caller passes one request to the same reader. Use `readings` for READINGS FOR, `claim` for REVIEW, `record` for IMPACT, or `select` with optional `without` and `where`. For `WHERE change <> 'unchanged'`, use `where: {field:'change', value:'unchanged', negate:true}`. Omit `negate` for equality. The CLI also accepts a JSON object in place of the statement.
 
 ```js
 import {reader} from './src/query.mjs';

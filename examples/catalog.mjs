@@ -90,6 +90,18 @@ const incident = [
     'Trace export, request 32',[],{occurred:3,supports:'timeouts'})
 ];
 
+// Both reviewers see the same facts. The citations record their reasons.
+const diagnosis = [
+  item('cause',0,'claim','What caused checkout to slow down?','Incident lead'),
+  item('flag',1,'source','The new retry policy went live.','Release log'),
+  item('queue',2,'source','The queue reached 900 jobs.','Queue monitor'),
+  item('delay',3,'source','Checkout took eight seconds.','Request trace'),
+  item('retry-load',4,'reading','More retries may have filled the queue.','Developer',
+    ['flag','queue','delay'],{about:'cause'}),
+  item('capacity',6,'reading','The queue may have reached the limit of our worker capacity.',
+    'SRE',['queue','delay'],{about:'cause'})
+];
+
 const catalog = new Map();
 function register(name,revision,unit,records,rules = new Map(),start = 0) {
   catalog.set(name,{revision,unit,records:Object.freeze(records),rules,start,
@@ -102,6 +114,7 @@ register('depot/main','depot-v2',minutes,[...depot,
 ],clocks);
 register('depot/fast-clock','depot-v2',minutes,calibrated(4),clocks,45);
 register('depot/on-time','depot-v2',minutes,calibrated(0),clocks,45);
+register('diagnosis/main','diagnosis-v1','minute',diagnosis);
 register('incident/main','incident-v1','minutes since 10:00',incident);
 register('porch/main','porch-v1','disclosure',porch);
 register('booking/main','booking-v1','turn',booking);
