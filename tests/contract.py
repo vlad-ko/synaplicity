@@ -16,6 +16,8 @@ for key in ("inputSchema", "outputSchema"):
 request = Draft202012Validator(tool["inputSchema"])
 response = Draft202012Validator(tool["outputSchema"])
 queries = [
+    "FIRST SUPPORT FOR departure IN depot ON main AS OF 90",
+    "FIRST SUPPORT FOR awake IN porch ON main AS OF 5",
     "CHANGES IN depot ON main BETWEEN 0 AND 45",
     "CHANGES IN booking ON main BETWEEN 2 AND 19",
     "CHANGES IN porch ON main BETWEEN 0 AND 1",
