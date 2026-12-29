@@ -16,6 +16,13 @@ for key in ("inputSchema", "outputSchema"):
 request = Draft202012Validator(tool["inputSchema"])
 response = Draft202012Validator(tool["outputSchema"])
 queries = [
+    "FIRST SUPPORT FOR departure IN depot ON main AS OF 90",
+    "FIRST SUPPORT FOR awake IN porch ON main AS OF 5",
+    "CHANGES IN depot ON main BETWEEN 0 AND 45",
+    "CHANGES IN booking ON main BETWEEN 2 AND 19",
+    "CHANGES IN porch ON main BETWEEN 0 AND 1",
+    "SELECT id, change FROM porch ON main AS OF 5 WITHOUT presence WHERE change <> 'unchanged'",
+    "SELECT id FROM booking ON main AS OF 8 WHERE kind <> 'source'",
     "REVIEW departure IN depot ON main AS OF 30",
     "IMPACT w1 IN depot ON fast-clock AS OF 45",
     "REVIEW agreement IN depot ON on-time AS OF 45",
@@ -29,6 +36,8 @@ for text in queries:
     request.validate(result["request"])
     response.validate(result)
     assert result == run("query.mjs", json.dumps(result["request"]))
+    if "since" in result["request"]:
+        assert not response.is_valid(dict(result, rows=[{"id": "wrong"}]))
     if "select" in result["request"]:
         assert all(list(row) == result["request"]["select"] for row in result["rows"])
     assert not request.is_valid(dict(result["request"], role="admin"))
