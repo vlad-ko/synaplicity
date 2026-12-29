@@ -20,6 +20,45 @@ node query.mjs --pretty "REVIEW agreement IN depot ON fast-clock AS OF 45"
 
 The camera displays 21:02. In this scenario it runs four minutes fast. The adjusted value is 1258 minutes after midnight, or 20:58. The comparison needs the adjusted time **and** the interview. The interview gives an approximate time. Equality of the displayed minutes leaves the identity of the van open.
 
+## When was there enough evidence?
+
+At the end of the hour the file contains a briefing, a digest and a camera frame. Which records were enough to support an early departure in the first place?
+
+```sh
+node query.mjs --pretty "FIRST SUPPORT FOR departure IN depot ON main AS OF 90"
+```
+
+The reply gives `firstAt: 10`. The interview described a departure around 20:58. The reviewer learned of it at 21:10, ten minutes into the record. Follow `departure` to `estimate` and then to the interview `w1`. The later briefing adds nothing to this proof.
+
+The JSON request is `{"dataset":"depot","path":"main","asOf":90,"firstSupport":"departure"}`. With a cutoff of 9, the claim is visible but has no supporting evidence yet. Expect `firstAt: null` and an empty list. A hidden or unknown target returns the usual unavailable error.
+
+The query includes every active route tied at the earliest available cutoff. A branch that begins at 45 can first answer at 45, even if it inherited earlier evidence. Each row lists just the active premises in `refs` and `state.via`. The context list is empty. Use REVIEW for competing explanations or CHANGES for the rest of the history.
+
+A claim about a schedule and a claim about what someone said about that schedule require different evidence. Give them separate IDs. The time a record supports an assertion cannot tell you when a person privately reached a conclusion.
+
+## When did an option close?
+
+The buyer said “Book Friday” on turn 2. At the end of that turn the Monday backup was still available. Compare that position with turn 19.
+
+```sh
+node query.mjs --pretty "CHANGES IN booking ON main BETWEEN 2 AND 19"
+```
+
+The first number sets the baseline. The reply lists changes **after** turn 2 through the end of turn 19. Look for the following rows.
+
+| Turn | Record | What changed |
+| --- | --- | --- |
+| 9 | monday | The booking, request and noon deadline now support the release of Monday. |
+| 11 | demand | The vendor asks for approval. The request adds context to the vendor claim. Its status stays unresolved. |
+| 19 | friday | The staffing report and on-site requirement rule out the buyer’s own crew on Friday. |
+| 19 | vendor | With both in-house options closed, only the vendor remains among the listed plans. |
+
+Try `CHANGES IN depot ON main BETWEEN 2 AND 45`. The frame marked 21:02 appears at minute 45, when the reviewer acquired it. The result uses the disclosure clock. It cannot tell you whether a particular person read the report.
+
+Each row has an event time `at` and the record’s original disclosure time `known`. A new record has `before: null`. A claim can reappear when someone adds a reason or a contextual note. Compare `before` and `after` for the state, references and context at that step. Records with the same timestamp arrive together. There is one update per affected claim at that time. No change produces an empty list, including an interval with equal endpoints.
+
+The equivalent JSON request is `{"dataset":"booking","path":"main","since":2,"asOf":19}`. Both endpoints must fall on the same available path, with `since <= asOf`. Use IMPACT separately to set a premise aside. See the [host contract](host.md) for the limits of replay.
+
 ## Set a premise aside
 
 ```sh
@@ -91,6 +130,8 @@ The porch query returns `qualification`. A reader used the timer to question whe
 ## Statement reference
 
 ```text
+FIRST SUPPORT FOR record IN dataset ON path AS OF cutoff
+CHANGES IN dataset ON path BETWEEN baseline AND cutoff
 REVIEW record IN dataset ON path AS OF cutoff
 IMPACT record IN dataset ON path AS OF cutoff
 SELECT fields FROM dataset ON path AS OF cutoff
