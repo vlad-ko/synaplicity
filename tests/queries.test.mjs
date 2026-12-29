@@ -170,3 +170,41 @@ test('CLI JSON and text agree, errors exit nonzero',()=>{
   assert.equal(bad.stdout,'');
   assert.ok(JSON.parse(bad.stderr).error);
 });
+
+test('setting aside the only reading changes the claim without disproving it',()=>{
+  const report = query('IMPACT presence IN porch ON main AS OF 5');
+  const claim = pick(report,'awake');
+  assert.equal(claim.before.status,'needs-review');
+  assert.equal(claim.after.status,'unsupported');
+  assert.equal(claim.change,'review');
+  assert.equal(pick(report,'tea').change,'unchanged');
+  assert.equal(pick(report,'presence').change,'withheld');
+  assert.equal(pick(report,'qualification').change,'unchanged');
+});
+
+test('a compact comparison includes the premise and every affected result',()=>{
+  const statement = "SELECT id, change FROM booking ON main AS OF 19 WITHOUT book WHERE change <> 'unchanged'";
+  const request = parse(statement.replace(" <> ","<>"));
+  assert.deepEqual(request.where,{field:'change',value:'unchanged',negate:true});
+  assert.equal(format(request),statement);
+  assert.deepEqual(query(request),query(statement));
+  assert.deepEqual(query(request).rows,[
+    {id:'vendor',change:'lost'}, {id:'book',change:'withheld'},
+    {id:'monday',change:'lost'}, {id:'closures',change:'lost'}
+  ]);
+  assert.deepEqual(query("SELECT id FROM porch ON main AS OF 5 WITHOUT presence WHERE change <> 'unchanged'").rows,
+    [{id:'awake'},{id:'presence'}]);
+});
+
+test('inequality respects scope and cutoff, even on a field omitted from the reply',()=>{
+  const scoped = reader(scope(['porch/main'],(_,id)=>id!=='light'));
+  assert.deepEqual(scoped("SELECT id FROM porch ON main AS OF 3 WHERE kind <> 'claim'").rows,
+    [{id:'ask'},{id:'okay'}]);
+  const q = "SELECT id FROM porch ON main AS OF 3 WHERE id = 'ask'";
+  assert.deepEqual(parse(q).where,{field:'id',value:'ask'});
+  for (const op of ['< >','!=','<','>','<>=']) assert.throws(()=>parse(q.replace('=',op)),SyntaxError);
+  for (const negate of [false,null,1,'true']) {
+    const req = parse(q);
+    assert.throws(()=>normalize({...req,where:{...req.where,negate}}),SyntaxError);
+  }
+});

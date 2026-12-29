@@ -20,6 +20,45 @@ node query.mjs --pretty "REVIEW agreement IN depot ON fast-clock AS OF 45"
 
 The camera displays 21:02. In this scenario it runs four minutes fast. The adjusted value is 1258 minutes after midnight, or 20:58. The comparison needs the adjusted time **and** the interview. The interview gives an approximate time. Equality of the displayed minutes leaves the identity of the van open.
 
+## When was there enough evidence?
+
+At the end of the hour the file contains a briefing, a digest and a camera frame. Which records were enough to support an early departure in the first place?
+
+```sh
+node query.mjs --pretty "FIRST SUPPORT FOR departure IN depot ON main AS OF 90"
+```
+
+The reply gives `firstAt: 10`. The interview described a departure around 20:58. The reviewer learned of it at 21:10, ten minutes into the record. Follow `departure` to `estimate` and then to the interview `w1`. The later briefing adds nothing to this proof.
+
+The JSON request is `{"dataset":"depot","path":"main","asOf":90,"firstSupport":"departure"}`. With a cutoff of 9, the claim is visible but has no supporting evidence yet. Expect `firstAt: null` and an empty list. A hidden or unknown target returns the usual unavailable error.
+
+The query includes every active route tied at the earliest available cutoff. A branch that begins at 45 can first answer at 45, even if it inherited earlier evidence. Each row lists just the active premises in `refs` and `state.via`. The context list is empty. Use REVIEW for competing explanations or CHANGES for the rest of the history.
+
+A claim about a schedule and a claim about what someone said about that schedule require different evidence. Give them separate IDs. The time a record supports an assertion cannot tell you when a person privately reached a conclusion.
+
+## When did an option close?
+
+The buyer said “Book Friday” on turn 2. At the end of that turn the Monday backup was still available. Compare that position with turn 19.
+
+```sh
+node query.mjs --pretty "CHANGES IN booking ON main BETWEEN 2 AND 19"
+```
+
+The first number sets the baseline. The reply lists changes **after** turn 2 through the end of turn 19. Look for the following rows.
+
+| Turn | Record | What changed |
+| --- | --- | --- |
+| 9 | monday | The booking, request and noon deadline now support the release of Monday. |
+| 11 | demand | The vendor asks for approval. The request adds context to the vendor claim. Its status stays unresolved. |
+| 19 | friday | The staffing report and on-site requirement rule out the buyer’s own crew on Friday. |
+| 19 | vendor | With both in-house options closed, only the vendor remains among the listed plans. |
+
+Try `CHANGES IN depot ON main BETWEEN 2 AND 45`. The frame marked 21:02 appears at minute 45, when the reviewer acquired it. The result uses the disclosure clock. It cannot tell you whether a particular person read the report.
+
+Each row has an event time `at` and the record’s original disclosure time `known`. A new record has `before: null`. A claim can reappear when someone adds a reason or a contextual note. Compare `before` and `after` for the state, references and context at that step. Records with the same timestamp arrive together. There is one update per affected claim at that time. No change produces an empty list, including an interval with equal endpoints.
+
+The equivalent JSON request is `{"dataset":"booking","path":"main","since":2,"asOf":19}`. Both endpoints must fall on the same available path, with `since <= asOf`. Use IMPACT separately to set a premise aside. See the [host contract](host.md) for the limits of replay.
+
 ## Set a premise aside
 
 ```sh
@@ -59,6 +98,24 @@ The result contains these rows and a small envelope identifying the request and 
 
 Omit the WHERE clause to include conclusions that kept another reason. Omit WITHOUT when reading a single view. The filter runs after evaluation and before field selection. An omitted field can still serve as a filter.
 
+## Leave out unaffected rows
+
+At turn 19 the vendor appears to be the only option. What depends on the buyer saying “Book Friday” at turn 2?
+
+```sh
+node query.mjs "SELECT id, change FROM booking ON main AS OF 19 WITHOUT book WHERE change <> 'unchanged'"
+```
+
+The reply includes `book` (withheld), `monday`, `closures` and `vendor` (lost). The staffing report still rules out Friday with the buyer’s crew. It stays out of this short reply. Omit WHERE to see what survived. Records keep their original order, so a claim can appear before the reasons for it.
+
+A change can also call for another look.
+
+```sh
+node query.mjs "SELECT id, before, after, change FROM porch ON main AS OF 5 WITHOUT presence WHERE change <> 'unchanged'"
+```
+
+The only reading in favor of `awake` is now withheld. The claim moves from `needs-review` to `unsupported`. Its change is `review`. No one established that Kit was asleep. A touched row also gets `review` when it still needs a reader after the omission.
+
 ## Try a conversation
 
 ```sh
@@ -73,16 +130,18 @@ The porch query returns `qualification`. A reader used the timer to question whe
 ## Statement reference
 
 ```text
+FIRST SUPPORT FOR record IN dataset ON path AS OF cutoff
+CHANGES IN dataset ON path BETWEEN baseline AND cutoff
 REVIEW record IN dataset ON path AS OF cutoff
 IMPACT record IN dataset ON path AS OF cutoff
 SELECT fields FROM dataset ON path AS OF cutoff
-       [WITHOUT record] [WHERE field = 'value']
+       [WITHOUT record] [WHERE field (= | <>) 'value']
 ```
 
 Write one statement per call. Keywords and column names ignore case. IDs start with a lowercase ASCII letter followed by up to 39 lowercase letters, digits or hyphens. The cutoff is an inclusive integer from 0 through 999999999. Use no leading zeroes. A final semicolon is optional. The text parser accepts up to 4096 characters.
 
 - **Fields**. Use `*` or a comma-separated list of distinct names. Both views expose `id, kind, known, occurred, text, by, refs, rule`. A single view adds `state`. A comparison adds `before, after, change`.
-- **Filters**. One equality on `id` or `kind` is available in either view. Comparisons also accept `change`. Use a single-quoted identifier. There are no joins, expressions or writes.
+- **Filters**. One comparison using `=` or `<>` (not equal) on `id` or `kind` is available in either view. Comparisons also accept `change`. Use a single-quoted identifier. There are no joins, expressions or writes.
 - **Time**. The host selects the path first. `known` determines visibility. `occurred` is the reported event time in the dataset clock, or null if unspecified. A source's value can use another unit, as the camera example does.
 - **Errors**. A bad statement or invalid object fails before execution. A hidden or missing target, denied path or premature scenario gives the same unavailable error. A valid filter with no matches returns an empty array of rows. CLI errors go to standard error with a nonzero exit code.
 
@@ -110,7 +169,7 @@ In a derived row, all `refs` are required together. In a claim, each reference p
 
 ## Applications and AI clients
 
-The caller passes one request to the same reader. Use `claim` for REVIEW, `record` for IMPACT, or `select` with optional `without` and `where`. The CLI also accepts a JSON object in place of the statement.
+The caller passes one request to the same reader. Use `claim` for REVIEW, `record` for IMPACT, or `select` with optional `without` and `where`. For `WHERE change <> 'unchanged'`, use `where: {field:'change', value:'unchanged', negate:true}`. Omit `negate` for equality. The CLI also accepts a JSON object in place of the statement.
 
 ```js
 import {reader} from './src/query.mjs';
