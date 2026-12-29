@@ -171,6 +171,25 @@ function firstProof(target, rows, states, start) {
   return {firstAt,rows:proof};
 }
 
+// List direct interpretations in disclosure order. Evidence can itself
+// include a reading, so distinguish the direct accounts from their citations.
+function readingsFor(target,rows) {
+  const claim = rows.get(target);
+  if (claim?.kind !== 'claim') unavailable();
+  const supports = new Set(claim.refs), about = new Set(claim.context);
+  const accounts = [];
+  for (const {id,kind} of rows.values()) {
+    if (kind !== 'reading') continue;
+    if (supports.has(id)) accounts.push({id,relation:'supports'});
+    else if (about.has(id)) accounts.push({id,relation:'about'});
+  }
+  const keep = reach(target,id => id === target
+    ? accounts.map(account=>account.id) : rows.get(id).refs);
+  // The claim itself may name other routes which are outside this projection.
+  keep.delete(target);
+  return {accounts,keep};
+}
+
 // The host binds the dataset version, scope and rule registry. Query text
 // cannot supply callbacks, adjust the grant, or access a live store directly.
 export function reader(resolve, {fullScan = false} = {}) {
@@ -194,7 +213,8 @@ export function reader(resolve, {fullScan = false} = {}) {
         previous = row.known;
       }
     }
-    const review = trace && reach(trace, id => {
+    const group = q.readings && readingsFor(q.readings,rows);
+    const review = group ? group.keep : trace && reach(trace, id => {
       const row = rows.get(id);
       return q.firstSupport ? row.refs : [...row.refs,...row.context];
     });
@@ -244,6 +264,8 @@ export function reader(resolve, {fullScan = false} = {}) {
         results.push(result);
       }
     }
-    return {version:1,request:q,revision,unit,mode,rows:results};
+    const response = {version:1,request:q,revision,unit,mode,rows:results};
+    if (group) response.accounts = group.accounts;
+    return response;
   };
 }

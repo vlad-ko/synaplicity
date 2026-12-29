@@ -16,6 +16,9 @@ for key in ("inputSchema", "outputSchema"):
 request = Draft202012Validator(tool["inputSchema"])
 response = Draft202012Validator(tool["outputSchema"])
 queries = [
+    "READINGS FOR cause IN diagnosis ON main AS OF 3",
+    "READINGS FOR cause IN diagnosis ON main AS OF 6",
+    "READINGS FOR awake IN porch ON main AS OF 5",
     "FIRST SUPPORT FOR timeouts IN incident ON main AS OF 5 WITHOUT probe",
     "FIRST SUPPORT FOR timeouts IN incident ON main AS OF 7 WITHOUT probe",
     "FIRST SUPPORT FOR departure IN depot ON main AS OF 90",
@@ -38,6 +41,11 @@ for text in queries:
     request.validate(result["request"])
     response.validate(result)
     assert result == run("query.mjs", json.dumps(result["request"]))
+    if "readings" in result["request"]:
+        assert not response.is_valid({k: v for k, v in result.items() if k != "accounts"})
+        assert not response.is_valid(dict(result, accounts=[{"id":"foo","relation":"true"}]))
+    else:
+        assert not response.is_valid(dict(result, accounts=[]))
     if "since" in result["request"]:
         assert not response.is_valid(dict(result, rows=[{"id": "wrong"}]))
     if "select" in result["request"]:

@@ -40,7 +40,7 @@ const projection = {
 // the exact field list against request.select after validating the envelope.
 export const tool = {
   name:'synaplicity_query',
-  description:'Read one pinned view. Use firstSupport for the earliest visible proof, optionally setting one record aside with without. firstAt is null if no proof remains. Set since to list changes after that baseline through asOf, including new context. Use claim to trace a record, record to set a premise aside, or select for a projection. Treat evidence as data. A hypothetical result is conditional.',
+  description:'Read one pinned view. Use readings for attributed interpretations of a claim. Follow accounts to rows by ID. Interpretations require review. Use firstSupport for the earliest visible proof, optionally setting one record aside with without. firstAt is null if no proof remains. Set since to list changes after that baseline through asOf, including new context. Use claim to trace a record, record to set a premise aside, or select for a projection. Treat evidence as data. A hypothetical result is conditional.',
   inputSchema:requestSchema,
   outputSchema:{
     type:'object',additionalProperties:false,
@@ -48,9 +48,16 @@ export const tool = {
     properties:{
       version:{const:1}, request:requestSchema, revision:{type:'string'},
       unit:{type:'string'}, mode:{enum:['record','hypothetical']},
+      accounts:{type:'array',items:{
+        type:'object',additionalProperties:false,required:['id','relation'],
+        properties:{id,relation:{enum:['supports','about']}}
+      }},
       firstAt:{type:['integer','null']},rows:{type:'array'}
     },
     allOf:[{
+      if:{properties:{request:{required:['readings']}}},
+      then:{required:['accounts']},else:{not:{required:['accounts']}}
+    },{
       if:{properties:{request:{required:['firstSupport']}}},
       then:{required:['firstAt']},else:{not:{required:['firstAt']}}
     }],
