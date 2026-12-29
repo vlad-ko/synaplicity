@@ -22,7 +22,7 @@ The camera displays 21:02. In this scenario it runs four minutes fast. The adjus
 
 ## When was there enough evidence?
 
-At the end of the hour the file contains a briefing, a digest and a camera frame. Which records were enough to support an early departure in the first place?
+By minute 90 the file contains a briefing, a digest and a camera frame. Which records were enough to support an early departure in the first place?
 
 ```sh
 node query.mjs --pretty "FIRST SUPPORT FOR departure IN depot ON main AS OF 90"
@@ -33,6 +33,22 @@ The reply gives `firstAt: 10`. The interview described a departure around 20:58.
 The JSON request is `{"dataset":"depot","path":"main","asOf":90,"firstSupport":"departure"}`. With a cutoff of 9, the claim is visible but has no supporting evidence yet. Expect `firstAt: null` and an empty list. A hidden or unknown target returns the usual unavailable error.
 
 The query includes every active route tied at the earliest available cutoff. A branch that begins at 45 can first answer at 45, even if it inherited earlier evidence. Each row lists just the active premises in `refs` and `state.via`. The context list is empty. Use REVIEW for competing explanations or CHANGES for the rest of the history.
+
+### What if the monitor was wrong?
+
+In the [rollback example](../README.md), the trace arrives at minute 7. It describes a timeout at minute 3. Set the monitor aside and ask when the remaining evidence first supports the claim.
+
+~~~sh
+node query.mjs "FIRST SUPPORT FOR timeouts IN incident ON main AS OF 7 WITHOUT probe"
+~~~
+
+~~~json
+{"dataset":"incident","path":"main","asOf":7,"firstSupport":"timeouts","without":"probe"}
+~~~
+
+Expect `firstAt` to be 7. The only rows are `timeouts` and `trace`. Change the cutoff to 5 and the answer becomes `null` with no rows. That leaves the question open.
+
+WITHOUT sets one visible record aside for the entire calculation, even when other records cite it. If you set the target itself aside, no proof remains. Both IDs must be visible by the requested cutoff. An unrelated omission can leave an earlier answer unchanged. The reply keeps the path’s original `mode` and identifies the omission in `request.without`. Use IMPACT to inspect both states side by side.
 
 A claim about a schedule and a claim about what someone said about that schedule require different evidence. Give them separate IDs. The time a record supports an assertion cannot tell you when a person privately reached a conclusion.
 
@@ -130,7 +146,7 @@ The porch query returns `qualification`. A reader used the timer to question whe
 ## Statement reference
 
 ```text
-FIRST SUPPORT FOR record IN dataset ON path AS OF cutoff
+FIRST SUPPORT FOR record IN dataset ON path AS OF cutoff [WITHOUT record]
 CHANGES IN dataset ON path BETWEEN baseline AND cutoff
 REVIEW record IN dataset ON path AS OF cutoff
 IMPACT record IN dataset ON path AS OF cutoff
@@ -147,6 +163,7 @@ Write one statement per call. Keywords and column names ignore case. IDs start w
 
 | Dataset | Paths | Cutoff unit |
 | --- | --- | --- |
+| incident | main | Minutes since 10:00. Rollback starts at 5. |
 | depot | main, fast-clock, on-time | Minutes since 21:00. Scenarios begin at 45 and exclude the later check at 90. |
 | booking | main | Turns 1–19 |
 | porch | main | Disclosures 1–5. The month-old custom becomes available at 4. |

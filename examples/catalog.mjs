@@ -79,6 +79,17 @@ const booking = [
     ['monday','friday'],{supports:'vendor'})
 ];
 
+// Each source reports an observation. An echo adds context, never a second observation.
+const incident = [
+  item('timeouts',0,'claim','A checkout request timed out.','Incident lead'),
+  item('probe',1,'source','Checkout probe timed out at 10:01.','Monitor, sample 17',[],
+    {occurred:1,supports:'timeouts'}),
+  item('page',2,'derived','Alert repeats sample 17.','Pager',['probe'],{about:'timeouts'}),
+  item('rollback',5,'source','Rollback started at 10:05.','Deployment log'),
+  item('trace',7,'source','An independent checkout trace shows a timeout at 10:03.',
+    'Trace export, request 32',[],{occurred:3,supports:'timeouts'})
+];
+
 const catalog = new Map();
 function register(name,revision,unit,records,rules = new Map(),start = 0) {
   catalog.set(name,{revision,unit,records:Object.freeze(records),rules,start,
@@ -91,6 +102,7 @@ register('depot/main','depot-v2',minutes,[...depot,
 ],clocks);
 register('depot/fast-clock','depot-v2',minutes,calibrated(4),clocks,45);
 register('depot/on-time','depot-v2',minutes,calibrated(0),clocks,45);
+register('incident/main','incident-v1','minutes since 10:00',incident);
 register('porch/main','porch-v1','disclosure',porch);
 register('booking/main','booking-v1','turn',booking);
 

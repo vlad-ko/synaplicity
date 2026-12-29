@@ -13,7 +13,7 @@ const object = (properties, required = Object.keys(properties)) =>
 export const requestSchema = {
   oneOf: [
     object({...common, since:common.asOf}),
-    object({...common, firstSupport:id}),
+    object({...common, firstSupport:id, without:id}, [...Object.keys(common),'firstSupport']),
     object({...common, claim:id}),
     object({...common, record:id}),
     ...[false,true].map(compare => {
@@ -63,9 +63,14 @@ export function normalize(input) {
   }
   for (const key of ['claim','record','firstSupport']) {
     if (Object.hasOwn(input,key)) {
-      exact(input,[...Object.keys(q),key]);
       requireThat(validId(input[key]), 'Invalid target');
-      return {...q,[key]:input[key]};
+      q[key] = input[key];
+      if (key === 'firstSupport' && Object.hasOwn(input,'without')) {
+        requireThat(validId(input.without), 'Invalid record');
+        q.without = input.without;
+      }
+      exact(input,Object.keys(q));
+      return q;
     }
   }
   const compare = Object.hasOwn(input,'without');
@@ -140,7 +145,7 @@ export function parse(text) {
     need('OF');
   }
   q.asOf = cutoff();
-  if (q.select && accept('WITHOUT')) q.without = take();
+  if ((q.select || q.firstSupport) && accept('WITHOUT')) q.without = take();
   if (q.select?.length === 0) q.select = columns(Boolean(q.without));
   if (q.select && accept('WHERE')) {
     const field = take()?.toLowerCase();

@@ -186,7 +186,7 @@ export function reader(resolve, {fullScan = false} = {}) {
     const omit = q.record ?? q.without;
     const trace = q.claim ?? q.firstSupport;
     const target = trace ?? omit;
-    if (target && !rows.has(target)) unavailable();
+    if ((trace && !rows.has(trace)) || (omit && !rows.has(omit))) unavailable();
     if (q.firstSupport) {
       let previous = -Infinity;
       for (const row of rows.values()) {
@@ -198,10 +198,16 @@ export function reader(resolve, {fullScan = false} = {}) {
       const row = rows.get(id);
       return q.firstSupport ? row.refs : [...row.refs,...row.context];
     });
-    const affected = omit && reach(omit, id => next.get(id) || []);
+    const affected = !q.firstSupport && omit && reach(omit, id => next.get(id) || []);
     const before = new Map(), after = new Map();
     for (const row of ordered) {
       if (review && !review.has(row.id)) continue;
+      // FIRST SUPPORT needs only the surviving proof. Never run a rule
+      // on a premise the caller has set aside.
+      if (q.firstSupport) {
+        before.set(row.id,row.id === omit ? state('withheld') : evaluate(row,before,rules));
+        continue;
+      }
       const initial = evaluate(row,before,rules);
       before.set(row.id,initial);
       if (!omit) continue;
