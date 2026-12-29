@@ -20,6 +20,22 @@ node query.mjs --pretty "REVIEW agreement IN depot ON fast-clock AS OF 45"
 
 The camera displays 21:02. In this scenario it runs four minutes fast. The adjusted value is 1258 minutes after midnight, or 20:58. The comparison needs the adjusted time **and** the interview. The interview gives an approximate time. Equality of the displayed minutes leaves the identity of the van open.
 
+## When was there enough evidence?
+
+At the end of the hour the file contains a briefing, a digest and a camera frame. Which records were enough to support an early departure in the first place?
+
+```sh
+node query.mjs --pretty "FIRST SUPPORT FOR departure IN depot ON main AS OF 90"
+```
+
+The reply gives `firstAt: 10`. The interview described a departure around 20:58. The reviewer learned of it at 21:10, ten minutes into the record. Follow `departure` to `estimate` and then to the interview `w1`. The later briefing adds nothing to this proof.
+
+The JSON request is `{"dataset":"depot","path":"main","asOf":90,"firstSupport":"departure"}`. With a cutoff of 9, the claim is visible but has no supporting evidence yet. Expect `firstAt: null` and an empty list. A hidden or unknown target returns the usual unavailable error.
+
+The query includes every active route tied at the earliest available cutoff. A branch that begins at 45 can first answer at 45, even if it inherited earlier evidence. Each row lists just the active premises in `refs` and `state.via`. The context list is empty. Use REVIEW for competing explanations or CHANGES for the rest of the history.
+
+A claim about a schedule and a claim about what someone said about that schedule require different evidence. Give them separate IDs. The time a record supports an assertion cannot tell you when a person privately reached a conclusion.
+
 ## When did an option close?
 
 The buyer said “Book Friday” on turn 2. At the end of that turn the Monday backup was still available. Compare that position with turn 19.
@@ -114,6 +130,7 @@ The porch query returns `qualification`. A reader used the timer to question whe
 ## Statement reference
 
 ```text
+FIRST SUPPORT FOR record IN dataset ON path AS OF cutoff
 CHANGES IN dataset ON path BETWEEN baseline AND cutoff
 REVIEW record IN dataset ON path AS OF cutoff
 IMPACT record IN dataset ON path AS OF cutoff

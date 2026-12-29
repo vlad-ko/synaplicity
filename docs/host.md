@@ -56,3 +56,9 @@ CHANGES resolves the host once at the upper cutoff. Return the complete permitte
 The result answers what this pinned record showed at each cutoff under the supplied access policy. A host that changes permissions or rules over time must supply an appropriate historical view before making claims about individual access. For distinct writes at the same timestamp, pin a revision to inspect an intermediate write.
 
 A derived record uses fixed, earlier inputs. Only terminal claims can gain new links. The reader evaluates each ordinary record once, collects simultaneous links, then evaluates each affected claim once per disclosure time. It skips empty ticks. A frequently updated claim can produce a large reply because each event includes its cumulative reasons and context.
+
+## Earliest support
+
+FIRST SUPPORT uses one permitted view at the upper cutoff. It requires records in nondecreasing disclosure order. The current model has immutable inputs, pure fixed rules and terminal claims. A supported non-claim therefore has all its premises at disclosure. For a claim the earliest supported immediate reason sets the time, subject to the path start. A traversal from the target returns the active premises at that cutoff.
+
+This shortcut would fail if a host silently replaced a source, revoked a premise or changed rule semantics in place. Keep versions separate. The query cannot reconstruct a historical permission change or the time a reader saw a message.
