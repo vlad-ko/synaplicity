@@ -36,7 +36,7 @@ The query includes every active route tied at the earliest available cutoff. A b
 
 ### What if the monitor was wrong?
 
-In the [rollback example](../README.md), the trace arrives at minute 7. It describes a timeout at minute 3. Set the monitor aside and ask when the remaining evidence first supports the claim.
+In the [rollback example](start.md), the trace arrives at minute 7. It describes a timeout at minute 3. Set the monitor aside and ask when the remaining evidence first supports the claim.
 
 ~~~sh
 node query.mjs "FIRST SUPPORT FOR timeouts IN incident ON main AS OF 7 WITHOUT probe"

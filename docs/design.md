@@ -44,11 +44,11 @@ For a long session, index by path, disclosure and reverse reference. Retrieve on
 
 ## Implementation checks
 
-The [local history](history.md) implements the first check. The reader tests compare reverse traversal with full recomputation. The incident exercise remains a proposal.
+The [local history](history.md) implements the first check. The reader tests compare reverse traversal with full recomputation. The two-signal window below remains a proposal. The [rollback example](start.md) already runs.
 
 1. Store the [witness example](witness.md) and reproduce its results after reload. A new justification must cite both sides of a comparison.
 2. Add a reverse index and compare [impact](queries.md) with full recomputation on every small case. Mark conclusions with no applicable rule for review.
 3. Change the domain. A release happens at 10:00. A queue measurement at 09:52 is available immediately. A timeout at 09:54 arrives at 10:04. At 10:05 require two different pre-release signals in a window ending at the decision, inclusive. A 12-minute window excludes the queue. A 13-minute window includes it. At 10:03 even a 20-minute window cannot supply the missing timeout.
-4. Run the [dialogue fixtures](fixtures.md) through a thin adapter. Keep the application’s interpretation rules there. Compare all earlier views before replacing the local copies.
+4. The [dialogue studies](https://github.com/vlad-ko/unspoken-geometry/blob/main/docs/synaplicity.md) use pinned reader modules. Compare all earlier views before replacing them. Keep interpretation rules in the application.
 
 The incident policy can change the recommended first action. Predicting recovery time would require a separate account of what each action does. Store that account and its assumptions if an application supplies one.
