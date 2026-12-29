@@ -12,9 +12,9 @@ test('first support is a read-only operation with one JSON equivalent',()=>{
   assert.deepEqual(parse(command.toLowerCase()+';'),q);
   assert.equal(format(q),command);
   assert.deepEqual(read(q),read(command));
-  for(const extra of [{since:10},{claim:'departure'},{without:'w1'},{firstSupport:'?'},{role:'ops'}])
+  for(const extra of [{since:10},{claim:'departure'},{without:''},{without:null},{firstSupport:'?'},{role:'ops'}])
     assert.throws(()=>normalize({...q,...extra}),SyntaxError);
-  for(const s of [command.replace('FOR ',''),command+' WITHOUT w1',command+'; SELECT *'])
+  for(const s of [command.replace('FOR ',''),command+' WITHOUT',command+' WITHOUT w1 WITHOUT n1',command+'; SELECT *'])
     assert.throws(()=>parse(s),SyntaxError);
 });
 
@@ -86,6 +86,73 @@ test('a first support time agrees with independent point queries on all fixtures
           assert.equal(row.state.status,'supported');
           assert.deepEqual(row.refs,row.state.via);
           assert.ok(row.refs.every(ref=>proof.has(ref)));
+        }
+      }
+    }
+  }
+});
+
+test('without the probe only a later disclosure supports the incident',()=>{
+  const sql='FIRST SUPPORT FOR timeouts IN incident ON main AS OF 7 WITHOUT probe';
+  const q={dataset:'incident',path:'main',asOf:7,firstSupport:'timeouts',without:'probe'};
+  assert.deepEqual(parse(sql),q);
+  assert.equal(format(q),sql);
+  const r=read(q);
+  assert.deepEqual(read(sql),r);
+  assert.equal(r.firstAt,7);
+  assert.deepEqual(r.rows.map(row=>row.id),['timeouts','trace']);
+  assert.equal(r.rows[1].occurred,3);
+  assert.deepEqual(r.rows[0].refs,['trace']);
+  assert.deepEqual(r.rows[0].context,[]);
+  assert.equal(read({...q,asOf:5}).firstAt,null);
+  assert.equal(read({...q,without:'page'}).firstAt,1);
+  assert.equal(read({...q,without:'trace'}).firstAt,1);
+  assert.equal(read({...q,without:'timeouts'}).firstAt,null);
+  assert.equal(read(sql.split(' WITHOUT')[0]).firstAt,1);
+});
+
+test('check visibility even for omissions outside the proof',()=>{
+  const limited=reader(scope(['incident/main'],(_,id)=>id!=='rollback'));
+  for(const key of ['missing','rollback','trace'])
+    assert.throws(()=>limited('FIRST SUPPORT FOR timeouts IN incident ON main AS OF 5 WITHOUT '+key),
+      /^Error: Unavailable in this view$/);
+  const fork=read('FIRST SUPPORT FOR departure IN depot ON fast-clock AS OF 45 WITHOUT w1');
+  assert.equal(fork.firstAt,45);
+  assert.deepEqual(fork.rows[0].refs,['frame']);
+  assert.equal(fork.mode,'hypothetical');
+  assert.equal(read('FIRST SUPPORT FOR agreement IN depot ON fast-clock AS OF 45 WITHOUT w1').firstAt,null);
+});
+
+test('earliest remaining proof matches point-by-point evaluation for every visible omission',()=>{
+  for(const key of examples){
+    const [dataset,path]=key.split('/');
+    const {records,start}=scope(examples)(dataset,path);
+    const ticks=[...new Set([start,...records.map(r=>Math.max(start,r.known))])];
+    const seen=new Map();
+    for(const asOf of ticks){
+      const q={dataset,path,asOf};
+      const visible=read({...q,select:['id','state']}).rows;
+      for(const {id:without} of visible){
+        const impact=read({...q,record:without}).rows;
+        for(const {id,after} of impact){
+          const pair=without+'/'+id;
+          if(after.status==='supported'&&!seen.has(pair)) seen.set(pair,asOf);
+          const r=read({...q,firstSupport:id,without});
+          assert.equal(r.firstAt,seen.get(pair)??null,key+' '+pair);
+          assert.equal(r.rows.length===0,r.firstAt===null);
+          for(const row of r.rows){
+            assert.notEqual(row.id,without);
+            assert.ok(row.known<=r.firstAt);
+            assert.deepEqual(row.state.via,row.refs);
+            assert.ok(row.refs.every(ref=>r.rows.some(item=>item.id===ref)));
+          }
+        }
+      }
+      // Before a later omission becomes visible its absence is the baseline.
+      for(const {id:without} of records.filter(r=>r.known>asOf)){
+        for(const {id,state} of visible){
+          const pair=without+'/'+id;
+          if(state.status==='supported'&&!seen.has(pair)) seen.set(pair,asOf);
         }
       }
     }

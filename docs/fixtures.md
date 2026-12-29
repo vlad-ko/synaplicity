@@ -1,19 +1,14 @@
 # Testing the store with dialogue
 
-These are hand-written examples from the [porch light](https://github.com/vlad-ko/synaplicity/pull/2) and [booking](https://github.com/vlad-ko/synaplicity/pull/3) drafts. The second includes the first. Both use local JavaScript. The examples run without a renderer. Neither connects to a general store yet.
+The porch light and the booking are fictional. The modules in `research/` run without a renderer or storage service. The [query guide](queries.md) uses smaller adaptations of the same scenes.
 
 ## Run the fixtures
 
-Use Node.js 24 and Git. From a clone with the project as `origin`, create a separate worktree. Choose an unused directory. The following commands leave the original checkout in place.
+Use Node.js 24 at the repository root on `main`.
 
-```sh
-git fetch origin research/room-to-move
-git worktree add --detach ../syn-study 594871f8dbcc669b0fff132eeee502aa36fa4bd6
-cd ../syn-study
+~~~sh
 node --test research/threads.test.mjs research/position.test.mjs
-```
-
-Expect 12 passing tests. If a module is missing, check the working directory and revision. Run the remaining commands from that worktree.
+~~~
 
 ## A light on a timer
 

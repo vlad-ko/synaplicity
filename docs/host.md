@@ -61,4 +61,6 @@ A derived record uses fixed, earlier inputs. Only terminal claims can gain new l
 
 FIRST SUPPORT uses one permitted view at the upper cutoff. It requires records in nondecreasing disclosure order. The current model has immutable inputs, pure fixed rules and terminal claims. A supported non-claim therefore has all its premises at disclosure. For a claim the earliest supported immediate reason sets the time, subject to the path start. A traversal from the target returns the active premises at that cutoff.
 
+With WITHOUT, check both IDs against the permitted view at the final cutoff. Evaluate the target’s dependencies once with the named record withheld. A later omission does not move the start of the path. The query models a fixed exclusion, even if the record was actually disputed much later.
+
 This shortcut would fail if a host silently replaced a source, revoked a premise or changed rule semantics in place. Keep versions separate. The query cannot reconstruct a historical permission change or the time a reader saw a message.
