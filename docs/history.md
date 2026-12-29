@@ -1,0 +1,55 @@
+# Reopen an earlier decision
+
+A later check found the camera on time. Which evidence did the reviewer have when they tried a four-minute correction?
+
+Run the example with Node.js 24 from the repository root. Each invocation starts a fresh process. Node may print a SQLite warning on standard error.
+
+```sh
+casefile="$(mktemp -d)/depot.sqlite"
+node examples/history.mjs "$casefile" init
+node examples/history.mjs "$casefile" "REVIEW agreement IN depot ON fast-clock AS OF 45"
+node examples/history.mjs "$casefile" "REVIEW agreement IN depot ON on-time AS OF 45"
+node examples/history.mjs "$casefile" "IMPACT w1 IN depot ON fast-clock AS OF 45"
+```
+
+Read `state.value` on the row with ID `adjusted`. The corrected minute is 1258 (20:58) with the offset and 1262 (21:02) without it. The witness gave an approximate time. Matching minutes cannot identify the van. Withhold the interview and the comparison loses support on the fast-clock path. The adjusted camera reading still has both inputs.
+
+| Revision | Path | Parent | New records |
+| --- | --- | --- | --- |
+| 1 | main | none | Evidence through minute 45 |
+| 2 | fast-clock | 1 | Four-minute offset and its consequences |
+| 3 | on-time | 1 | Zero offset and its consequences |
+| 4 | main | 1 | Maintenance report at minute 90 |
+
+A cutoff of 90 on either clock path still excludes the maintenance report. Revision 4 lies outside both paths. The [tests](../tests/history.test.mjs) also cover two writes at the same instant.
+
+## Store a history
+
+```js
+import {history,restore} from './src/history.mjs';
+const h = history('warehouse','minute');
+const first = h.append({path:'main',parent:null,records:[
+  {id:'scan',kind:'source',known:2,occurred:1,data:{text:'Outbound scan',by:'Door 7'}}
+]});
+h.append({path:'delayed',parent:first,records:[
+  {id:'delay',kind:'assumption',known:2,data:{text:'Clock runs slow',by:'Reviewer'}}
+]});
+const reopened = restore(JSON.parse(JSON.stringify(h)));
+console.log(reopened.query(first)('SELECT id FROM warehouse ON main AS OF 2').rows);
+```
+
+Expect only `scan`. Revision numbers start at 1 within a history. Keep the file identity with a revision number. An unrelated copy may assign the same number to another write.
+
+- Supply a null parent for the first batch. To extend a path, supply its current `head(path)`. An outdated parent on an existing path fails. Reload before reconciling a concurrent edit.
+- To branch, supply a new path and an existing revision. The first new disclosure starts the hypothetical path. Earlier queries use the parent. Split a batch at any point where a fork will be needed. Supply later events explicitly.
+- Append in disclosure order. Occurrence times can be earlier. Each batch must contain at least one [record](host.md). Reference earlier IDs on that path. Corrections get new IDs.
+- Use `query(revision,{rules,allow})` for a pinned reader. Register pure rules by version in the host. Missing rules leave a result for review. The default permits all records. Check access to the history and revision before issuing a reader.
+- The JSON packet carries `format`, `dataset`, `unit` and an ordered `commits` array. Each entry contains `path`, `parent` and `records`. The version is `synaplicity/history-v1`. Full exports and `view` expose raw sources regardless of reader filters. Keep both inside the trusted host.
+
+For disk storage use `openHistory(filename,dataset,unit)` from [sqlite.mjs](../src/sqlite.mjs). Call `db.append(batch)` to write. `db.load()` returns a detached in-memory history. Edits to that copy stay in memory. Close the database in a `finally` block. See the [working example](../examples/history.mjs).
+
+## Limits
+
+One transaction publishes one batch. The four example batches do not form a single transaction. Loading rebuilds in-memory indexes. A fork copies an index of inherited IDs. The file stores the shared records once. Reading a revision materializes the selected path. Measure larger cases before using this design for long sessions.
+
+This prototype assumes a trusted local file. It provides no tamper detection, encryption, authentication or network service. Use fictional data. The [lineage study](research.md) discusses why a saved comparison must retain both inputs, including when they happen to agree.

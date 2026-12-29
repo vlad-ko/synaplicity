@@ -28,7 +28,7 @@ The [query guide](docs/queries.md) includes a negotiation and a porch light. The
 
 Run the [witness exercise](docs/witness.md) with Python 3.9 or later. It uses the standard library. Set the interview aside. The adjusted time survives under the four-minute assumption. The comparison with the interview no longer has two sides.
 
-The Python exercise is an independent check of the camera case. The JavaScript reader runs against in-memory examples. Storage and access controls remain host responsibilities.
+The Python exercise is an independent check of the camera case. The [SQLite exercise](docs/history.md) saves both clock settings and reopens them in a fresh process. The host controls access and supplies the rules for each application.
 
 ## What belongs here
 

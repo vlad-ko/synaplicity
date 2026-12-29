@@ -47,7 +47,7 @@ Build the permitted graph once per request. Evaluate inputs in append order and 
 
 For a fixed number of selected fields, work and temporary space scale with visible records and references, plus the scan of the supplied snapshot, rule costs and output size. REVIEW still builds the index. Projections trim the reply. Neither projection nor a small WHERE result guarantees a small working set.
 
-Before changing memory layout, measure larger real workloads with permitted data. Try an index keyed by revision, access scope and cutoff if rebuilding dominates. If serialized results dominate, measure transport compression separately. Recheck the original answers after every optimization. There is no persistent storage backend in this package.
+Before changing memory layout, measure larger real workloads with permitted data. Try an index keyed by revision, access scope and cutoff if rebuilding dominates. If serialized results dominate, measure transport compression separately. Recheck the original answers after every optimization. The [local history adapter](history.md) persists revision batches in SQLite. A read still materializes the selected path.
 
 ## Comparing disclosure times
 
