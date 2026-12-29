@@ -1,5 +1,15 @@
 # Supplying a view
 
+## One API for people and agents
+
+The API is still in development. Our goal is an AI-native layer where an agent can give a reviewer the precise question it asked, together with the revision and evidence needed to check the answer.
+
+Today the [CLI](queries.md) accepts text or JSON. Both pass through the same validator and reader. The [tool descriptor](../src/tool.mjs) publishes schemas. The host selects the permitted view. A request cannot grant access or append evidence. There is no hosted agent or natural-language endpoint.
+
+A portable record of an agent’s finding, with its source snapshot and a separate review step for proposed links, is [planned work](roadmap.md).
+
+## Connect a reader
+
 The query reader takes a synchronous function. Given a dataset ID, path and cutoff, it returns one pinned view or null. The [example catalog](../examples/catalog.mjs) supplies frozen arrays. A storage adapter can instead read the records from a versioned log. No code in the query reader imports the example catalog.
 
 ## A minimal host
