@@ -2,7 +2,7 @@
 
 *A memory engine for what if.*
 
-Synaplicity is an experimental storage and query engine for intelligence applications. Its goal is to make exploring alternatives fast enough for interactive use, through an interface developers already understand.
+The [history module](docs/history.md) saves revisions and forks. The example below evaluates temporary changes over a fixed snapshot.
 
 ## What if one of them lied?
 
@@ -22,7 +22,7 @@ The engine evaluates explicit dependencies at a chosen point in history. The int
 
 Today the local reader accepts structured requests and a limited SQL-like language. A separate history module persists records. The browser case lets you challenge one source at a time. [Prepare a view](docs/prepared.md) to compare multiple withdrawals in a single call. Discovery of significant assumptions belongs to the caller.
 
-**Ridiculously fast. Intimately familiar.** That’s the design goal. Run the [comparison benchmark](benchmarks/platform.mjs) to measure this workload on your hardware.
+**Ridiculously fast. Intimately familiar.** That’s the design goal. Run the [comparison benchmark](benchmarks/platform.mjs) to measure in-memory evaluation. Use the [history benchmark](https://github.com/vlad-ko/synaplicity/pull/33) for storage costs.
 
 [Replay a rollback in three queries](docs/start.md) with Node.js 24. [Unspoken Geometry](https://github.com/vlad-ko/unspoken-geometry) uses the reader to explore how people interpret the same conversation.
 

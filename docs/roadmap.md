@@ -1,6 +1,8 @@
 # Synaplicity roadmap
 
-## First priority · From a case to a new application
+The [Synaplicity storage charter](https://github.com/vlad-ko/synaplicity/blob/a8fb6c31adea4a681b6d3c1bfee8b6f9b0eec7b4/docs/charter.md) sets the storage priority. The case below is a developer demonstration of optional evaluation.
+
+## Developer experience · From a case to a new application
 
 [What if one of them lied?](../README.md#what-if-one-of-them-lied) is the flagship developer example. The first slice has five people, five station reports and one independent broadcast. It uses the existing evidence reader.
 
