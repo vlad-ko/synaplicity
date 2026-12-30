@@ -48,8 +48,14 @@ Expect only `scan`. Revision numbers start at 1 within a history. Keep the file 
 
 For disk storage use `openHistory(filename,dataset,unit)` from [sqlite.mjs](../src/sqlite.mjs). Call `db.append(batch)` to write. `db.load()` returns a detached in-memory history. Edits to that copy stay in memory. Close the database in a `finally` block. See the [working example](../examples/history.mjs).
 
+## Read one stored record
+
+`store.get(revision, id)` returns an independent copy of the original record, or null for an absent ID on that revision. An unknown revision throws. Call it on a history or on the result of `db.load()`. The path index follows pinned parent boundaries and returns the stored row without assembling a snapshot. Work depends on the number of paths crossed and the size of the returned row.
+
+Like `commit`, this is trusted host access to raw data. It ignores disclosure times, visibility policies, rule evaluation and temporary omissions. Use the scoped reader for untrusted callers. A missing record and a withdrawn source are distinct.
+
 ## Limits
 
-One transaction publishes one batch. The four example batches do not form a single transaction. Loading rebuilds in-memory indexes. A fork copies an index of inherited IDs. The file stores the shared records once. Reading a revision materializes the selected path. Measure larger cases before using this design for long sessions.
+One transaction publishes one batch. The four example batches do not form a single transaction. Loading rebuilds in-memory indexes. A fork shares the parent index up to its pinned revision. The file stores the shared records once. A full view materializes the selected path. Measure larger cases before using this design for long sessions.
 
 This prototype assumes a trusted local file. It provides no tamper detection, encryption, authentication or network service. Use fictional data. The [lineage study](research.md) discusses why a saved comparison must retain both inputs, including when they happen to agree.

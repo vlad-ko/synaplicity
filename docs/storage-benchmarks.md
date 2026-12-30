@@ -68,3 +68,18 @@ The local adoption threshold passed at 10,000 rows. Forced-GC deltas are noisy a
 - Compare complete copies as an oracle at small scale, indexed parent/delta storage and the candidate. Require matching visibility, payload, isolation, sync policy and result cardinality. Include head, arbitrary old revision, key history, diff, full snapshot, restore and reclamation. Mark unsupported operations explicitly.
 - Report time to first result, throughput at stated concurrency, p50/p95 and p99 only with adequate samples, bytes per change, read and write amplification, resident memory, recovery and retained space after cleanup. Keep durable writes separate from in-memory speculation.
 - Use captured interactions from Unspoken Geometry and a second domain. Separate storage time, optional support evaluation, transfer and painting. Keep earlier counting, withdrawal and minimum-search experiments in the evaluator suite.
+
+## One raw record at increasing depth
+
+Run `for d in 0 64 512 2048; do node --expose-gc benchmarks/point.mjs "$d"; done` on Node 24.24. Each portable history has 4,096 rows. The last d rows are one-record nested forks. Compare a cloned result from the existing index, a separately built Map of a single pinned view, and a new view plus find. All three check the same original row, last row and absent key. No disk, policy filtering or rendering.
+
+Linux x64 exploratory run, one fresh process per depth. Times below are microseconds per read, median of 11 batches after three warmups. Batches have 1,000 reads or one full view. Repeated keys favor warm caches. Heap measurements after forced GC are approximate.
+
+| Fork depth | Original row via get | Last row via get | Missing via get | Original via Map | Original via full view | History setup ms / heap MB | Extra Map setup ms / heap MB |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 3.77 | 2.24 | 0.04 | 3.16 | 7145 | 33.4 / 1.36 | 13.0 / 0.96 |
+| 64 | 3.07 | 2.12 | 0.62 | 2.00 | 9152 | 67.1 / 1.41 | 11.8 / 0.86 |
+| 512 | 8.12 | 2.20 | 6.06 | 2.27 | 8281 | 36.2 / 1.66 | 8.1 / 0.88 |
+| 2048 | 29.48 | 2.27 | 29.69 | 2.48 | 7714 | 78.6 / 2.27 | 7.0 / 1.00 |
+
+Repeated distant lookups and misses lose to a prepared Map. At the deepest pin, roughly 260 repeated root reads could repay its construction time on this run. Retain this counterexample. Measure mixed pins and eviction costs before introducing automatic caching. The Map is an application-side alternative for one immutable revision. This test does not compare database products.
