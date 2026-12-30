@@ -49,6 +49,33 @@ Linux x64, Xeon Platinum 8573C, g++ 14.2 -O3, Node 24.24.0, SQLite 3.54.1. Media
 
 The packed comparison holds index shape and bytes constant. C++ read about 2.7 times faster in these separate loops. No JS-to-native call was timed. Full copies deliver competitive read latency at about 15 times the packed array space. SQLite uses the fewest counted bytes. Pages and array lengths exclude allocator and runtime overhead. The SQL reader uses a prepared primary-key predecessor query and a second query for inherited values when needed. It exploits the known branch layout. Its timing includes bindings and result conversion. This cannot isolate SQLite internals. The harness uses a fixed implementation order and repeated warm keys. Build times varied widely.
 
+## Does the advantage reach an application?
+
+**Decision.** Keep the current portable reader for the station investigation. The isolated C++ lookup advantage disappeared when the application requested detached records. Batching and reusing buffers recovered most of the cost. A native index alone does not justify a new deployment dependency here.
+
+The [investigation](https://github.com/vlad-ko/unspoken-geometry/blob/21a7aded094656e8cd565a29544b2cf5ee99fb9456f622ecf7d31b21c536c8fb/public/platform/case.mjs) can run its evidence inspector against interchangeable readers. The [replay](../experiments/native/case.mjs) imports that actual module from a trusted sibling checkout. Use the commit above for reproduction. No application code is fetched at runtime.
+
+```sh
+for run in 1 2 3; do node experiments/native/case.mjs ../unspoken-geometry; done
+```
+
+Use Node 24, little-endian Linux and g++ as above. The [binding](../experiments/native/bridge.cpp) compiles in a temporary directory. It prefers installed Node headers and includes minimal ABI declarations for a runtime-only installation. The [record adapter](../experiments/native/records.mjs) maps string IDs to slots, encodes each batch as internal edits, and exposes only its final root. The C++ and JS prototypes use the same packed layout. Native calls pass integer pairs through Node-API. JavaScript retains the payloads and returns structured clones. The reuse variant overwrites the first half of a private input buffer and caches widths up to 64. Calls are synchronous.
+
+The public case has 22 records at four pins. Five people times 128 evidence selections times four editions give 2,560 inspections. Each reader must match the default inspector's proof, route IDs, flags and records for every request before timing. Additional tests cover missing IDs, sibling collisions, mutation isolation and a reversal. The inspector fetches distinct premises once. Support search and result assembly remain in JavaScript. Timings exclude UI rendering, network, initial module loading, compiler startup and durable storage.
+
+| Reader | Setup µs | Inspector median µs | Inspector p95 µs | One record µs | Four, per record µs | 64, per record µs |
+|---|---:|---:|---:|---:|---:|---:|
+| Portable get | 14 | 13.69 | 25.20 | 2.49 | 2.39 | 2.81 |
+| Portable prepareGet | 340 | 13.29 | 22.50 | 2.13 | 2.30 | 2.61 |
+| Packed JS | 591 | 12.15 | 23.71 | 2.24 | 2.35 | 2.65 |
+| Native per key | 178 | 17.81 | 31.24 | 3.54 | 3.61 | 4.18 |
+| Native batch | 95 | 15.93 | 27.71 | 3.17 | 2.77 | 2.91 |
+| Native batch with reuse | 123 | 13.78 | 24.98 | 2.24 | 2.17 | 2.73 |
+
+Medians across three fresh processes on the same Node 24.24 Linux environment. Each process rotates readers for 21 measured rounds after three warmups. Inspector percentiles are over round averages per inspection, not individual request tails. The width tests repeat four actual source IDs for 1,024 records per round. Setup starts with a validated packet or restored store, excludes compilation and counts one construction per process in fixed order. Each packed index uses 1,508 bytes for nodes and roots. This excludes JS dictionaries, payloads, temporary buffers and runtime overhead. Peak process memory was not measured. Treat small differences cautiously. The direct reader medians ranged from 12.57 to 15.16 µs and native reuse from 13.39 to 13.81 µs.
+
+This is a fixed read replay with a 256-ID prototype limit. The application selects evidence and computes withdrawals using its portable store. Only raw route and premise retrieval crosses the boundary. A useful next test is to move a complete bounded operation across once, then measure growing histories under interleaved corrections and reads.
+
 ## Promotion criteria
 
 1. Replay actual investigation history through the public API with real IDs, evidence references, reversals, nested forks and sparse values. Test single reads and batches through a native binding. Include host conversion, setup, mixed appends and reads, and p95 latency.

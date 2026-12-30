@@ -8,32 +8,9 @@
 #include <stdexcept>
 #include <vector>
 
-using Word = std::uint32_t;
-using Pair = std::array<Word,2>;
+#include "packed.hpp"
 using Clock = std::chrono::steady_clock;
 constexpr Word keys=256, edits=keys+32*1024, probes=65536;
-
-struct Index {
-  std::vector<Pair> nodes;
-  std::vector<Word> roots;
-  Word used=0;
-  Index():nodes(1+8*edits),roots(1+edits) {}
-  void append(Word revision, Word parent, Word key, Word value) {
-    Word old=roots[parent];
-    roots[revision]=used+1;
-    for(int bit=7;bit>=0;--bit) {
-      const Word side=(key>>bit)&1;
-      nodes[++used]=nodes[old];
-      old=nodes[old][side];
-      nodes[used][side]=bit ? used+1 : value;
-    }
-  }
-  Word get(Word pin, Word key) const {
-    Word n=roots[pin];
-    for(int bit=7;bit>=0;--bit) n=nodes[n][(key>>bit)&1];
-    return n;
-  }
-};
 
 template<class T> void output(std::ofstream& out,const std::vector<T>& v) {
   out.write(reinterpret_cast<const char*>(v.data()),v.size()*sizeof(T));
@@ -52,7 +29,7 @@ int main() {
   for(auto [pin,key]:queries) if(pin>edits || key>=keys) return 3;
   std::vector<Word> answers(probes);
   const auto start=Clock::now();
-  Index index;
+  Index index(edits);
   for(Word i=0;i<edits;i++) {
     auto [parent,key,value]=changes[i];
     index.append(i+1,parent,key,value);
