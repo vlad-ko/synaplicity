@@ -53,3 +53,43 @@ test('Node binding replays batches, divergent pins, missing keys and reused buff
   large.append({path:'main',parent:null,records:Array.from({length:257},(_,i)=>row('r'+i))});
   assert.throws(()=>packed(large.toJSON(),binding),/256/);
 });
+
+import {prepareExpansion} from '../experiments/native/expand.mjs';
+
+test('one-hop expansion keeps pinned payloads, order, UTF-8 and independent results',t=>{
+  if(process.platform!=='linux'||endianness()!=='LE'||spawnSync(process.env.CXX||'g++',['--version']).error)
+    return t.skip('requires little-endian Linux and C++17');
+  const native=compile(false,true);
+  const h=history('file','step');
+  const row=(id,text,refs=[])=>({id,kind:refs.length?'derived':'source',known:1,refs,data:{by:'desk',text}});
+  const base=h.append({path:'main',parent:null,records:[row('shared','Київ ☕'),row('input','"test"')]});
+  const branch=(path,text)=>h.append({path,parent:base,records:[
+    row('local',text),row('a','first',['local','shared']),row('b','second',['shared','input'])
+  ]});
+  const x=branch('x','early'), y=branch('y','late');
+  const nested=h.append({path:'z',parent:x,records:[row('c','nested',['a','b'])]});
+  for(const build of [undefined,native]){
+    const packet=h.toJSON(),read=prepareExpansion(packet,build);
+    packet.commits[0].records[0].data.text='edited';
+    for(const pin of [x,y,nested,x]){
+      const rows=read(pin,['b','a','b']);
+      assert.deepEqual(rows,['b','a','b','shared','input','local'].map(id=>h.get(pin,id)));
+      rows[3].data.text='changed';
+    }
+    assert.deepEqual(read(nested,['c']).map(r=>r.id),['c','a','b']);
+    assert.deepEqual(read(x,[]),[]);
+    assert.throws(()=>read(base,['a']),/Missing record/);
+    assert.throws(()=>read(x,['c']),/Missing record/);
+    assert.throws(()=>read(x,['unknown']),/Unknown record/);
+    assert.throws(()=>read(x,Array(257).fill('a')),/limit/);
+    assert.throws(()=>read(999,[]),/pin/);
+  }
+  const image=(...words)=>Uint32Array.of(...words).buffer;
+  assert.throws(()=>native(image(1,0,0,0,100,0)),/Short body/);
+  assert.throws(()=>native(image(1,0,0,1,2,256,0)),/premise/);
+  assert.throws(()=>native(image(1,0,0,0,2,0,0)),/Trailing/);
+  const lookup=native(image(1,0,0,0,2,0x7d7b));
+  assert.throws(()=>lookup(image(2,0)),/pin/);
+  assert.throws(()=>lookup(image(1,256)),/key/);
+  assert.equal(lookup(image(1,0)),'[{}]');
+});

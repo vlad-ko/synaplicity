@@ -6,11 +6,11 @@ import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {restore} from '../../src/history.mjs';
 
-export function compile(reuse=false){
+export function compile(reuse=false,expand=false){
   const dir=mkdtempSync(join(tmpdir(),'synaplicity-binding-'));
   try {
     const output=join(dir,'index.node');
-    const source=fileURLToPath(new URL('./bridge.cpp',import.meta.url));
+    const source=fileURLToPath(new URL(expand?'./expand.cpp':'./bridge.cpp',import.meta.url));
     const headers=join(dirname(process.execPath),'../include/node');
     execFileSync(process.env.CXX||'g++',['-std=c++17','-O3','-fPIC','-shared','-Wall','-Wextra',
       ...(reuse?['-DREUSE_PAIRS']:[]),'-I'+headers,'-I/usr/include/node',source,'-o',output]);
@@ -19,7 +19,7 @@ export function compile(reuse=false){
 }
 
 // JS control for the same index shape, without marshalling.
-function portable(edits){
+export function portable(edits){
   const count=edits.length/3;
   const roots=new Uint32Array(1+count),nodes=new Uint32Array(2+16*count);
   let used=0;

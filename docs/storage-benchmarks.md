@@ -104,3 +104,5 @@ All readers return detached objects from a fixed in-memory fixture. SQLite uses 
 The [path copying experiment](native.md) compares equivalent C++ and JavaScript index layouts with full copies and indexed SQLite. It measures integer lookups after incremental construction. Keep these results separate from the record retrieval and durable adapter measurements above.
 
 The [application replay](native.md#does-the-advantage-reach-an-application) measures the same packed layout through Node-API, including detached records and evidence inspection. The binding loses on small single-key requests. Keep this workload alongside the isolated loop.
+
+The [single-call replay](native-expansion.md) measures record preparation and expansion separately from native index lookup. Compare the two-read JSON control before attributing improvements to native execution.
