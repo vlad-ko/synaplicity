@@ -4,6 +4,8 @@ Synaplicity stores and retrieves versioned records across alternative histories.
 
 [Project goals and boundaries](docs/charter.md) · [Storage benchmarks](docs/storage-benchmarks.md) · [Native engine research](docs/native.md) · [Reopen a saved history](docs/history.md)
 
+[Independent architecture review · frozen source, reproduction steps and open questions](docs/independent-review.md)
+
 *A memory engine for what if.*
 
 The [history module](docs/history.md) saves revisions and forks. The example below evaluates temporary changes over a fixed snapshot.
