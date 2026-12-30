@@ -76,6 +76,10 @@ Medians across three fresh processes on the same Node 24.24 Linux environment. E
 
 This is a fixed read replay with a 256-ID prototype limit. The application selects evidence and computes withdrawals using its portable store. Only raw route and premise retrieval crosses the boundary. A useful next test is to move a complete bounded operation across once, then measure growing histories under interleaved corrections and reads.
 
+## Complete retrieval in one call
+
+The [follow-up experiment](native-expansion.md) moves record bodies and direct reference retrieval into the native reader. A two-read JavaScript control with pre-encoded records captures most of the improvement. Keep the simple reader for small interactive cases.
+
 ## Promotion criteria
 
 1. Replay actual investigation history through the public API with real IDs, evidence references, reversals, nested forks and sparse values. Test single reads and batches through a native binding. Include host conversion, setup, mixed appends and reads, and p95 latency.
