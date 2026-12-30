@@ -23,7 +23,7 @@ Prepare one [authorized host view](host.md) at one cutoff. The handle captures t
 
 Each call starts from the original state. Only visible sources can be withdrawn. Duplicates count once. The result carries revision, cutoff, omitted IDs and all visible claims with before, after and change fields. Treat states as immutable. Keep the source records to explain route IDs. Temporary withdrawals never write corrections.
 
-The evaluator finds the union of affected paths and scans the saved topological order, reevaluating only affected rows. Large graphs still incur a scan. Keep using the general reader for text queries and timelines.
+When each derived record needs all its inputs and there are no readings or custom rules, the engine indexes outgoing edges. It walks affected paths and checks the surviving support for every claim. Otherwise it scans the saved dependency order and reevaluates affected rows. See the [withdrawal study](withdrawal.md) for costs and counterexamples. Keep using the general reader for text queries and timelines.
 
 ## Reproduce the benchmark
 
