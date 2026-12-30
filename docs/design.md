@@ -1,5 +1,9 @@
 # Keeping more than one possible answer
 
+The engine receives records, permitted views and explicit dependencies. It computes which recorded support survives a change. The caller chooses what to vary and judges what the result means. A count of alternatives carries no probability by itself.
+
+In [Case 01](../examples/platform/case.mjs), several reports rely on one clock. The reader can evaluate that link because the case author supplied it. An omitted link can leave a misleading answer. The [rollback](start.md) uses the same reader without any knowledge of alibis.
+
 A departure board lists 09:45. A gate log says 09:30. A passenger remembers leaving at 10:00. Before putting the three times in one field, ask what each clock timed. A scheduled departure, closing the gate and leaving the ground can all happen on the same morning.
 
 Only put values in competition when they describe the same property of the same event. Keep each original report even when the reports cannot all be accurate.

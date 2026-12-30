@@ -1,5 +1,9 @@
 # Contributing to Synaplicity
 
+Make the first example easy to run and easy to change. A developer should be able to replace the data without editing the engine. [Case 01](examples/platform/case.mjs) is the first showcase. Keep suspects, alibis and other domain rules in the example.
+
+For a query change, show a familiar request, its structured equivalent when supported, and one invalid input. Distinguish a temporary assumption from a saved correction. Check the original answer after each comparison. For a speed claim, report the workload, baseline, latency distribution and storage settings. Measure the whole interaction as well as the individual call.
+
 Start with a claim that could lose a reason. Describe the smallest change that would make it questionable. Show one conclusion that survives the same change. The [witness exercise](docs/witness.md) is an example.
 
 Use invented records. Keep case files, personal notes and credentials out of commits and issues. For a new rule, give its inputs, time units, scope and version. Include an earlier view and one incompatible set of assumptions. Reproduce the answer after replay. A result that still needs a person to interpret it can say so.

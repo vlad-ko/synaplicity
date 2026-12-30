@@ -6,13 +6,29 @@ Synaplicity stores and retrieves versioned records across alternative histories.
 
 *A memory engine for what if.*
 
-We rolled back at 10:05. The trace shows a timeout at 10:03. When did we get the trace?
+The [history module](docs/history.md) saves revisions and forks. The example below evaluates temporary changes over a fixed snapshot.
 
-At 10:07.
+## What if one of them lied?
 
-Synaplicity is a library for revisiting decisions. Keep the evidence behind each explanation, set one source aside and ask what still holds up at a particular moment. The original record stays intact.
+A courier is dead. Five people had keys. Four have alibis. Set aside **one source** and reopen three alibis. Can you find it?
 
-[Try the rollback in three queries](docs/start.md). You’ll need Node.js 24.
+From the repository root, serve the fictional case locally with Python 3. The browser runs the same [reader](src/query.mjs) as the command line. No account, packages or model needed.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [Case 01](http://127.0.0.1:8000/examples/platform/). Inspect the query beside the result. To make it yours, change one dependency in [case.mjs](examples/platform/case.mjs) and reload. For example, give the lift its own clock by treating its time as independent. Which alibi now survives?
+
+## Where the engine fits
+
+The engine evaluates explicit dependencies at a chosen point in history. The intelligence layer chooses questions, supplies interpretations and judges significance. The interface lets a person explore the answer. These roles can share a process.
+
+Today the local reader accepts structured requests and a limited SQL-like language. A separate history module persists records. The browser case lets you challenge one source at a time. [Prepare a view](docs/prepared.md) to compare multiple withdrawals in a single call. Discovery of significant assumptions belongs to the caller.
+
+**Ridiculously fast. Intimately familiar.** That’s the design goal. Run the [comparison benchmark](benchmarks/platform.mjs) to measure in-memory evaluation. Use the [history benchmark](https://github.com/vlad-ko/synaplicity/pull/33) for storage costs.
+
+[Replay a rollback in three queries](docs/start.md) with Node.js 24. [Unspoken Geometry](https://github.com/vlad-ko/unspoken-geometry) uses the reader to explore how people interpret the same conversation.
 
 ## Find your way around
 
@@ -21,5 +37,3 @@ Synaplicity is a library for revisiting decisions. Keep the evidence behind each
 - [Save a history in SQLite](docs/history.md) or explore the [storage design](docs/design.md).
 - [Why we built it](docs/start.md#why-keep-the-alternatives) and [what we borrowed from research](docs/research.md).
 - [Roadmap](docs/roadmap.md) · [Contribute a case](CONTRIBUTING.md)
-
-The API is evolving. Our goal is an AI-native layer where a person can inspect and rerun the exact query an agent used. The current reader is local and read-only.
