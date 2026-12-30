@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What if one of them lied? · Synaplicity</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101917;color:#f4f1de;font:17px/1.5 system-ui}
+main{max-width:970px;margin:auto;padding:4vh 5vw}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header,small,footer,h2{font:600 12px/1.5 monospace;letter-spacing:.1em;text-transform:uppercase}
+header{border-bottom:2px solid;padding-bottom:12px;color:#f7c86a}
+h1{font:normal clamp(2.5rem,6vw,4.4rem)/1 Georgia;margin:28px 0 16px;letter-spacing:-.04em}
+p{max-width:65ch;color:#d0d8cf}
+section{display:grid;grid-template-columns:1fr 1.25fr;gap:6%;margin:26px 0}
+h2,small,a,summary{color:#99d9be}
+button{background:none;color:inherit;border:1px solid #52665c;padding:10px;font:inherit;border-radius:4px;cursor:pointer;text-align:left}
+button:hover{border-color:#f7c86a}
+button[aria-pressed=true]{background:#f7c86a;color:#101917;border-color:transparent}
+#sources{display:grid;gap:7px;grid-template-columns:repeat(2,1fr)}
+#sources button:last-child{grid-column:1/-1}
+.row{border-bottom:1px solid #38473e;padding:11px 0;flex-wrap:wrap}
+.row span{font-size:14px;color:#ace6cc}
+.row .open,strong{color:#ffcb70}
+#note{border-left:2px solid #ffcb70;padding-left:14px;font-size:16px}
+summary{cursor:pointer}
+pre{overflow:auto;background:#0a110f;padding:16px;font-size:13px}
+footer{margin:26px 0}
+@media(max-width:680px){section{display:block}h2{margin-top:20px}button{font-size:15px}footer{flex-wrap:wrap}}
+</style>
+<main>
+<header><span>Synaplicity / Case 01</span><span>21:10 · North Terminal</span></header>
+<h1>What if one of them lied?</h1>
+<p>A courier was killed in the south vault at 21:10. Five people had keys. Four have alibis. Can you challenge <strong>one source</strong> and reopen three alibis?</p>
+<section>
+<div><h2>01 &nbsp; Set aside one source</h2>
+<div id="sources"></div>
+<p id="hint">Each choice starts from the original file. The station reports all show 21:10.</p></div>
+<div aria-live="polite"><h2 id="count"></h2><div id="people"></div><p id="note"></p></div>
+</section>
+<details><summary>Inspect the query and response</summary>
+<p>The case supplies the links. Each timed alibi needs all its inputs. Any surviving route is enough. Open means the file lacks a supported alibi. It says nothing about guilt.</p>
+<pre id="data"></pre>
+<a href="./case.mjs">View the case code</a> · <a href="../../src/query.mjs">View the reader</a></details>
+<footer>Fictional investigation <a href="https://github.com/vlad-ko/synaplicity">Synaplicity on GitHub</a></footer>
+</main>
+<script type="module">
+import {investigate, sources} from './case.mjs';
+const el = id => document.getElementById(id);
+const choices = [...sources.slice(1), sources[0], [undefined, 'Restore all sources']];
+const label = key => sources.find(([id]) => id === key)[1];
+function show(key) {
+  const {alibis,result} = investigate(key);
+  const count = alibis.filter(a => !a.supported).length;
+  el('count').textContent = '02   ' + count + ' of ' + alibis.length + ' without a supported alibi';
+  el('people').replaceChildren(...alibis.map(a => {
+    const row = document.createElement('div');
+    row.className = 'row';
+    const name = document.createElement('b'), status = document.createElement('span');
+    name.textContent = a.name;
+    status.textContent = a.supported ? a.routes.map(label).join(' + ') :
+      a.change === 'lost' ? 'Reopened' : 'Open';
+    if (!a.supported) status.className = 'open';
+    row.append(name,status);
+    return row;
+  }));
+  el('note').textContent = key === 'clock'
+    ? 'Nobody had to lie. Five reports share one clock. Dee still has the independently timed broadcast.'
+    : key ? sources.find(([id]) => id === key)[2] + ' This source is now set aside.'
+    : 'Eli has no recorded alibi. That alone cannot establish guilt.';
+  el('data').textContent = JSON.stringify(result,null,2);
+  choices.forEach(([id],i) => el('sources').children[i].setAttribute('aria-pressed',String(id === key)));
+}
+for (const [id,name] of choices) {
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.onclick = () => show(id);
+  el('sources').append(button);
+}
+show();
+</script>
+</html>

@@ -1,5 +1,16 @@
 # Synaplicity roadmap
 
+## First priority · From a case to a new application
+
+[What if one of them lied?](../README.md#what-if-one-of-them-lied) is the flagship developer example. The first slice has five people, five station reports and one independent broadcast. It uses the existing evidence reader.
+
+1. **Explore.** Let a fresh reader set aside one source, identify which alibis reopen and trace the surviving route. Check that restoring the source returns the original answers.
+2. **Remix.** Watch a developer replace the clock with a source from another domain. Record setup time, the first confusing call and every edit required outside the fixture. Aim for a first successful change in minutes.
+3. **Compare.** Extend the case to multiple assumptions, a late correction and a hypothetical clock offset. Preserve the original view. Require agreement with a simple independent answer key before optimizing.
+4. **Measure.** Capture a real sequence of interactions. Compare full response latency, client calls and memory against a simple reference. Evaluate the [space engine experiment](https://github.com/vlad-ko/synaplicity/pull/28) as an optional optimization. Keep a recoverable source history even if an index is discarded.
+
+The tracks below supply the evidence model, developer interface and a second domain. A shared service depends on demonstrated need.
+
 The reader and local SQLite history work today. The [open epics](https://github.com/vlad-ko/synaplicity/issues?q=is%3Aissue+label%3Aepic) track the work below. Each task includes a way to check the result.
 
 ## 1. Which explanations still fit?

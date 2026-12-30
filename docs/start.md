@@ -1,5 +1,7 @@
 # Reconstruct a rollback
 
+Prefer a visual introduction? [Open the investigation](../README.md#what-if-one-of-them-lied). The incident below uses the same engine from a terminal.
+
 We rolled back at 10:05. The trace shows a timeout at 10:03. Seems reasonable.
 
 When did we get the trace?
