@@ -83,3 +83,18 @@ Linux x64 exploratory run, one fresh process per depth. Times below are microsec
 | 2048 | 29.48 | 2.27 | 29.69 | 2.48 | 7714 | 78.6 / 2.27 | 7.0 / 1.00 |
 
 Repeated distant lookups and misses lose to a prepared Map. At the deepest pin, roughly 260 repeated root reads could repay its construction time on this run. Retain this counterexample. Measure mixed pins and eviction costs before introducing automatic caching. The Map is an application-side alternative for one immutable revision. This test does not compare database products.
+
+## Mixed revision reads and an independent SQLite baseline
+
+Run `for d in 16 2048; do for i in 1 2 3; do node --expose-gc benchmarks/revisions.mjs "$d"; done; done`. Linux x64, Node 24.24, SQLite via node:sqlite. Two chains reuse IDs after one shared root. For each depth and reader, check all expected records and misses before timing. The mixed trace cycles through root, local, intermediate and absent keys across pins. Each table cell is the median over three fresh processes of median batch time per read in microseconds. Eleven measured batches of 1,024 probes follow three warmups, rotating reader order.
+
+| Depth | Workload | get | prepareGet | Indexed SQLite |
+|---:|---|---:|---:|---:|
+| 16 | Mixed | 2.72 | 2.63 | 8.17 |
+| 2048 | Mixed | 21.82 | 3.34 | 13.15 |
+| 2048 | Root | 24.52 | 3.31 | 11.17 |
+| 2048 | Local | 3.80 | 3.83 | 9.71 |
+
+At depth 2,048 the validated history took 152.3 ms and ~3.21 MB JS heap to build. Preparing cost another 6.21 ms and ~0.73 MB. SQLite loaded in 13.76 ms using 430,080 bytes of pages. At depth 16 the corresponding setup times were 3.56, 0.38 and 3.57 ms, with ~84 KB heap, ~41 KB extra heap and 8,192 bytes of pages. GC deltas are noisy and page counts exclude process overhead.
+
+All readers return detached objects from a fixed in-memory fixture. SQLite uses a prepared composite key lookup and JSON decode. The generator supplies subtree ends directly, without commit validation or a mutable history API. Setup numbers describe different work. No durability, concurrency, policy filtering, rendering or general database superiority is measured. SQLite beats unprepared distant reads. Preparation barely helps local reads. At the deep mixed median its extra cost amortizes after roughly 340 reads on an already loaded history. Keep it opt-in.

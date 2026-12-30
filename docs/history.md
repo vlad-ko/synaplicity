@@ -54,6 +54,14 @@ For disk storage use `openHistory(filename,dataset,unit)` from [sqlite.mjs](../s
 
 Like `commit`, this is trusted host access to raw data. It ignores disclosure times, visibility policies, rule evaluation and temporary omissions. Use the scoped reader for untrusted callers. A missing record and a withdrawn source are distinct.
 
+## Compare, correct and revisit
+
+All three operations below are trusted raw history access. They include records hidden by a host policy. Apply authorization before exposing data. These functions operate on a portable history or the result of db.load().
+
+- `store.diff(left,right)` walks back to the common revision, returning its number and two arrays of commits in forward order, each with its revision. It copies only divergent batches. Equal IDs on separate branches remain distinct. This describes recorded changes, leaving semantic equivalence to the caller.
+- Append a source with `data.retracts` pointing at a source already present on this path. `store.withdrawals(pin, asOf)` scans newest first and returns excluded IDs at that disclosure time. A withdrawal can itself be withdrawn. Independent active notices still apply. The host must explicitly union these IDs with temporary omissions for both comparison and minimum search. Ordinary query, view and get continue to show the original records. Never publish a raw withdrawal list to restricted readers. Older validators reject the new optional field.
+- `const read = store.prepareGet()` builds an optional in-memory index covering every revision currently present. Use `read(pin,id)` just like get. Rebuild to include subsequent commits. Preorder subtree ranges let a binary search find a visible record among disjoint uses of one ID. Construction and space are linear in revisions plus records. Lookup grows logarithmically with uses of the ID plus the cost of cloning the result. Prefer get for occasional local reads.
+
 ## Limits
 
 One transaction publishes one batch. The four example batches do not form a single transaction. Loading rebuilds in-memory indexes. A fork shares the parent index up to its pinned revision. The file stores the shared records once. A full view materializes the selected path. Measure larger cases before using this design for long sessions.
