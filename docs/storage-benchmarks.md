@@ -98,3 +98,7 @@ Run `for d in 16 2048; do for i in 1 2 3; do node --expose-gc benchmarks/revisio
 At depth 2,048 the validated history took 152.3 ms and ~3.21 MB JS heap to build. Preparing cost another 6.21 ms and ~0.73 MB. SQLite loaded in 13.76 ms using 430,080 bytes of pages. At depth 16 the corresponding setup times were 3.56, 0.38 and 3.57 ms, with ~84 KB heap, ~41 KB extra heap and 8,192 bytes of pages. GC deltas are noisy and page counts exclude process overhead.
 
 All readers return detached objects from a fixed in-memory fixture. SQLite uses a prepared composite key lookup and JSON decode. The generator supplies subtree ends directly, without commit validation or a mutable history API. Setup numbers describe different work. No durability, concurrency, policy filtering, rendering or general database superiority is measured. SQLite beats unprepared distant reads. Preparation barely helps local reads. At the deep mixed median its extra cost amortizes after roughly 340 reads on an already loaded history. Keep it opt-in.
+
+## Growing histories
+
+The [path copying experiment](native.md) compares equivalent C++ and JavaScript index layouts with full copies and indexed SQLite. It measures integer lookups after incremental construction. Keep these results separate from the record retrieval and durable adapter measurements above.

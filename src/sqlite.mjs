@@ -1,8 +1,7 @@
 import {DatabaseSync} from 'node:sqlite';
-import {history} from './history.mjs';
+import {openBackend} from './backend.mjs';
 
 export function openHistory(filename, dataset, unit) {
-  let cache = history(dataset,unit);
   const db = new DatabaseSync(filename);
   function transaction(work) {
     db.exec('BEGIN IMMEDIATE');
@@ -16,6 +15,19 @@ export function openHistory(filename, dataset, unit) {
     }
   }
   try {
+    const backend = openBackend({
+      transaction,
+      scan(after,visit) {
+        const select=db.prepare('SELECT * FROM history_commits WHERE revision > ? ORDER BY revision');
+        for(const row of select.iterate(after))
+          visit(row.revision,{path:row.path,parent:row.parent,records:JSON.parse(row.records)});
+      },
+      insert(revision,{path,parent,records}) {
+        db.prepare('INSERT INTO history_commits VALUES(?,?,?,?)')
+          .run(revision,path,parent,JSON.stringify(records));
+      },
+      close:()=>db.close()
+    },dataset,unit);
     db.exec('PRAGMA busy_timeout=3000');
     transaction(() => {
       db.exec(`CREATE TABLE IF NOT EXISTS history_meta (
@@ -29,34 +41,9 @@ export function openHistory(filename, dataset, unit) {
       if (meta.version !== 1 || meta.dataset !== dataset || meta.unit !== unit)
         throw new Error('History metadata mismatch');
     });
+    return backend;
   } catch (error) {
     db.close();
     throw error;
   }
-
-  function load(store) {
-    const select = db.prepare('SELECT * FROM history_commits WHERE revision > ? ORDER BY revision');
-    for (const row of select.iterate(store.size)) {
-      const revision = store.append({path:row.path,parent:row.parent,records:JSON.parse(row.records)});
-      if (row.revision !== revision) throw new Error('Missing history revision');
-    }
-    return store;
-  }
-  function append(commit) {
-    try {
-      return transaction(() => {
-        // Refresh under the writer lock before checking the caller's parent.
-        load(cache);
-        const revision = cache.append(commit);
-        const {path,parent,records} = cache.commit(revision);
-        db.prepare('INSERT INTO history_commits VALUES(?,?,?,?)')
-          .run(revision,path,parent,JSON.stringify(records));
-        return revision;
-      });
-    } catch (error) {
-      cache = history(dataset,unit);
-      throw error;
-    }
-  }
-  return Object.freeze({load:()=>load(history(dataset,unit)),append,close:()=>db.close()});
 }
