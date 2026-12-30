@@ -20,7 +20,9 @@ Open [Case 01](http://127.0.0.1:8000/examples/platform/). Inspect the query besi
 
 The engine evaluates explicit dependencies at a chosen point in history. The intelligence layer chooses questions, supplies interpretations and judges significance. The interface lets a person explore the answer. These roles can share a process.
 
-Today the local reader accepts structured requests and a limited SQL-like language. A separate history module persists records. Case 01 tests temporary withdrawal of one source. Multi-source scenarios, automatic discovery of decisive assumptions and performance under large interactive workloads remain open questions.
+Today the local reader accepts structured requests and a limited SQL-like language. A separate history module persists records. The browser case lets you challenge one source at a time. [Prepare a view](docs/prepared.md) to compare multiple withdrawals in a single call. Discovery of significant assumptions belongs to the caller.
+
+**Ridiculously fast. Intimately familiar.** That’s the design goal. Run the [comparison benchmark](benchmarks/platform.mjs) to measure this workload on your hardware.
 
 [Replay a rollback in three queries](docs/start.md) with Node.js 24. [Unspoken Geometry](https://github.com/vlad-ko/unspoken-geometry) uses the reader to explore how people interpret the same conversation.
 

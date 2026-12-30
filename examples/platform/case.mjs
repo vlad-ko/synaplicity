@@ -1,6 +1,6 @@
 // The case author supplies the alibis and their dependencies.
 // Each route needs all its inputs. Any surviving route supports an alibi.
-import {reader} from '../../src/query.mjs';
+import {prepareClaims} from '../../src/query.mjs';
 
 export const people = ['Ada', 'Ben', 'Cy', 'Dee', 'Eli'];
 export const sources = [
@@ -12,7 +12,7 @@ export const sources = [
   ['cafe', 'Café camera', 'Dee appeared in the north café.'],
   ['call', 'Live broadcast', 'An independently timed live interview places Dee across town from the vault.'],
 ];
-const routes = [
+export const routes = [
   ['Ada', 'gate'], ['Ada', 'lift'], ['Ben', 'ticket'],
   ['Cy', 'locker'], ['Dee', 'cafe'], ['Dee', 'call']
 ];
@@ -27,24 +27,19 @@ const records = [
     data:{by, text:name + ' has a timed alibi via ' + id, supports:name.toLowerCase()}
   }))
 ];
-const run = reader((dataset, path, at) =>
-  dataset === 'platform' && path === 'main' && at === 1
-    ? {revision:'platform-v1', unit:'disclosure', start:1, mode:'record',
-       records, rules:new Map(), allow:() => true}
-    : null);
+export const view = {revision:'platform-v1', unit:'disclosure', start:1, mode:'record',
+  records, rules:new Map(), allow:() => true};
+const compare = prepareClaims(view, 1);
 
-export function investigate(without) {
-  if (without !== undefined && !sources.some(([id]) => id === without))
-    throw new RangeError('Choose one of the listed sources');
-  const request = {dataset:'platform', path:'main', asOf:1,
-    where:{field:'kind',value:'claim'},
-    ...(without === undefined ? {select:['id','state']} : {without, select:['id','before','after','change']})};
-  const result = run(request);
+export function investigate(without = []) {
+  if (typeof without === "string" && !sources.some(([id]) => id === without))
+    throw new RangeError("Choose one of the listed sources");
+  const result = compare({without:Array.isArray(without) ? without : [without]});
   const alibis = result.rows.map(row => ({
     name:people.find(name => name.toLowerCase() === row.id),
-    supported:(row.after ?? row.state).status === 'supported',
-    routes:(row.after ?? row.state).via.map(id => id.slice(4)),
-    change:row.change ?? 'unchanged'
+    supported:row.after.status === 'supported',
+    routes:row.after.via.map(id => id.slice(4)),
+    change:row.change
   }));
   return {alibis, result};
 }
