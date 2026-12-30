@@ -1,6 +1,8 @@
 # Synaplicity store architecture
 
-**Design proposal · opened 27 December 2026**
+**Shared backend proposal · opened 27 December 2026**
+
+The [storage charter](charter.md) defines the engine independently of this adapter proposal. Use the [history workload](storage-benchmarks.md) before attributing a limit to a database or runtime.
 
 Should the first shared store run on ordinary PostgreSQL? What would justify moving part of Synaplicity into an extension?
 

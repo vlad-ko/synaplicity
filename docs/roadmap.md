@@ -2,6 +2,10 @@
 
 The reader and local SQLite history work today. The [open epics](https://github.com/vlad-ko/synaplicity/issues?q=is%3Aissue+label%3Aepic) track the work below. Each task includes a way to check the result.
 
+## Storage priority · Share the prefix
+
+The [charter](charter.md) sets the project direction. The [first storage probe](storage-benchmarks.md) found a validation index rebuilt per path. Compare shared prefix indexes before adding another backend. Then measure selective historical reads, late corrections and branch diffs. Keep the existing research tracks below as clients and correctness checks for that work.
+
 ## 1. Which explanations still fit?
 
 [Epic #12](https://github.com/vlad-ko/synaplicity/issues/12) includes [the first implementation](readings.md) of [competing readings](https://github.com/vlad-ko/synaplicity/issues/24). Preserve each explanation and its citations on one history. Compare against an [independent answer key](https://github.com/vlad-ko/synaplicity/issues/15) before adding [incompatible choices](https://github.com/vlad-ko/synaplicity/issues/16) and [late corrections](https://github.com/vlad-ko/synaplicity/issues/17).

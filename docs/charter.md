@@ -1,0 +1,50 @@
+# Synaplicity storage charter
+
+**Project direction · 30 December 2026**
+
+Synaplicity is a versioned storage and retrieval engine for applications that explore alternatives. A developer should be able to save a change against any retained revision, retrieve exactly what was visible there, and compare divergent histories without managing a separate copy of the dataset per possibility.
+
+**Ridiculously fast. Intimately familiar.** Keep branch and small-write costs tied to the change wherever possible. Let callers use familiar reads and writes, explicit revision handles and inspectable data. Publish the supported query subset and errors. Performance claims require a reproducible workload and an equally correct baseline.
+
+This page governs the product scope. The [benchmark plan](storage-benchmarks.md) defines the evidence for architecture decisions. Older proposals and demonstrations remain useful history. To change direction, update this page and record the new workload, evidence and trade-off in the same review.
+
+## What “infinite possibilities” means
+
+The caller need not enumerate futures or declare a fixed number of branches. Any retained revision can acquire more descendants. A branch is a named head pointing into shared history. Space is spent on the changes actually recorded, necessary metadata and justified indexes. An application can also describe alternatives with constraints and query a bounded slice without saving every combination. Resources, retention and the cost of results are finite. A billion combinations described by one rule are not a billion stored versions.
+
+## Responsibilities
+
+| Layer | Owns |
+|---|---|
+| Store | Stable record and revision identity, parent links, atomic commits, snapshots, retrieval of supplied relationships and history, isolation, durable recovery and eventually efficient diffs. |
+| Derived access paths | Rebuildable indexes, caches, optional dependency evaluation and symbolic representations. Every answer is scoped to a revision, permitted view and relevant rule versions. |
+| Application and intelligence | Decide what to record, derive relationships, propose assumptions, judge credibility and interpret significance. The host authenticates the caller and supplies access policy. |
+| Unspoken Geometry | Let people explore, inspect and reproduce a result. A visual experiment supplies a workload. Its rendering speed cannot establish storage performance. |
+
+An optional evaluator may apply supplied rules. Automatic discovery, general mathematical optimization and simulation are separate workloads. Treat a slow application as a reason to trace the request before changing storage.
+
+## Semantics and implementation status
+
+| Operation | Contract | Current implementation |
+|---|---|---|
+| Append | Commit one batch against an expected parent or fail without partial state. | Local history and SQLite adapter. |
+| Fork | Pin any retained revision. Later edits on either path cannot alter another. | First append to a new path creates a fork. No separate empty fork operation. |
+| Read | Pin the dataset, revision and visibility boundary. Retrieve the smallest useful result. | Full path materialization, then reader filtering. The raw history is trusted host data. A raw view is not a permission boundary. |
+| Mutate | Keep the previous revision. Record replacement, withdrawal or correction as a new change with stable identity and provenance. | Append-only records. Generic replacement, tombstones and supersession are targets. Temporary source omission is a read operation. |
+| Compare | Return changed records and links between two pins. Keep a temporary assumption separate from a saved branch. | Single-view evidence comparisons exist. General indexed branch diff is a target. |
+| Recover | Reopen with identical heads, ancestry and answers. | SQLite replays saved commits. Targeted lazy recovery remains open. |
+
+A commit revision records storage order. Event time records when something happened. Disclosure time records when evidence became available in the modeled view. Preserve all three distinctions. A correction received today can concern yesterday without rewriting yesterday's saved answer.
+
+## First acceptance trace
+
+Save a case at R1. Fork A and B from R1. In A record a disputed clock. In B record a second independent time source. Advance the original to R2 with a late correction. Reopen and read R1, R2, A and B in arbitrary order. Verify the exact source IDs, parentage and contents. Compare A with B. Discard an unsaved experiment and verify no head moved. Repeat with a deployment trace and a late incident report without changing storage code.
+
+This is a target contract. The [first measurement](storage-benchmarks.md) covers sibling appends, isolation and recovery only. The current model preserves the correction as another record. It cannot yet resolve a generic replacement automatically.
+
+## Decision rules
+
+1. Fix the storage trace and independent expected answers before selecting an algorithm.
+2. A store change must preserve earlier reads, sibling isolation and recovery. Include one adversarial shape and a cheaper alternative. Count setup and memory alongside steady-state latency.
+3. Keep the portable library and SQLite as the reference until a measured storage limitation warrants another adapter. Try a shared index before changing runtimes. Reconsider the index if lookup, validation or recovery costs erase the gain.
+4. A use case earns a place in the storage suite when it introduces a distinct read, mutation or history pattern. A harder compute problem alone does not qualify.
