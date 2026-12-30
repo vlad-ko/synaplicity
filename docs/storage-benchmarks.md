@@ -47,6 +47,21 @@ In [history.mjs](../src/history.mjs), a new path builds a Map from the full ance
 
 Proposed engineering gate for this fixture: at least 4× lower retained JS heap for 10,000 × 64, identical answers, and no more than 20% regression in median full-view or reopen time on paired runs. Reject if cheap forks merely defer a large penalty to the first read. Treat this as a local experiment threshold, not a product SLA.
 
+## Shared branch indexes • 2026-12-30
+
+Each path indexes its own changes and retains a link to the exact parent revision. This removes repeated indexing of shared records. Missing IDs and distant references can now require a lookup at every level of a deeply nested history. Full views still copy visible records. Measure deep chains before extending the result beyond siblings.
+
+Run `node --expose-gc benchmarks/history.mjs 10000 64` on 4501c54 and this change. Repeat with 1000 records. Linux x64, Node 24.24, SQLite 3.54.1, five fresh process pairs per size, alternating order. Medians of the file-backed results for 64 one-record siblings follow. Times are milliseconds.
+
+| Parent rows | Index | Incremental JS heap bytes | Fork + write p50 / p95 | Reopen + load | Full view p50 / p95 | Closed bytes |
+|---:|---|---:|---:|---:|---:|---:|
+| 1,000 | copied | 1,877,872 | 0.077 / 0.230 | 5.383 | 0.672 / 1.046 | 106,496 |
+| 1,000 | shared | 55,768 | 0.026 / 0.088 | 2.374 | 0.641 / 0.895 | 106,496 |
+| 10,000 | copied | 29,384,088 | 0.878 / 2.249 | 74.511 | 7.256 / 9.586 | 901,120 |
+| 10,000 | shared | 81,288 | 0.028 / 0.116 | 17.281 | 6.980 / 8.400 | 901,120 |
+
+The local adoption threshold passed at 10,000 rows. Forced-GC deltas are noisy and exclude native memory. Both versions use the same SQLite adapter. This isolates an index change within Synaplicity. A competitive comparison still needs an independently implemented baseline with matching guarantees.
+
 ## Planned matrix
 
 - Vary one factor at a time first: prefix size, history depth, sibling count, mutation size and overlap. Then mix hot and cold branches, active writers, abandoned branches and late corrections. Bound each run by a declared resource budget.
