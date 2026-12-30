@@ -1,0 +1,55 @@
+# Benchmark the history, then the application
+
+[Storage charter](charter.md) · [Runnable first probe](../benchmarks/history.mjs)
+
+## Research translated into tests
+
+| Reference | What to borrow | Adaptation for Synaplicity |
+|---|---|---|
+| [BranchBench, benchmark design and evaluation](https://www.cs.columbia.edu/~kkaffes/papers/branchbench_arxiv26.pdf) | Measure branch lifecycle operations alongside a full branch, mutation and evaluation loop. Vary depth and fan-out. | Measure fork plus first commit, subsequent writes, first read, steady reads and abandonment separately. Track parent workload degradation with active children. |
+| [Decibel, versioning benchmark](https://livinglab.mit.edu/wp-content/uploads/2015/12/decibel-paper.pdf) | Compare multiple branching patterns and single-version, multi-version and difference operations. | Hold logical content constant. Compare a line, wide siblings and a nested tree. Retrieve one version, many versions and the differences between two distant pins. |
+| [Benchmarking Bitemporal Database Systems, §3.3](https://websci.informatik.uni-freiburg.de/publications/EDBT2014-Benchmarking-Bitemporal-Database-Systems.pdf) | Combine as-of reads, key histories and ranges over two time dimensions. | Record a late correction. Query the same historical event before and after disclosure at separate saved revisions. Check the earlier answer survives reopening. |
+
+These are workload adaptations. No published benchmark scores are claimed. Our disclosure clock is application-specific and does not substitute for a database transaction clock.
+
+## First probe · one change per sibling
+
+Use Node 24.24.0 from the repository root. Use a fresh process for each run.
+
+```sh
+node --test tests/history-benchmark.test.mjs
+for run in 1 2 3; do
+  for n in 100 1000 10000; do node --expose-gc benchmarks/history.mjs "$n" 64; done
+  node --expose-gc benchmarks/history.mjs 10000 8
+done
+```
+
+The root is one batch. Each sibling appends one distinct source to the same parent. The harness checks the full original and every child against the input arrays, including parent ID, record order and sibling isolation. It first runs the portable history, then the file-backed adapter. A fork includes validation and its first write. Reopen includes connection setup, loading and replay. Full views after load include copying every visible record in Node. They are not indexed point queries.
+
+### Baseline on 5edd7f8
+
+Linux x64, AMD EPYC 9V45, Node 24.24.0, SQLite 3.54.1. Median of three fresh processes. Times in milliseconds. Fork p50 and p95 are medians of per-run percentiles. The 8-sibling run is for memory comparison only.
+
+| Root rows | Siblings | SQLite adapter fork p50 / p95 | Reopen and load | Full view p50 | Heap growth during forks | DB file growth |
+|---:|---:|---:|---:|---:|---:|---:|
+| 100 | 64 | 0.035 / 0.093 | 1.43 | 0.068 | 0.26 MiB | 8 KiB |
+| 1,000 | 64 | 0.077 / 0.156 | 6.99 | 0.731 | 1.79 MiB | 12 KiB |
+| 10,000 | 64 | 0.734 / 1.073 | 72.17 | 7.026 | 28.02 MiB | 12 KiB |
+| 10,000 | 8 | — | 24.18 | 7.374 | 3.56 MiB | 0 KiB |
+
+The portable history alone grew by 27.66 MiB at 10,000 × 64. The two paths share implementation, so this is a diagnostic control, not an independent performance competitor. Heap growth is the difference in JS heap used after forced collection before and after forks. It excludes native SQLite memory. File growth is the main file after closing minus the main file after the root commit. Existing free page space can absorb writes. Neither number measures physical bytes written. OS cache was not flushed. No inference, rendering, competing writers, power loss or physical disk guarantees were tested.
+
+### What to fix first
+
+In [history.mjs](../src/history.mjs), a new path builds a Map from the full ancestor chain for ID and reference validation. The persisted parent is shared, but each child retains its own prefix index. [SQLite load](../src/sqlite.mjs) replays the same work. The observed growth is consistent with this design. It does not establish a SQLite limit.
+
+**Next comparison.** Keep the persisted format fixed. Compare current per-path maps with a shared immutable prefix and small per-branch overlays. Pin the exact parent, including forks from old revisions after later appends. A mutable shared map would leak future IDs. Test duplicates, missing references, stale writers, deep chains and reopening. Compare against a simple indexed SQLite parent/delta table with equal durability before claiming an advantage over ordinary SQL.
+
+Proposed engineering gate for this fixture: at least 4× lower retained JS heap for 10,000 × 64, identical answers, and no more than 20% regression in median full-view or reopen time on paired runs. Reject if cheap forks merely defer a large penalty to the first read. Treat this as a local experiment threshold, not a product SLA.
+
+## Planned matrix
+
+- Vary one factor at a time first: prefix size, history depth, sibling count, mutation size and overlap. Then mix hot and cold branches, active writers, abandoned branches and late corrections. Bound each run by a declared resource budget.
+- Compare complete copies as an oracle at small scale, indexed parent/delta storage and the candidate. Require matching visibility, payload, isolation, sync policy and result cardinality. Include head, arbitrary old revision, key history, diff, full snapshot, restore and reclamation. Mark unsupported operations explicitly.
+- Report time to first result, throughput at stated concurrency, p50/p95 and p99 only with adequate samples, bytes per change, read and write amplification, resident memory, recovery and retained space after cleanup. Keep durable writes separate from in-memory speculation.
+- Use captured interactions from Unspoken Geometry and a second domain. Separate storage time, optional support evaluation, transfer and painting. Keep earlier counting, withdrawal and minimum-search experiments in the evaluator suite.
