@@ -29,9 +29,9 @@ An optional evaluator may apply supplied rules. Automatic discovery, general mat
 |---|---|---|
 | Append | Commit one batch against an expected parent or fail without partial state. | Local history and SQLite adapter. |
 | Fork | Pin any retained revision. Later edits on either path cannot alter another. | First append to a new path creates a fork. No separate empty fork operation. |
-| Read | Pin the dataset, revision and visibility boundary. Retrieve the smallest useful result. | Trusted single-record lookup by revision and ID. Filtered readers still materialize a full path. The raw history is trusted host data. A raw view is not a permission boundary. |
-| Mutate | Keep the previous revision. Record replacement, withdrawal or correction as a new change with stable identity and provenance. | Append-only records. Generic replacement, tombstones and supersession are targets. Temporary source omission is a read operation. |
-| Compare | Return changed records and links between two pins. Keep a temporary assumption separate from a saved branch. | Single-view evidence comparisons exist. General indexed branch diff is a target. |
+| Read | Pin the dataset, revision and visibility boundary. Retrieve the smallest useful result. | Trusted single-record lookup by revision and ID, optionally prepared across pins. Filtered readers still materialize a full path. The raw history is trusted host data. A raw view is not a permission boundary. |
+| Mutate | Keep the previous revision. Record replacement, withdrawal or correction as a new change with stable identity and provenance. | Append-only source withdrawals and reversals are explicit via withdrawals(pin, asOf). Generic replacement and tombstones remain targets. Temporary source omission is a read operation. |
+| Compare | Return changed records and links between two pins. Keep a temporary assumption separate from a saved branch. | Single-view evidence comparisons exist. Raw diff returns divergent commits and the common revision. Semantic comparison belongs to the host. |
 | Recover | Reopen with identical heads, ancestry and answers. | SQLite replays saved commits. Targeted lazy recovery remains open. |
 
 A commit revision records storage order. Event time records when something happened. Disclosure time records when evidence became available in the modeled view. Preserve all three distinctions. A correction received today can concern yesterday without rewriting yesterday's saved answer.
