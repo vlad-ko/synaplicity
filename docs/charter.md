@@ -12,6 +12,10 @@ This page governs the product scope. The [benchmark plan](storage-benchmarks.md)
 
 The caller need not enumerate futures or declare a fixed number of branches. Any retained revision can acquire more descendants. A branch is a named head pointing into shared history. Space is spent on the changes actually recorded, necessary metadata and justified indexes. An application can also describe alternatives with constraints and query a bounded slice without saving every combination. Resources, retention and the cost of results are finite. A billion combinations described by one rule are not a billion stored versions.
 
+## Implementation direction
+
+The stable public contract belongs to the engine. Keep persistence interchangeable and maintain a portable implementation for browser clients. Pursue a native execution path and research a dedicated physical format independently. Require equivalent semantics, realistic workloads and recovery evidence before changing defaults. The [native research report](native.md) records the first experiment and adoption criteria.
+
 ## Responsibilities
 
 | Layer | Owns |
@@ -27,7 +31,7 @@ An optional evaluator may apply supplied rules. Automatic discovery, general mat
 
 | Operation | Contract | Current implementation |
 |---|---|---|
-| Append | Commit one batch against an expected parent or fail without partial state. | Local history and SQLite adapter. |
+| Append | Commit one batch against an expected parent or fail without partial state. | Shared backend with volatile and SQLite drivers, plus portable history. |
 | Fork | Pin any retained revision. Later edits on either path cannot alter another. | First append to a new path creates a fork. No separate empty fork operation. |
 | Read | Pin the dataset, revision and visibility boundary. Retrieve the smallest useful result. | Trusted single-record lookup by revision and ID, optionally prepared across pins. Filtered readers still materialize a full path. The raw history is trusted host data. A raw view is not a permission boundary. |
 | Mutate | Keep the previous revision. Record replacement, withdrawal or correction as a new change with stable identity and provenance. | Append-only source withdrawals and reversals are explicit via withdrawals(pin, asOf). Generic replacement and tombstones remain targets. Temporary source omission is a read operation. |
