@@ -270,6 +270,65 @@ export function reader(resolve, {fullScan = false} = {}) {
   };
 }
 
+// In a positive graph, each intermediate route requires every parent.
+// Withholding a source invalidates exactly its descendants up to the
+// terminal claims. Compile those edges once, stopping before each claim
+// because any of its routes can independently preserve support.
+function positiveComparisons(ordered, next, claims, base, revision, asOf) {
+  const rank = new Map(ordered.map((row,i) => [row.id,i]));
+  const source = new Map();
+  const count = ordered.length - claims.length;
+  const start = new Uint32Array(count+1);
+  const links = [];
+  for (let i=0;i<count;i++) {
+    const row = ordered[i];
+    if (row.kind === 'source') source.set(row.id,i);
+    for (const id of next.get(row.id) ?? []) {
+      const target = rank.get(id);
+      if (target < count) links.push(target);
+    }
+    start[i+1] = links.length;
+  }
+  const edges = Uint32Array.from(links);
+  const outputs = claims.map(({id,refs}) => ({
+    id, before:base.get(id), inputs:refs.map(ref => rank.get(ref))
+  }));
+  const queue = new Uint32Array(count);
+  const down = new Uint8Array(count);
+  return function compare({without=[]}={}) {
+    if (!Array.isArray(without)) throw new TypeError('Expected an array of source IDs');
+    const ids = [...new Set(without)];
+    for (const id of ids) if (!source.has(id)) unavailable();
+    let size=0;
+    for (const id of ids) {
+      const i = source.get(id);
+      down[i]=1;
+      queue[size++]=i;
+    }
+    for (let k=0;k<size;k++) {
+      const i = queue[k];
+      for (let j=start[i];j<start[i+1];j++) {
+        const child=edges[j];
+        if (down[child]) continue;
+        down[child]=1;
+        queue[size++]=child;
+      }
+    }
+    try {
+      const rows = outputs.map(({id,before,inputs}) => {
+        if (!inputs.some(i => down[i]))
+          return {id,before,after:before,change:'unchanged'};
+        const via = before.via.filter((_,i) => !down[inputs[i]]);
+        const after = state(via.length ? 'supported' : 'unsupported',via);
+        return {id,before,after,change:difference(before,after,true)};
+      });
+      return {revision,asOf,without:ids,rows};
+    } finally {
+      for (let i=0;i<size;i++) down[queue[i]]=0;
+    }
+  };
+}
+
 // Prepare one already-authorized view. Capture the dependency graph and
 // evaluate the unmodified state once. Callers replace this handle on any
 // change to the revision, permissions, rules or disclosure boundary.
@@ -286,6 +345,8 @@ export function prepareClaims(view, asOf) {
     base.set(row.id, Object.freeze(result));
     if (row.kind === 'claim') claims.push(row);
   }
+  if (ordered.every(row => row.kind !== 'reading' && !row.rule))
+    return positiveComparisons(ordered,next,claims,base,revision,asOf);
   return function compare({without = []} = {}) {
     if (!Array.isArray(without)) throw new TypeError('Expected an array of source IDs');
     const changed = new Set();
