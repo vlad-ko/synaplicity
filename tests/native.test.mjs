@@ -12,3 +12,44 @@ test('native and portable path copying agree on the entire image and every answe
   assert.equal(report.probes,65536);
   assert.equal(report.results.cppPacked.bytes,report.results.jsPacked.bytes);
 });
+
+import {compile,readers,packed} from '../experiments/native/records.mjs';
+import {history} from '../src/history.mjs';
+
+test('Node binding replays batches, divergent pins, missing keys and reused buffers',t=>{
+  if(process.platform!=='linux'||endianness()!=='LE'||spawnSync(process.env.CXX||'g++',['--version']).error)
+    return t.skip('requires little-endian Linux and C++17');
+  const binding=compile(), reuse=compile(true);
+  for(const build of [binding,reuse]){
+    assert.throws(()=>build(new ArrayBuffer(4)),/triples/);
+    assert.throws(()=>build(Uint32Array.of(1,0,1).buffer),/edit/);
+    assert.throws(()=>build(Uint32Array.of(0,256,1).buffer),/edit/);
+    const get=build(Uint32Array.of(0,255,1).buffer);
+    assert.throws(()=>get(new ArrayBuffer(12)),/pairs/);
+    assert.throws(()=>get(Uint32Array.of(2,255).buffer),/lookup/);
+    assert.throws(()=>get(Uint32Array.of(1,256).buffer),/lookup/);
+    assert.equal(new Uint32Array(get(Uint32Array.of(1,255).buffer))[0],1);
+  }
+  const store=history('reports','step');
+  const row=(id,text=id)=>({id,kind:'source',known:1,data:{by:'test',text}});
+  const root=store.append({path:'main',parent:null,records:[row('a'),row('b')]});
+  const left=store.append({path:'left',parent:root,records:[row('c','left')]});
+  const right=store.append({path:'main',parent:root,records:[row('c','right')]});
+  const child=store.append({path:'nested',parent:left,records:[
+    {...row('notice'),data:{by:'test',text:'withdrawn',retracts:'b'}},
+    {...row('reverse'),data:{by:'test',text:'restored',retracts:'notice'}}
+  ]});
+  for(const make of Object.values(readers(store.toJSON(),binding,reuse))){
+    const read=make();
+    for(const pin of [left,right,child,root,child,left]){
+      for(const ids of [['c','b','a'],['missing','c','missing'],['notice','reverse'],[],Array(65).fill('c')])
+        assert.deepEqual(read(pin,ids),ids.map(id=>store.get(pin,id)));
+      read(pin,['a'])[0].data.text='edited';
+      assert.equal(read(pin,['a'])[0].data.text,'a');
+      assert.throws(()=>read(999,['a']),/revision/);
+    }
+  }
+  const large=history('reports','step');
+  large.append({path:'main',parent:null,records:Array.from({length:257},(_,i)=>row('r'+i))});
+  assert.throws(()=>packed(large.toJSON(),binding),/256/);
+});
