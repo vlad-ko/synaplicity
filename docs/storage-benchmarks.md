@@ -106,3 +106,5 @@ The [path copying experiment](native.md) compares equivalent C++ and JavaScript 
 The [application replay](native.md#does-the-advantage-reach-an-application) measures the same packed layout through Node-API, including detached records and evidence inspection. The binding loses on small single-key requests. Keep this workload alongside the isolated loop.
 
 The [single-call replay](native-expansion.md) measures record preparation and expansion separately from native index lookup. Compare the two-read JSON control before attributing improvements to native execution.
+
+[Interleaved corrections and reads](native-growth.md) reports whole-trace ranges and raw environment data for four readers. Keep the low-read counterexample when evaluating changes.

@@ -93,3 +93,46 @@ test('one-hop expansion keeps pinned payloads, order, UTF-8 and independent resu
   assert.throws(()=>lookup(image(1,256)),/key/);
   assert.equal(lookup(image(1,0)),'[{}]');
 });
+
+import {followExpansion} from '../experiments/native/expand.mjs';
+test('incremental expansion preserves past revisions and rejects partial native writes',t=>{
+  if(process.platform!=='linux'||endianness()!=='LE'||spawnSync(process.env.CXX||'g++',['--version']).error)
+    return t.skip('requires little-endian Linux and C++17');
+  const native=compile(false,true);
+  const h=history('case','step');
+  const images=[];
+  const reader=followExpansion(h,initial=>{
+    const call=native(initial);
+    images.push(initial.byteLength);
+    return buffer=>{
+      if(new Uint32Array(buffer)[0]===0) images.push(buffer.byteLength);
+      return call(buffer);
+    };
+  });
+  assert.equal(reader.sync(),0);
+  const source=(id,text)=>({id,known:1,kind:'source',data:{by:'test',text}});
+  const root=h.append({path:'main',parent:null,records:[source('x','first')]});
+  assert.equal(reader.sync(),1);
+  const fork=path=>h.append({path,parent:root,records:[
+    source('y',path),{...source('route','proof'),kind:'derived',refs:['x','y']}
+  ]});
+  const a=fork('other'),b=fork('main');
+  assert.throws(()=>reader.read(a,['route']),/pin/);
+  assert.equal(reader.sync(),3);
+  assert.equal(reader.sync(),3);
+  assert.equal(images.length,3);
+  assert.equal(images[1],images[2]);
+  assert.equal(reader.indexBytes,12+5*68);
+  for(const pin of [a,b,a]) assert.deepEqual(reader.read(pin,['route']),
+    ['route','x','y'].map(id=>h.get(pin,id)));
+  assert.throws(()=>reader.read(root,['route']),/Missing/);
+  assert.deepEqual(reader.read(root,['x']),[h.get(root,'x')]);
+  const image=(...words)=>Uint32Array.of(...words).buffer;
+  const call=native(image(1,0,0,0,2,0x7d7b));
+  // First new edit is valid. The second points beyond its own parent.
+  assert.throws(()=>call(image(0,2,1,1,0,2,0x7d7b,99,2,0,2,0x7d7b)),/Invalid record/);
+  assert.throws(()=>call(image(2,1)),/Invalid pin/);
+  assert.equal(call(image(1,0)),'[{}]');
+  call(image(0,1,1,1,0,2,0x7d7b));
+  assert.equal(call(image(2,1)),'[{}]');
+});

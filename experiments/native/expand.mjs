@@ -35,11 +35,11 @@ export function prepareExpansion(packet,build,twoReads=false){
   read.indexBytes=12+68*(rows.length-1);
   return read;
 }
-function native(build,words,rows,edits){
-  const data=new Uint32Array(words);
+function encode(words,rows,edits,offset=0){
+  const data=new Uint32Array(words+offset);
   const bytes=Buffer.from(data.buffer);
-  data[0]=rows.length-1;
-  let pos=1;
+  data[offset]=rows.length-1;
+  let pos=1+offset;
   for(let i=1;i<rows.length;i++){
     const row=rows[i];
     data.set([edits[3*i-3],edits[3*i-2],row.refs.length,row.bytes,...row.refs],pos);
@@ -47,7 +47,13 @@ function native(build,words,rows,edits){
     bytes.write(row.body,pos*4,row.bytes,'utf8');
     pos+=Math.ceil(row.bytes/4);
   }
-  const lookup=build(data.buffer);
+  return data.buffer;
+}
+function native(build,words,rows,edits){
+  const lookup=build(encode(words,rows,edits));
+  return requests(lookup);
+}
+function requests(lookup){
   const buffers=new Map();
   return (pin,keys)=>{
     const request=buffers.get(keys.length)??new Uint32Array(keys.length+1);
@@ -77,4 +83,51 @@ function js(rows,edits,twoReads){
     for(const ref of refs) append(ref);
     return '['+result.join(',')+']';
   };
+}
+
+// Follow one trusted, append-only JSON history. Publish each complete
+// revision independently. Readers can still address old pins after a failure.
+export function followExpansion(store,build){
+  const ids=new Map(),pins=[0];
+  let lookup,invoke,edits=0,imageBytes=4;
+  function sync(){
+    while(pins.length<=store.size){
+      const {parent,records}=store.commit(pins.length);
+      if(edits+records.length>65536) throw new RangeError('Index limit');
+      let previous=pins[parent??0],words=1;
+      const pending=new Map(),rows=[null],links=[];
+      const key=id=>ids.get(id)??pending.get(id);
+      for(const row of records){
+        if(key(row.id)===undefined) pending.set(row.id,ids.size+pending.size);
+        if(ids.size+pending.size>256) throw new RangeError('Index limit');
+        const body=JSON.stringify(row),bytes=Buffer.byteLength(body);
+        const refs=(row.refs??[]).map(key);
+        words+=4+refs.length+Math.ceil(bytes/4);
+        links.push(previous,key(row.id));
+        previous=edits+rows.length;
+        links.push(previous);
+        rows.push({body,bytes,refs});
+      }
+      if(imageBytes+4*(words-1)>64*1024*1024) throw new RangeError('Image limit');
+      const buffer=encode(words,rows,links,lookup?1:0);
+      if(lookup) lookup(buffer);
+      else {lookup=build(buffer);invoke=requests(lookup);}
+      for(const [id,slot] of pending) ids.set(id,slot);
+      edits+=records.length;
+      imageBytes+=4*(words-1);
+      pins.push(previous);
+    }
+    return pins.length-1;
+  }
+  function read(pin,keys){
+    if(!Number.isSafeInteger(pin)||!pins[pin]) throw new RangeError('Invalid pin');
+    if(!keys.length) return [];
+    if(keys.length>256) throw new RangeError('Request limit');
+    return JSON.parse(invoke(pins[pin],keys.map(id=>{
+      if(!ids.has(id)) throw new Error('Unknown record');
+      return ids.get(id);
+    })));
+  }
+  return {sync,read,get size(){return pins.length-1;},get imageBytes(){return imageBytes;},
+    get indexBytes(){return 12+68*edits;}};
 }

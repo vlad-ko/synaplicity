@@ -39,3 +39,5 @@ The 22-record fixture uses a 3,424-byte input image and 1,508 bytes of packed no
 ## Next decision
 
 Test amortization under changing histories. Measure preparation and invalidation with one, ten and hundreds of reads between corrections. Track process memory and preserve previous pins. The native path earns adoption only if it improves total workload cost and keeps the same public behavior.
+
+[Growing histories experiment](native-growth.md) measures updates, setup and reads together. The optional incremental path keeps older pins available.
