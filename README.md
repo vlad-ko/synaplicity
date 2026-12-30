@@ -2,13 +2,15 @@
 
 *A memory engine for what if.*
 
-We rolled back at 10:05. The trace shows a timeout at 10:03. When did we get the trace?
+Synaplicity is an experimental embedded storage engine for multidimensional possibility spaces. Define the choices, record a constraint and query the combinations that remain at any saved version.
 
-At 10:07.
+[Try the 17 billion example](docs/spaces.md) or run it in memory with Node.js 24.
 
-Synaplicity is a library for revisiting decisions. Keep the evidence behind each explanation, set one source aside and ask what still holds up at a particular moment. The original record stays intact.
+```sh
+node examples/space.mjs
+```
 
-[Try the rollback in three queries](docs/start.md). You’ll need Node.js 24.
+The separate evidence reader explains how a decision was reached. [Replay a rollback in three queries](docs/start.md) to see which explanations survive when a source is set aside.
 
 ## Find your way around
 
@@ -18,4 +20,4 @@ Synaplicity is a library for revisiting decisions. Keep the evidence behind each
 - [Why we built it](docs/start.md#why-keep-the-alternatives) and [what we borrowed from research](docs/research.md).
 - [Roadmap](docs/roadmap.md) · [Contribute a case](CONTRIBUTING.md)
 
-The API is evolving. Our goal is an AI-native layer where a person can inspect and rerun the exact query an agent used. The current reader is local and read-only.
+The API is evolving. Our goal is an AI-native layer where a person can inspect and rerun the exact query an agent used. The evidence reader is read-only. The space API writes to a local SQLite file or memory.

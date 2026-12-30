@@ -1,5 +1,13 @@
 # Synaplicity roadmap
 
+## How much work does a constraint cause?
+
+Start with the [embedded space engine](spaces.md). It can preview and commit range exclusions, count and sample the remaining combinations, and revisit a version. Two workloads with the same answer can have very different storage costs.
+
+The next experiment is to reduce that difference. Compare paired and separated dimensions under identical restrictions. Measure committed write latency, distinct nodes across history and filtered reads. Any ordering change must preserve historical counts and the declared order of sample rows. Compare against the enumerated reference before accepting a speedup.
+
+## Evidence replay
+
 The reader and local SQLite history work today. The [open epics](https://github.com/vlad-ko/synaplicity/issues?q=is%3Aissue+label%3Aepic) track the work below. Each task includes a way to check the result.
 
 ## 1. Which explanations still fit?
