@@ -2,10 +2,10 @@ name: research
 
 on:
   pull_request:
-    paths: ['research/possibility/**', 'research/adaptive/**', '.github/workflows/research.yml']
+    paths: ['research/possibility/**', 'research/adaptive/**', 'research/choosing/**', '.github/workflows/research.yml']
   push:
     branches: [main]
-    paths: ['research/possibility/**', 'research/adaptive/**', '.github/workflows/research.yml']
+    paths: ['research/possibility/**', 'research/adaptive/**', 'research/choosing/**', '.github/workflows/research.yml']
 
 permissions:
   contents: read
@@ -52,3 +52,24 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Explanations and storage layouts give the replayed answer
         run: python3 test_adaptive.py
+
+  choosing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: research/choosing
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r ../adaptive/requirements.txt
+      - name: Every method matches an exhaustive checker, and broken ones are caught
+        run: python3 check.py
+      - name: Published scores follow from the raw results
+        run: |
+          python3 score.py results/held.jsonl | diff - results/score.txt
+          python3 score.py results/fresh.jsonl | diff - results/score_fresh.txt

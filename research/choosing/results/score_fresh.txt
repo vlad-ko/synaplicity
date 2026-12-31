@@ -1,0 +1,45 @@
+90 streams. 810 runs. Failures: {'solver': 0, 'careful': 0, 'brisk': 0} 
+
+method     total s  geo-mean ms  median p50 us  median p99 us  worst event ms  most memory MB
+solver       114.5          557          133.9            464              19               63
+careful       44.5          187            3.1            486              16               75
+brisk         47.2          192            4.3            490              14               71
+
+careful against solver: total 0.39x, per-stream 0.34x, tail acceptable on 89%, faster on 87 of 90. KEEP SOLVER
+
+brisk against solver: total 0.41x, per-stream 0.34x, tail acceptable on 100%, faster on 87 of 90. ADOPT
+
+brisk against careful: total 1.06x, per-stream 1.03x, tail acceptable on 100%, faster on 42 of 90. KEEP CAREFUL
+
+by mix, total s
+archive    {'solver': 29.65, 'careful': 25.85, 'brisk': 25.13} searches per question {'solver': 2.0, 'careful': 1.46, 'brisk': 1.46}
+clustered  {'solver': 18.63, 'careful': 2.84, 'brisk': 2.82} searches per question {'solver': 2.0, 'careful': 0.18, 'brisk': 0.18}
+mixed      {'solver': 22.44, 'careful': 5.42, 'brisk': 5.42} searches per question {'solver': 2.0, 'careful': 0.34, 'brisk': 0.35}
+scatter    {'solver': 23.1, 'careful': 8.65, 'brisk': 12.19} searches per question {'solver': 2.0, 'careful': 0.6, 'brisk': 0.72}
+steady     {'solver': 20.7, 'careful': 1.7, 'brisk': 1.7} searches per question {'solver': 2.0, 'careful': 0.11, 'brisk': 0.12}
+
+by case, total s
+linked-16-3      {'solver': 2.44, 'careful': 1.07, 'brisk': 1.09}
+linked-32-3      {'solver': 4.58, 'careful': 2.24, 'brisk': 2.31}
+linked-24-2      {'solver': 3.38, 'careful': 1.51, 'brisk': 1.53}
+shared-4000      {'solver': 7.63, 'careful': 2.8, 'brisk': 3.14}
+shared-16000     {'solver': 35.93, 'careful': 11.21, 'brisk': 12.31}
+otel-600         {'solver': 1.26, 'careful': 0.54, 'brisk': 0.55}
+otel-1800        {'solver': 2.85, 'careful': 1.16, 'brisk': 1.16}
+weak-80          {'solver': 0.42, 'careful': 0.32, 'brisk': 0.31}
+weak-200         {'solver': 0.51, 'careful': 0.35, 'brisk': 0.37}
+adversarial-60   {'solver': 0.71, 'careful': 0.51, 'brisk': 0.5}
+adversarial-150  {'solver': 0.89, 'careful': 0.56, 'brisk': 0.53}
+parity-120       {'solver': 1.45, 'careful': 1.0, 'brisk': 0.97}
+grid-1600        {'solver': 3.48, 'careful': 1.36, 'brisk': 1.46}
+grid-8000        {'solver': 21.7, 'careful': 9.76, 'brisk': 9.79}
+checks-300       {'solver': 2.76, 'careful': 1.15, 'brisk': 1.18}
+checks-2000      {'solver': 13.0, 'careful': 4.38, 'brisk': 4.44}
+shifts-200       {'solver': 1.16, 'careful': 0.74, 'brisk': 0.74}
+shifts-2000      {'solver': 10.37, 'careful': 3.79, 'brisk': 4.86}
+
+after reopening, medians
+solver    {'open_ms': 14.85, 'first_ms': 0.71, 'old_us': 343.5, 'stored_bytes': 182272.0} largest open 94.5
+careful   {'open_ms': 14.85, 'first_ms': 0.79, 'old_us': 381.0, 'stored_bytes': 182272.0} largest open 95.2
+brisk     {'open_ms': 15.0, 'first_ms': 0.8, 'old_us': 379.0, 'stored_bytes': 182272.0} largest open 93.8
+repeat spread, careful: median max/min 1.02

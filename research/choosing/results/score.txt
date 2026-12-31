@@ -1,0 +1,53 @@
+94 streams. 1128 runs. Failures: {'solver': 0, 'careful': 0, 'summary': 3, 'selector': 0} 
+
+method     total s  geo-mean ms  median p50 us  median p99 us  worst event ms  most memory MB
+solver       139.0          621          121.7            483              39               64
+careful       45.5          205            3.2            512              15               79
+summary      115.0          332            6.8            584             521              421
+selector      52.6          229            4.7            565             457              414
+
+careful against solver: total 0.33x, per-stream 0.33x, tail acceptable on 86%, faster on 94 of 94. KEEP SOLVER
+
+selector against careful: total 1.16x, per-stream 1.12x, tail acceptable on 100%, faster on 5 of 94. KEEP CAREFUL
+
+selector against solver: total 0.38x, per-stream 0.37x, tail acceptable on 79%, faster on 92 of 94. KEEP SOLVER
+
+summary against careful: total 2.52x, per-stream 1.62x, tail acceptable on 88%, faster on 0 of 94. KEEP CAREFUL
+
+Perfect choice in hindsight between careful and summary: 1.000x careful. Summary faster on: []
+If updating a summary cost nothing it would win on 6 streams: [('shared-4000-s1053', 'clustered'), ('shared-16000-s1069', 'steady'), ('checks-300-s1239', 'steady'), ('checks-300-s1240', 'clustered'), ('shared-4000-s3000', 'steady'), ('checks-300-s3002', 'steady')]
+Selector built a summary on 10 streams and went back on 5 . Time spent deciding and building: 6.74 s
+
+by mix, total s
+archive    {'solver': 31.01, 'careful': 24.48, 'summary': 34.79, 'selector': 24.78} searches per question {'solver': 2.0, 'careful': 1.44, 'summary': 1.38, 'selector': 1.44}
+clustered  {'solver': 16.44, 'careful': 2.67, 'summary': 7.47, 'selector': 2.82} searches per question {'solver': 2.0, 'careful': 0.19, 'summary': 0.16, 'selector': 0.19}
+mixed      {'solver': 22.19, 'careful': 5.84, 'summary': 11.03, 'selector': 6.11} searches per question {'solver': 2.0, 'careful': 0.39, 'summary': 0.37, 'selector': 0.39}
+scatter    {'solver': 23.85, 'careful': 7.22, 'summary': 53.28, 'selector': 12.81} searches per question {'solver': 2.0, 'careful': 0.52, 'summary': 0.51, 'selector': 0.52}
+steady     {'solver': 45.49, 'careful': 5.33, 'summary': 8.37, 'selector': 6.07} searches per question {'solver': 2.0, 'careful': 0.12, 'summary': 0.1, 'selector': 0.12}
+
+by case, total s
+linked-16-3      {'solver': 2.2, 'careful': 1.05, 'summary': 1.21, 'selector': 1.11}
+linked-32-3      {'solver': 4.62, 'careful': 2.09, 'summary': 2.45, 'selector': 2.25}
+linked-24-2      {'solver': 9.68, 'careful': 2.32, 'summary': 2.85, 'selector': 2.56}
+shared-4000      {'solver': 20.26, 'careful': 4.89, 'summary': 17.27, 'selector': 5.44}
+shared-16000     {'solver': 32.2, 'careful': 10.19, 'summary': 46.64, 'selector': 14.63}
+otel-600         {'solver': 1.32, 'careful': 0.6, 'summary': 0.73, 'selector': 0.65}
+otel-1800        {'solver': 3.29, 'careful': 1.28, 'summary': 1.58, 'selector': 1.36}
+weak-80          {'solver': 0.51, 'careful': 0.39, 'summary': 0.44, 'selector': 0.41}
+weak-200         {'solver': 0.66, 'careful': 0.4, 'summary': 0.49, 'selector': 0.44}
+adversarial-60   {'solver': 0.69, 'careful': 0.48, 'summary': 0.55, 'selector': 0.53}
+adversarial-150  {'solver': 1.2, 'careful': 0.75, 'summary': 0.87, 'selector': 0.82}
+parity-120       {'solver': 1.07, 'careful': 0.73, 'summary': 0.79, 'selector': 0.77}
+grid-1600        {'solver': 9.92, 'careful': 2.14, 'summary': 4.0, 'selector': 2.25}
+grid-8000        {'solver': 20.54, 'careful': 6.64, 'summary': 20.11, 'selector': 6.82}
+checks-300       {'solver': 7.66, 'careful': 2.17, 'summary': 2.99, 'selector': 2.69}
+checks-2000      {'solver': 12.04, 'careful': 5.17, 'summary': 7.19, 'selector': 5.55}
+shifts-200       {'solver': 1.14, 'careful': 0.63, 'summary': 0.78, 'selector': 0.66}
+shifts-2000      {'solver': 10.0, 'careful': 3.58, 'summary': 4.01, 'selector': 3.65}
+
+after reopening, medians
+solver    {'open_ms': 15.4, 'first_ms': 0.74, 'old_us': 347.5, 'stored_bytes': 202752.0} largest open 96.1
+careful   {'open_ms': 15.3, 'first_ms': 0.82, 'old_us': 367.5, 'stored_bytes': 202752.0} largest open 96.0
+summary   {'open_ms': 50.1, 'first_ms': 8.21, 'old_us': 368, 'stored_bytes': 200704} largest open 401.5
+selector  {'open_ms': 15.25, 'first_ms': 0.81, 'old_us': 373.5, 'stored_bytes': 202752.0} largest open 95.4
+repeat spread, careful: median max/min 1.03
