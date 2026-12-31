@@ -12,6 +12,24 @@ Use invented records. Keep case files, personal notes and credentials out of com
 
 Read the [charter](docs/charter.md). Name the read or mutation that changes, give an independent expected history and show how to reproduce it after reopening. For performance work, include the [workload](docs/storage-benchmarks.md), a simple alternative, a case that can lose, setup costs and a rejection criterion. Keep computation, visualization and storage timings separate. Record any proposed change of scope in the charter.
 
+## Editorial principle
+
+**Lead with the ambition. Demonstrate the possibility. Explain the engineering.**
+
+Use this order for the README, project introductions and new feature guides. Follow one example from the opening question through the explanation.
+
+1. **Ambition.** Start with the problem a developer wants to solve. How can an application revise a connection without losing the evidence behind the earlier answer?
+2. **Possibility.** Show one change the reader can try. In the [walkthrough](docs/walkthrough.md), a studio withdraws a report. The reader can still revisit the original alibi.
+3. **Engineering.** Trace that result to the saved revision, the withdrawal and the application’s query. Introduce the runtime and storage options when the reader needs to run or save the example.
+
+Keep the distinction between research goals and working behavior explicit. If the application supplies a relationship, say so. A research goal such as learning connections from experience should never read like a shipped feature. For reference pages and troubleshooting, lead with the operation or symptom.
+
+Before publishing, check three things.
+
+- Can a newcomer explain why this matters after reading the opening?
+- Can they reproduce the example and tell what changed and what stayed the same?
+- Can they distinguish what works today from what we hope to build?
+
 ## Writing a procedure
 
 Explain the consequence first. “Changing the clock moves every frame in this interval.” Then state where to run the example and what the reader will see. If the result can be mistaken for something else, put the distinction next to it.
