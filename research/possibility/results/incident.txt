@@ -10,4 +10,4 @@
 8 differ on ['a-cause', 'a-lock-log', 'b-ci', 'b-no-flag', 'b-oncall-ok'] | explained by ['a-lock-log + b-ci + b-oncall-ok']
 8 reverse ['a-lock-log + b-oncall-ok']
 9 at hour 80 {'deploy_bad': [20, 8], 'deploy_before_errors': [14, 14], 'cache_cold': [0, 28], 'db_slow': [8, 20], 'oncall_ok': [4, 24]} over triggers [2, 1]
-10 [(3, 'necessary'), (5, 'necessary'), (72, 'possible'), (80, 'possible'), (90, 'possible'), (96, 'necessary')]
+10 [('decision', 'necessary'), (3, 'necessary'), (5, 'necessary'), (72, 'possible'), (80, 'possible'), (90, 'possible'), (96, 'necessary')]

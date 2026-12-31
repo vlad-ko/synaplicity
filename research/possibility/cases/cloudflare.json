@@ -91,6 +91,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 1,
    "branch": "main"
   },
@@ -105,6 +106,7 @@
     "kv_fault"
    ],
    "tag": "documented",
+   "time": "sourced",
    "revision": 2,
    "branch": "main"
   },
@@ -123,6 +125,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 3,
    "branch": "main"
   },
@@ -141,6 +144,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 4,
    "branch": "main"
   },
@@ -155,6 +159,7 @@
     "proxy_err"
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 5,
    "branch": "main"
   },
@@ -173,6 +178,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 6,
    "branch": "main"
   },
@@ -183,6 +189,7 @@
    "note": "Dashboard logins fail from 11:30",
    "says": "login_err",
    "tag": "documented",
+   "time": "sourced",
    "revision": 7,
    "branch": "main"
   },
@@ -193,6 +200,7 @@
    "note": "KV seen as degraded when the incident call opens",
    "says": "kv_err",
    "tag": "documented",
+   "time": "sourced",
    "revision": 8,
    "branch": "main"
   },
@@ -203,6 +211,7 @@
    "note": "Widespread authentication failures",
    "says": "access_err",
    "tag": "documented",
+   "time": "sourced",
    "revision": 9,
    "branch": "main"
   },
@@ -216,6 +225,7 @@
    ],
    "for": "kv-is-the-cause",
    "tag": "assumed",
+   "time": "estimated",
    "revision": 10,
    "branch": "main"
   },
@@ -229,6 +239,7 @@
    ],
    "for": "attack-is-the-cause",
    "tag": "assumed",
+   "time": "estimated",
    "revision": 11,
    "branch": "main"
   },
@@ -243,6 +254,7 @@
    ],
    "for": "proxy-is-the-common-cause",
    "tag": "assumed",
+   "time": "estimated",
    "revision": 12,
    "branch": "main"
   },
@@ -252,6 +264,7 @@
    "known": 35,
    "note": "11:32 to 13:05, traffic changes and account limits aimed at KV",
    "tag": "documented",
+   "time": "sourced",
    "basis": "kv-is-the-cause",
    "revision": 13,
    "branch": "main"
@@ -263,6 +276,7 @@
    "note": "The post places this in the early investigation without a time. 11:40 is assumed",
    "says": "status_down",
    "tag": "documented",
+   "time": "estimated",
    "revision": 14,
    "branch": "main"
   },
@@ -281,6 +295,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 15,
    "branch": "main"
   },
@@ -295,6 +310,7 @@
     "ddos"
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 16,
    "branch": "main"
   },
@@ -305,6 +321,7 @@
    "note": "The post places this in the early investigation without a time. 11:40 is assumed",
    "says": "on_off",
    "tag": "documented",
+   "time": "estimated",
    "revision": 17,
    "branch": "main"
   },
@@ -332,6 +349,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 18,
    "branch": "main"
   },
@@ -342,24 +360,8 @@
    "note": "Turnstile fails to load. Time assumed",
    "says": "turnstile_err",
    "tag": "documented",
+   "time": "estimated",
    "revision": 19,
-   "branch": "main"
-  },
-  {
-   "id": "bypass-works",
-   "kind": "evidence",
-   "known": 125,
-   "note": "13:05, KV and Access recover when routed around the core proxy",
-   "says": [
-    "and",
-    [
-     "not",
-     "kv_fault"
-    ],
-    "proxy_err"
-   ],
-   "tag": "inferred",
-   "revision": 20,
    "branch": "main"
   },
   {
@@ -368,7 +370,27 @@
    "known": 125,
    "note": "13:05, bypass deployed",
    "tag": "documented",
+   "time": "sourced",
    "basis": "proxy-is-the-common-cause",
+   "revision": 20,
+   "branch": "main"
+  },
+  {
+   "id": "bypass-works",
+   "kind": "evidence",
+   "known": 125,
+   "note": "13:05, KV and Access recover when routed around the core proxy. The source gives one time for both, so placing the result second is assumed",
+   "says": [
+    "and",
+    [
+     "not",
+     "kv_fault"
+    ],
+    "proxy_err"
+   ],
+   "learned_from": "bypass",
+   "tag": "inferred",
+   "time": "sourced",
    "revision": 21,
    "branch": "main"
   },
@@ -387,6 +409,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 22,
    "branch": "main"
   },
@@ -401,6 +424,7 @@
     "proxy_fault"
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 23,
    "branch": "main"
   },
@@ -419,6 +443,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 24,
    "branch": "main"
   },
@@ -429,6 +454,7 @@
    "note": "13:37, team confident the file is the trigger",
    "says": "bad_file",
    "tag": "documented",
+   "time": "sourced",
    "revision": 25,
    "branch": "main"
   },
@@ -445,6 +471,7 @@
    ],
    "for": "file-is-the-cause",
    "tag": "assumed",
+   "time": "estimated",
    "revision": 26,
    "branch": "main"
   },
@@ -454,6 +481,7 @@
    "known": 157,
    "note": "13:37, rollback begins",
    "tag": "documented",
+   "time": "sourced",
    "basis": "file-is-the-cause",
    "revision": 27,
    "branch": "main"
@@ -467,7 +495,9 @@
     "not",
     "other_module"
    ],
+   "learned_from": "roll-back-file",
    "tag": "inferred",
+   "time": "sourced",
    "revision": 28,
    "branch": "main"
   },
@@ -488,6 +518,7 @@
     ]
    ],
    "tag": "inferred",
+   "time": "sourced",
    "revision": 29,
    "branch": "main"
   },
@@ -509,6 +540,7 @@
     ]
    ],
    "tag": "documented",
+   "time": "estimated",
    "revision": 30,
    "branch": "main"
   },
@@ -526,6 +558,7 @@
     ]
    ],
    "tag": "documented",
+   "time": "estimated",
    "revision": 31,
    "branch": "main"
   },
@@ -543,6 +576,7 @@
     ]
    ],
    "tag": "documented",
+   "time": "estimated",
    "revision": 32,
    "branch": "main"
   }

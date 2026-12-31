@@ -25,3 +25,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## OpenTelemetry demo service graph
+
+`research/possibility/otel-compose.yaml` is copied unchanged from the [OpenTelemetry demo](https://github.com/open-telemetry/opentelemetry-demo) at commit a062719f, under the Apache License 2.0. Its license is kept in `research/possibility/otel-compose.LICENSE`. Only its dependency graph is used, as a benchmark workload.

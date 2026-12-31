@@ -149,6 +149,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 1,
    "branch": "main"
   },
@@ -167,6 +168,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 2,
    "branch": "main"
   },
@@ -185,6 +187,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 3,
    "branch": "main"
   },
@@ -203,6 +206,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 4,
    "branch": "main"
   },
@@ -221,6 +225,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 5,
    "branch": "main"
   },
@@ -239,6 +244,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 6,
    "branch": "main"
   },
@@ -249,6 +255,7 @@
    "note": "Redshift API errors from 23:47",
    "says": "redshift1",
    "tag": "documented",
+   "time": "sourced",
    "revision": 7,
    "branch": "main"
   },
@@ -259,6 +266,7 @@
    "note": "DynamoDB error rates rise at 23:48",
    "says": "ddb_err",
    "tag": "documented",
+   "time": "sourced",
    "revision": 8,
    "branch": "main"
   },
@@ -269,6 +277,7 @@
    "note": "Service errors begin",
    "says": "lambda1",
    "tag": "documented",
+   "time": "sourced",
    "revision": 9,
    "branch": "main"
   },
@@ -279,6 +288,7 @@
    "note": "Service errors begin",
    "says": "sts1",
    "tag": "documented",
+   "time": "sourced",
    "revision": 10,
    "branch": "main"
   },
@@ -289,6 +299,7 @@
    "note": "Service errors begin",
    "says": "signin1",
    "tag": "documented",
+   "time": "sourced",
    "revision": 11,
    "branch": "main"
   },
@@ -299,6 +310,7 @@
    "note": "Service errors begin",
    "says": "connect1",
    "tag": "documented",
+   "time": "sourced",
    "revision": 12,
    "branch": "main"
   },
@@ -313,6 +325,7 @@
    ],
    "for": "dns-broke-dynamodb",
    "tag": "assumed",
+   "time": "estimated",
    "revision": 13,
    "branch": "main"
   },
@@ -331,6 +344,7 @@
    ],
    "for": "dynamodb-explains-all",
    "tag": "assumed",
+   "time": "estimated",
    "revision": 14,
    "branch": "main"
   },
@@ -341,6 +355,7 @@
    "note": "00:38, engineers identify the DNS state as the source",
    "says": "dns_bad",
    "tag": "documented",
+   "time": "sourced",
    "revision": 15,
    "branch": "main"
   },
@@ -354,6 +369,7 @@
     "sts1_own"
    ],
    "tag": "inferred",
+   "time": "sourced",
    "revision": 16,
    "branch": "main"
   },
@@ -367,6 +383,7 @@
     "signin1_own"
    ],
    "tag": "inferred",
+   "time": "sourced",
    "revision": 17,
    "branch": "main"
   },
@@ -380,6 +397,7 @@
     "redshift1_own"
    ],
    "tag": "inferred",
+   "time": "sourced",
    "revision": 18,
    "branch": "main"
   },
@@ -393,6 +411,7 @@
     "lambda1_own"
    ],
    "tag": "inferred",
+   "time": "sourced",
    "revision": 19,
    "branch": "main"
   },
@@ -403,6 +422,7 @@
    "note": "Queue polling stays impaired",
    "says": "sqs_stuck",
    "tag": "documented",
+   "time": "sourced",
    "revision": 20,
    "branch": "main"
   },
@@ -427,6 +447,7 @@
     ]
    ],
    "tag": "inferred",
+   "time": "sourced",
    "revision": 21,
    "branch": "main"
   },
@@ -446,6 +467,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 22,
    "branch": "main"
   },
@@ -456,6 +478,7 @@
    "note": "Launches fail from 02:25",
    "says": "ec2_err",
    "tag": "documented",
+   "time": "sourced",
    "revision": 23,
    "branch": "main"
   },
@@ -470,6 +493,7 @@
     "real_shortage"
    ],
    "tag": "documented",
+   "time": "sourced",
    "revision": 24,
    "branch": "main"
   },
@@ -484,6 +508,7 @@
     "ddb_err"
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 25,
    "branch": "main"
   },
@@ -498,6 +523,7 @@
     "leases_lost"
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 26,
    "branch": "main"
   },
@@ -512,26 +538,30 @@
    ],
    "for": "leases-block-launches",
    "tag": "assumed",
+   "time": "estimated",
    "revision": 27,
-   "branch": "main"
-  },
-  {
-   "id": "overload-recognised",
-   "kind": "evidence",
-   "known": 266,
-   "note": "04:14, engineers throttle work and restart hosts. The report gives no time for the diagnosis",
-   "says": "lease_overload",
-   "tag": "inferred",
-   "revision": 28,
    "branch": "main"
   },
   {
    "id": "restart-lease-managers",
    "kind": "decision",
    "known": 266,
-   "note": "04:14, selective restarts",
+   "note": "04:14, throttling and selective restarts",
    "tag": "documented",
+   "time": "sourced",
    "basis": "leases-block-launches",
+   "revision": 28,
+   "branch": "main"
+  },
+  {
+   "id": "overload-recognised",
+   "kind": "evidence",
+   "known": 266,
+   "note": "Read back from the 04:14 action. The report gives no time for the diagnosis, so it cannot count as a reason for acting",
+   "says": "lease_overload",
+   "learned_from": "restart-lease-managers",
+   "tag": "inferred",
+   "time": "estimated",
    "revision": 29,
    "branch": "main"
   },
@@ -545,6 +575,7 @@
     "connect1_own"
    ],
    "tag": "inferred",
+   "time": "sourced",
    "revision": 30,
    "branch": "main"
   },
@@ -565,6 +596,7 @@
     ]
    ],
    "tag": "inferred",
+   "time": "sourced",
    "revision": 31,
    "branch": "main"
   },
@@ -583,6 +615,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 32,
    "branch": "main"
   },
@@ -604,6 +637,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 33,
    "branch": "main"
   },
@@ -614,6 +648,7 @@
    "note": "05:30, connection errors begin",
    "says": "nlb_err",
    "tag": "documented",
+   "time": "sourced",
    "revision": 34,
    "branch": "main"
   },
@@ -628,6 +663,7 @@
     "backlog"
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 35,
    "branch": "main"
   },
@@ -642,6 +678,7 @@
    ],
    "for": "health-checks-cause-errors",
    "tag": "assumed",
+   "time": "estimated",
    "revision": 36,
    "branch": "main"
   },
@@ -652,6 +689,7 @@
    "note": "06:21, propagation latency rises",
    "says": "backlog",
    "tag": "documented",
+   "time": "sourced",
    "revision": 37,
    "branch": "main"
   },
@@ -662,6 +700,7 @@
    "note": "06:52, monitoring detects the health check problem",
    "says": "flapping",
    "tag": "documented",
+   "time": "sourced",
    "revision": 38,
    "branch": "main"
   },
@@ -681,6 +720,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 39,
    "branch": "main"
   },
@@ -691,6 +731,7 @@
    "note": "Errors return",
    "says": "lambda3",
    "tag": "documented",
+   "time": "sourced",
    "revision": 40,
    "branch": "main"
   },
@@ -710,6 +751,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 41,
    "branch": "main"
   },
@@ -720,6 +762,7 @@
    "note": "Errors return",
    "says": "connect3",
    "tag": "documented",
+   "time": "sourced",
    "revision": 42,
    "branch": "main"
   },
@@ -739,6 +782,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 43,
    "branch": "main"
   },
@@ -749,6 +793,7 @@
    "note": "Errors return",
    "says": "sts3",
    "tag": "documented",
+   "time": "sourced",
    "revision": 44,
    "branch": "main"
   },
@@ -771,6 +816,7 @@
    ],
    "for": "one-chain-from-dns",
    "tag": "assumed",
+   "time": "estimated",
    "revision": 45,
    "branch": "main"
   },
@@ -780,6 +826,7 @@
    "known": 588,
    "note": "09:36, automatic health check failover disabled",
    "tag": "documented",
+   "time": "sourced",
    "basis": "health-checks-cause-errors",
    "revision": 46,
    "branch": "main"
@@ -808,7 +855,9 @@
      "ddb_again"
     ]
    ],
+   "learned_from": "disable-failover",
    "tag": "inferred",
+   "time": "sourced",
    "revision": 47,
    "branch": "main"
   },
@@ -822,6 +871,7 @@
     "sts3_own"
    ],
    "tag": "inferred",
+   "time": "sourced",
    "revision": 48,
    "branch": "main"
   },
@@ -835,6 +885,7 @@
     "lambda3_own"
    ],
    "tag": "inferred",
+   "time": "sourced",
    "revision": 49,
    "branch": "main"
   },
@@ -848,6 +899,7 @@
     "connect3_own"
    ],
    "tag": "inferred",
+   "time": "sourced",
    "revision": 50,
    "branch": "main"
   },
@@ -867,6 +919,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 51,
    "branch": "main"
   },
@@ -888,6 +941,7 @@
     ]
    ],
    "tag": "documented",
+   "time": "estimated",
    "revision": 52,
    "branch": "main"
   },
@@ -901,6 +955,7 @@
     "backlog_other"
    ],
    "tag": "documented",
+   "time": "estimated",
    "revision": 53,
    "branch": "main"
   }

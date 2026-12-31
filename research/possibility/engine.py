@@ -184,7 +184,8 @@ class Engine(Resolver):
         d=next(r for r in s.c['log'] if r['id']==decision)
         base=dict(v,known=None); lim=set()
         full=[r for r in s.c['log'] if s._visible(r,base)]
-        return [(t,s.word(*(lambda q:(q[0],q[1][d['basis']]))(s.sets(dict(v,known=t))))) for t in sorted({r['known'] for r in full if r['known']>=d['known'] and (v['known'] is None or r['known']<=v['known'])})]
+        at=s.sets(dict(v,revision=d['revision']-1,known=d['known'])); first=('decision',s.word(at[0],at[1][d['basis']]))
+        return [first]+[(t,s.word(*(lambda q:(q[0],q[1][d['basis']]))(s.sets(dict(v,known=t))))) for t in sorted({r['known'] for r in full if r['known']>=d['known'] and (v['known'] is None or r['known']<=v['known'])})]
     def _visible(s,r,v):
         b,top=v['branch'],v['revision'] or len(s.c['log'])
         while True:

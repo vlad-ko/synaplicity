@@ -30,3 +30,7 @@ def load(path):
     c['conclusions']=sorted(concl); return c
 def V(branch='main',revision=None,known=None,aside=(),suppose=True):
     return dict(branch=branch,revision=revision,known=known,aside=tuple(aside),suppose=suppose)
+def at_decision(case,d):
+    """The view a decision-maker had: everything recorded before the decision, known by then. Records sharing its timestamp but written later are out."""
+    r=next(x for x in case['log'] if x['id']==d) if isinstance(d,str) else d
+    return V(r['branch'],revision=r['revision']-1,known=r['known'])

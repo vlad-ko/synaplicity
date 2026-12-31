@@ -47,6 +47,8 @@ A record is **visible** if it is on the branch (or inherited from a parent befor
 
 "Unsupported" does not mean false.
 
+**Judging a decision.** Read the revision before the decision, with the decision's own known limit. Time alone is not enough: a result recorded in the same minute would count as a reason for the action that caused it.
+
 ## 4. The ten questions
 
 | # | Question | Exact answer |
@@ -60,7 +62,7 @@ A record is **visible** if it is on the branch (or inherited from a parent befor
 | 7 | What survives across these alternatives? | For a list of views, which conclusions are necessary in all, in some, or in none |
 | 8 | Why do two views disagree on C? | The in-force records that differ, and every smallest set of them that, switched in the first view, gives the second view's verdict. Both views must share the same `suppose` |
 | 9 | How would each observation split the possibilities? | For each candidate, the count of W in each outcome. Outcomes must cover W without overlap or the request is rejected |
-| 10 | When did a decision lose its basis? | The verdict at each known time from the decision onward, the first loss, and any restoration |
+| 10 | When did a decision lose its basis? | The verdict just before the decision was recorded, then at each known time onward, the first loss, and any restoration |
 
 For 3 and 4 rules stay in force. Only evidence is removed.
 

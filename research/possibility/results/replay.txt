@@ -30,8 +30,8 @@
 
 published report (1 worlds over 39 unknowns)
 - one-chain-from-dns: necessary (needs assumptions and inferences)
-- decision restart-lease-managers at 04:14 PDT: basis was necessary
-- decision disable-failover at 09:36 PDT: basis was necessary
+- decision restart-lease-managers at 04:14 PDT: basis was possible (reading by time alone would say necessary, by including overload-recognised)
+- decision disable-failover at 09:36 PDT: basis was necessary (reading by time alone would say necessary, by including nlb-recovers)
 
 ## Cloudflare, 18 November 2025
 
@@ -55,7 +55,7 @@ published report (1 worlds over 39 unknowns)
 - attack-is-the-cause: unsupported
 - file-is-the-cause: necessary (needs inferences)
 - decision repair-kv at 11:35 UTC: basis was possible
-- decision bypass at 13:05 UTC: basis was necessary
+- decision bypass at 13:05 UTC: basis was possible (reading by time alone would say necessary, by including bypass-works)
 - decision roll-back-file at 13:37 UTC: basis was possible
 
 ## Hawaii false missile alert, 13 January 2018
@@ -78,7 +78,7 @@ published report (1 worlds over 39 unknowns)
 
 April report (6 worlds over 15 unknowns)
 - believed-it-was-real: necessary (documented facts alone)
-- decision public-explanation at 09:13 HST: basis was necessary
+- decision public-explanation at 09:13 HST: basis was possible (reading by time alone would say necessary, by including governor-account, trust-official)
 
 **Investigators**
 
@@ -101,9 +101,17 @@ Cloudflare 12:00, how each observation would split what is left (ddos, no ddos, 
   status_attacked [8, 14] attack verdict if true / false: ['necessary', 'possible']
   status_chance [14, 8] attack verdict if true / false: ['possible', 'necessary']
   is the attack theory necessary anywhere before 13:37? ['possible', 'possible', 'possible', 'possible']
-Hawaii 16 January: wrong-button is necessary to the public, possible to investigators; smallest differences that explain it: [['trust-official'], ['governor-account']]
-Hawaii 29 January: wrong-button is necessary to the public, possible to investigators; smallest differences that explain it: [['trust-official'], ['governor-account']]
-Hawaii 31 January: wrong-button is unsupported to the public, unsupported to investigators; smallest differences that explain it: [[]]
+Hawaii 16 January: wrong-button is necessary to the public, possible to investigators; either record alone explains it: [['governor-account'], ['trust-official']]
+Hawaii 29 January: wrong-button is necessary to the public, possible to investigators; either record alone explains it: [['governor-account'], ['trust-official']]
+Hawaii 31 January: wrong-button is unsupported to the public, unsupported to investigators; either record alone explains it: [[]]
 AWS 09:36 PDT health-checks-cause-errors necessary | single records it cannot lose: [] | larger breakers, size: how many: {2: 4}
 AWS 13:20 PDT one-chain-from-dns possible | single records it cannot lose: - | larger breakers, size: how many: -
 AWS published report one-chain-from-dns necessary | single records it cannot lose: ['connect-recovers-again', 'lambda-recovers-again', 'nlb-recovers', 'report-chain', 'sts-recovers-again'] | larger breakers, size: how many: {2: 4, 3: 6, 5: 8, 8: 243}
+
+## What the Hawaii difference rests on
+09:40 on 13 January, as recorded: public necessary, investigators possible
+09:40 on 13 January, without trust-official: public possible, investigators possible
+09:40 on 13 January, without i-statement: public necessary, investigators possible
+15 January, as recorded: public necessary, investigators possible
+15 January, without trust-official: public possible, investigators possible
+15 January, without i-statement: public necessary, investigators possible

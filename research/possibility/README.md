@@ -27,9 +27,9 @@ Part of the Cloudflare replay:
 - proxy-is-the-common-cause: necessary (needs inferences)
 ```
 
-At 11:35 three explanations were alive and none was established. Routing two services around the proxy at 13:05 settled where the fault was. It did not settle why, and an attack stayed possible until 14:30. Each answer is checked against a copy of the case holding only the records known by then, so later facts cannot leak backwards.
+At 11:35 three explanations were alive and none was established. Engineers routed two services around the proxy at 13:05 without knowing it was the cause. The recovery that followed is what established it. It did not settle why, and an attack stayed possible until 14:30. Each answer is checked against a copy of the case holding only the records known by then, so later facts cannot leak backwards.
 
-"Needs inferences" means the answer depends on a step the source does not spell out. Every record in [`postmortems.py`](postmortems.py) is marked documented, inferred or assumed.
+"Needs inferences" means the answer depends on a step the source does not spell out. Every record in [`postmortems.py`](postmortems.py) is marked documented, inferred or assumed, and its disclosure time sourced or estimated.
 
 ## Then
 
@@ -40,6 +40,7 @@ At 11:35 three explanations were alive and none was established. Routing two ser
 ## Check it
 
 ```sh
+python3 test_replay.py         # a decision may rest only on what came before it
 python3 test_order.py 500      # recording order must not change answers
 python3 test_all.py 1500       # random cases against two separate checkers
 python3 test_all.py incident   # a 20-unknown fictional incident, about 3 minutes

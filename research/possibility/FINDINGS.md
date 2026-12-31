@@ -8,7 +8,7 @@
 2. **Explanations fail before counting does.** On the AWS case, 39 unknowns, listing every minimal way to break one conclusion took 88 seconds and returned 93,800 answers.
 3. **Remembering a good organization pays.** Across 30 successive changes it was 5 to 14 times faster than reorganizing each time, with identical answers.
 4. **Links between investigations set the limit, not their number.** 2,272 unknowns were fine when unlinked. At six links per investigation most runs failed at 1,136.
-5. **The useful result is about time.** The replay shows which decisions had an established basis when they were made.
+5. **Only one of six decisions had an established basis when it was made.** An earlier version of this page said four. See the second correction.
 
 ## A correction to version 0.1
 
@@ -26,6 +26,22 @@ What changed:
 
 The fictional incident and the earlier scaling results have no late support, so their answers stand.
 
+## A second correction: outcomes are not reasons
+
+Codex's review of [#44](https://github.com/vlad-ko/synaplicity/pull/44) found that the Cloudflare bypass was judged using its own result. Both were recorded at 13:05, and the replay selected records by time alone. Checking every decision found the same fault in three of six:
+
+| Decision | First reported | Pinned to what came before it | What leaked in |
+|---|---|---|---|
+| Cloudflare, bypass, 13:05 | established | possible | The recovery the bypass caused |
+| AWS, restart lease managers, 04:14 | established | possible | A diagnosis read back from the restart itself |
+| Hawaii, first explanation, about 09:13 | established | possible | The explanation, and trust in it |
+| AWS, disable failover, 09:36 | established | established | Nothing. Monitoring found the cause at 06:52 |
+| Cloudflare, repair KV and roll back the file | possible | possible | Nothing |
+
+A decision now reads the revision just before it. A record that reports the result of an action names that action in `learned_from` and must come after it, or the case will not load. Where the source gives one time for both, their order is an assumption and is marked. [`test_replay.py`](test_replay.py) adds decisive records at each decision's own minute and requires the answer not to move. The original logic fails it.
+
+"Possible" does not mean the decision was wrong. The bypass was a reasonable way to find out.
+
 ## The three cases
 
 | Case | Why it was chosen | Unknowns | Evidence: documented / inferred / assumed |
@@ -36,9 +52,23 @@ The fictional incident and the earlier scaling results have no late support, so 
 
 **AWS.** DNS as the cause is established at 00:38 from documented facts alone. The load balancer cause is established at 06:52, also from documented facts alone. The full chain from DNS to load balancers is only established with the published report, and it needs both assumptions and inferences.
 
-**Cloudflare.** Work on Workers KV began on a theory that was possible and never established. The 13:05 bypass had an established basis. The 13:37 rollback did not: the file was identified, but other causes were still open until traffic recovered at 14:30. Acting on it may still have been right. The store reports the basis, not the judgment.
+**Cloudflare.** None of the three decisions had an established basis. Work on Workers KV began on a theory that stayed possible until the bypass ruled it out. The bypass is what established the proxy as the common cause. At the 13:37 rollback the file was identified, but other causes stayed open until traffic recovered at 14:30. The store reports the basis, not the judgment.
 
-**Hawaii.** From 15 to 30 January, "wrong button" was established for the public and only possible for investigators, who by then held the officer's written statement. The difference comes down to either of two records: the governor's account, or the public's trust in it. The FCC could not interview the officer, so after its January presentation "believed it was real" is possible, not established. It becomes established with the April report.
+**Hawaii.** Between the first explanation and the reports of 30 January, "wrong button" is established in the public view and only possible in the investigators' view. **That difference comes from an assumption in the encoding.** The public view assumes people took the official account at face value. No source says so.
+
+| Moment | Records used | Public | Investigators |
+|---|---|---|---|
+| 09:40, 13 January | as recorded | established | possible |
+| 09:40, 13 January | without the assumed trust | possible | possible |
+| 15 January | as recorded | established | possible |
+| 15 January | without the assumed trust | possible | possible |
+| 15 January | without the officer's statement | established | possible |
+
+An earlier version of this page implied that the officer's written statement caused the difference. It does not. The difference is there before the statement exists and survives its removal. What the sources do document is that officials gave one explanation and that later reports contradicted it.
+
+The FCC could not interview the officer, so after its January presentation "believed it was real" is possible, not established. It becomes established with the April report.
+
+**Estimated times.** Every record is marked `sourced` or `estimated`. Thirteen documented facts carry an estimated disclosure time: 2 for AWS, 6 for Cloudflare and 5 for Hawaii. All records added by the encoder are estimated.
 
 ## Structure and ordering
 
@@ -89,7 +119,7 @@ This supports a narrow form of the neuroplasticity idea. Organization can be lea
 
 An investigator could work these out by hand for one moment. Keeping them current as facts arrive and fall is the hard part.
 
-- **Was this decision's basis established, or only possible, when it was made?**
+- **Was this decision's basis established, or only possible, when it was made?** Getting this right needs the revision, not just the time.
 - **Which observation could settle it?** At 12:00 in the Cloudflare case, learning that the status page had been attacked would have established the attack theory. None of the four observations tested could have ruled it out.
 - **Which conclusions rest on documented facts, and which on our own assumptions?**
 - **What did one group know that another did not, and which record explains it?**
@@ -109,7 +139,8 @@ We found no evidence yet that investigators would do this encoding themselves. T
 ## Limits
 
 - One person's encoding, with hindsight. Choosing which unknowns to list is already influenced by knowing the ending. Each list of causes includes an "unlisted" option to reduce that.
-- Some times are assumed because the sources give none. They are marked in the case files.
+- Some disclosure times are estimated because the sources give none. They are marked in the case files.
+- These cases use real incidents. The [contribution guide](../../CONTRIBUTING.md) asks for invented records, so they need the maintainer's decision before merging.
 - The AWS and Cloudflare accounts were written by the companies involved.
 - The sources were read as extracted summaries, not checked line by line against the originals.
 - Three cases cannot show what most investigations look like.

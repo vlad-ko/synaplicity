@@ -1,0 +1,37 @@
+name: research
+
+on:
+  pull_request:
+    paths: ['research/possibility/**', '.github/workflows/research.yml']
+  push:
+    branches: [main]
+    paths: ['research/possibility/**', '.github/workflows/research.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  possibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: research/possibility
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - name: Decisions rest only on what came before them
+        run: python3 test_replay.py
+      - name: Recording order does not change answers
+        run: python3 test_order.py 300
+      - name: Random cases against two checkers
+        run: python3 test_all.py 300
+      - name: Broken engines are caught
+        run: python3 mutants.py
+      - name: Published replay is current
+        run: python3 replay.py | diff - results/replay.txt

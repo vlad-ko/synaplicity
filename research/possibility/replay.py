@@ -1,6 +1,6 @@
 """Replay each investigation. At every moment: what was established, what was still possible, and what each answer rests on."""
 import logging,sys; logging.disable(30)
-from case import load,V; from engine import Engine; from satengine import Sat; from postmortems import ALL,build
+from case import load,V,at_decision; from engine import Engine; from satengine import Sat; from postmortems import ALL,build
 def clock(n,t):
     base={'aws':(23*60+48,'PDT'),'cloudflare':(660,'UTC'),'hawaii':(480,'HST')}[n]
     if t>=900: return {'aws':'published report','cloudflare':'published report'}.get(n) or f'{13+t//1440} January' if t//1440<19 else 'April report'
@@ -23,8 +23,11 @@ def replay(n,out=print):
             now={k:e.word(W,S[k]) for k in q}
             if now!=last: out(f"\n{clock(n,t)} ({worlds:,} worlds over {len(names)} unknowns)"); [out(f"- {k}: {w}"+(f" ({tags(c,v,k)})" if w=='necessary' else '')) for k,w in now.items() if not last or last.get(k)!=w]
             last=now
-        for r in c['log']:
-            if r['kind']=='decision' and r['branch'] in(b,'main'): out(f"- decision {r['id']} at {clock(n,r['known'])}: basis was {e.verdict(V(b,known=r['known']),r['basis'])['verdict']}")
+        for d in c['log']:
+            if d['kind']!='decision' or d['branch'] not in(b,'main'): continue
+            basis=lambda **k:e.verdict({**at_decision(c,d),**k},d['basis'])['verdict']
+            later=[x['id'] for x in c['log'] if x['known']==d['known'] and x['revision']>d['revision'] and x['branch'] in(b,'main')]
+            out(f"- decision {d['id']} at {clock(n,d['known'])}: basis was {basis()}"+(f" (reading by time alone would say {e.verdict(V(b,known=d['known']),d['basis'])['verdict']}, by including {', '.join(later)})" if later else ''))
     return c,e
 if __name__=='__main__':
     for n in ALL: replay(n)
@@ -35,7 +38,10 @@ if __name__=='__main__':
     W,_=e.sets(v); print('  is the attack theory necessary anywhere before 13:37?',[e.verdict(V(known=t),'attack-is-the-cause')['verdict'] for t in(35,40,60,125)])
     c=build('hawaii'); e=Engine(c)
     for d in(3,16,18): 
-        t=d*1440; D,h=e.disagreement(V('public',known=t),V('investigators',known=t),'wrong-button'); a,b=(e.verdict(V(x,known=t),'wrong-button')['verdict'] for x in('public','investigators')); print(f'Hawaii {13+d} January: wrong-button is {a} to the public, {b} to investigators; smallest differences that explain it:',[sorted(x) for x in h][:3])
+        t=d*1440; D,h=e.disagreement(V('public',known=t),V('investigators',known=t),'wrong-button'); a,b=(e.verdict(V(x,known=t),'wrong-button')['verdict'] for x in('public','investigators')); print(f'Hawaii {13+d} January: wrong-button is {a} to the public, {b} to investigators; either record alone explains it:',sorted(sorted(x) for x in h))
     c=build('aws'); e=Engine(c)
     for t,k in((588,'health-checks-cause-errors'),(812,'one-chain-from-dns'),(9999,'one-chain-from-dns')):
         w=e.verdict(V(known=t),k)['verdict']; r=e.breakers(V(known=t),k); print('AWS',clock('aws',t),k,w,'| single records it cannot lose:',sorted(next(iter(x)) for x in r[0] if len(x)==1) if r else '-','| larger breakers, size: how many:',dict(sorted(__import__('collections').Counter(len(x) for x in r[0] if len(x)>1).items())) if r else '-')
+    print('\n## What the Hawaii difference rests on'); c=build('hawaii'); e=Engine(c)
+    for t,w in((100,'09:40 on 13 January'),(2880,'15 January')):
+        for a in((),('trust-official',),('i-statement',)): print(f"{w}, {'without '+a[0] if a else 'as recorded'}: public {e.verdict(V('public',known=t,aside=a),'wrong-button')['verdict']}, investigators {e.verdict(V('investigators',known=t,aside=a),'wrong-button')['verdict']}")

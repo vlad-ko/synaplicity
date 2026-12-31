@@ -158,4 +158,5 @@ class Brute:
         d=next(r for r in s.c['log'] if r['id']==decision)
         ts=sorted({r['known'] for r in s.visible(v) if r['known']>=d['known']})
         line=[(t,s.verdict({**v,'known':t},d['basis'])['verdict']) for t in ts]
-        return line
+        pin={**v,'revision':d['revision']-1,'known':d['known']}
+        return [('decision',s.verdict(pin,d['basis'])['verdict'])]+line

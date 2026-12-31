@@ -78,6 +78,7 @@
    "note": "08:07, live alert transmitted",
    "says": "alert_sent",
    "tag": "documented",
+   "time": "sourced",
    "revision": 1,
    "branch": "main"
   },
@@ -91,6 +92,7 @@
     "launch"
    ],
    "tag": "documented",
+   "time": "sourced",
    "revision": 2,
    "branch": "main"
   },
@@ -106,6 +108,7 @@
     "unlisted"
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 3,
    "branch": "main"
   },
@@ -124,6 +127,7 @@
     ]
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 4,
    "branch": "main"
   },
@@ -138,6 +142,7 @@
     "meant_live"
    ],
    "tag": "assumed",
+   "time": "estimated",
    "revision": 5,
    "branch": "main"
   },
@@ -151,6 +156,7 @@
    ],
    "for": "wrong-button",
    "tag": "assumed",
+   "time": "estimated",
    "revision": 6,
    "branch": "main"
   },
@@ -164,8 +170,20 @@
    ],
    "for": "believed-it-was-real",
    "tag": "assumed",
+   "time": "estimated",
    "revision": 7,
    "branch": "main"
+  },
+  {
+   "id": "public-explanation",
+   "kind": "decision",
+   "known": 73,
+   "note": "Officials give the first explanation",
+   "branch": "public",
+   "tag": "documented",
+   "time": "sourced",
+   "basis": "wrong-button",
+   "revision": 8
   },
   {
    "id": "governor-account",
@@ -181,28 +199,22 @@
      "drill"
     ]
    ],
+   "learned_from": "public-explanation",
    "branch": "public",
    "tag": "documented",
-   "revision": 8
+   "time": "estimated",
+   "revision": 9
   },
   {
    "id": "trust-official",
    "kind": "evidence",
    "known": 73,
-   "note": "The public has no other account and takes it at face value",
+   "note": "AUDIENCE ASSUMPTION. The public takes the only account it has at face value. No source says so",
    "says": "official_ok",
+   "learned_from": "public-explanation",
    "branch": "public",
    "tag": "assumed",
-   "revision": 9
-  },
-  {
-   "id": "public-explanation",
-   "kind": "decision",
-   "known": 73,
-   "note": "First explanation given to the public",
-   "branch": "public",
-   "tag": "documented",
-   "basis": "wrong-button",
+   "time": "estimated",
    "revision": 10
   },
   {
@@ -213,6 +225,7 @@
    "says": "drill",
    "branch": "investigators",
    "tag": "documented",
+   "time": "estimated",
    "revision": 11
   },
   {
@@ -227,6 +240,7 @@
    ],
    "branch": "investigators",
    "tag": "documented",
+   "time": "estimated",
    "revision": 12
   },
   {
@@ -249,6 +263,7 @@
    ],
    "branch": "public",
    "tag": "documented",
+   "time": "sourced",
    "revision": 13
   },
   {
@@ -267,6 +282,7 @@
    ],
    "branch": "public",
    "tag": "assumed",
+   "time": "estimated",
    "revision": 14
   },
   {
@@ -289,6 +305,7 @@
    ],
    "branch": "public",
    "tag": "assumed",
+   "time": "estimated",
    "revision": 15
   },
   {
@@ -311,6 +328,7 @@
    ],
    "branch": "investigators",
    "tag": "documented",
+   "time": "estimated",
    "revision": 16
   },
   {
@@ -329,6 +347,7 @@
    ],
    "branch": "investigators",
    "tag": "assumed",
+   "time": "estimated",
    "revision": 17
   },
   {
@@ -351,6 +370,7 @@
    ],
    "branch": "investigators",
    "tag": "assumed",
+   "time": "estimated",
    "revision": 18
   },
   {
@@ -366,6 +386,7 @@
    ],
    "branch": "public",
    "tag": "documented",
+   "time": "sourced",
    "revision": 19
   },
   {
@@ -380,6 +401,7 @@
    ],
    "branch": "public",
    "tag": "documented",
+   "time": "sourced",
    "revision": 20
   },
   {
@@ -394,6 +416,7 @@
    ],
    "branch": "investigators",
    "tag": "documented",
+   "time": "estimated",
    "revision": 21
   },
   {
@@ -404,6 +427,7 @@
    "target": "trust-official",
    "branch": "public",
    "tag": "inferred",
+   "time": "sourced",
    "revision": 22
   },
   {
@@ -417,6 +441,7 @@
    ],
    "branch": "public",
    "tag": "documented",
+   "time": "sourced",
    "revision": 23
   },
   {
@@ -430,6 +455,7 @@
    ],
    "branch": "investigators",
    "tag": "documented",
+   "time": "sourced",
    "revision": 24
   },
   {
@@ -440,6 +466,7 @@
    "says": "thought_real",
    "branch": "public",
    "tag": "documented",
+   "time": "sourced",
    "revision": 25
   },
   {
@@ -450,6 +477,7 @@
    "says": "thought_real",
    "branch": "investigators",
    "tag": "documented",
+   "time": "sourced",
    "revision": 26
   }
  ],
