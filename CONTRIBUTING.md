@@ -6,7 +6,13 @@ For a query change, show a familiar request, its structured equivalent when supp
 
 Start with a claim that could lose a reason. Describe the smallest change that would make it questionable. Show one conclusion that survives the same change. The [witness exercise](docs/witness.md) is an example.
 
-Use invented records. Keep case files, personal notes and credentials out of commits and issues. For a new rule, give its inputs, time units, scope and version. Include an earlier view and one incompatible set of assumptions. Reproduce the answer after replay. A result that still needs a person to interpret it can say so.
+Use invented records for examples and routine tests. Keep private case files, personal notes and credentials out of commits and issues. For a new rule, give its inputs, time units, scope and version. Include an earlier view and one incompatible set of assumptions. Reproduce the answer after replay. A result that still needs a person to interpret it can say so.
+
+## Replaying a published incident
+
+Under `research/`, a public incident can test a question an invented example might miss. Use published accounts that readers can check. Link the primary reports, identify the relevant passage or timeline entry for disputed claims and describe the events in your own words. Use roles and omit unnecessary personal details. Public availability alone does not grant permission to redistribute source material.
+
+Separate documented observations, inferences and modeling assumptions. Flag estimated times even when the event itself is documented. Apply the replay checks below and show how the answer changes when a disputed assumption is removed. A replay describes what follows from the encoded evidence. Avoid claims about what a person believed or what a tool would have prevented unless independently established.
 
 ## Reviewing a decision replay
 

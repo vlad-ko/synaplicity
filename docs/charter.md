@@ -36,7 +36,7 @@ The caller need not enumerate futures or declare a fixed number of branches. Any
 
 ## Implementation direction
 
-The engine defines how a revision behaves across storage drivers. The prototype API can still change. Keep persistence interchangeable and maintain a portable implementation for browser clients. Pursue a native execution path and research a dedicated physical format independently. Require equivalent semantics, realistic workloads and recovery evidence before changing defaults. The [native research report](native.md) describes what a replacement would have to demonstrate.
+The engine defines how a revision behaves across storage drivers. The prototype API can still change. Keep persistence interchangeable and maintain a portable implementation for browser clients. Prioritize native execution in memory. When evidence changes, reuse work that remains valid and preserve the ability to read earlier revisions. Keep SQLite as the durable reference. Continue physical storage research as a separate line of inquiry, especially where profiling isolates persistent reads, writes or recovery as a bottleneck. The [next experiment](roadmap.md#choosing-how-to-answer-a-query) tests when a choice of execution methods earns its cost. Require equivalent semantics, realistic workloads and recovery evidence before changing defaults. The [native research report](native.md) describes what a replacement would have to demonstrate.
 
 ## Responsibilities
 
