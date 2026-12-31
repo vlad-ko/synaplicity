@@ -5,8 +5,8 @@
 ## Short answer
 
 1. **The three real cases have tractable structure.** They stay small enough that every counting question took about a tenth of a millisecond. At this size, storage and ordering do not matter.
-2. **Explanations fail before counting does.** On the AWS case, 39 unknowns, listing every minimal way to break one conclusion took 88 seconds and returned 93,800 answers.
-3. **Remembering a good organization pays.** Across 30 successive changes it was 5 to 14 times faster than reorganizing each time, with identical answers.
+2. **Listing explanations fails before counting does.** On the AWS case, 39 unknowns, listing every minimal way to break one conclusion took 88 seconds and returned 93,800 answers. Later work holds the same information in a 134-node diagram built in 16 ms, so the list was the problem and not the explanation.
+3. **Remembering a good organization pays within one session.** Across 30 successive changes it was 5 to 14 times faster than reorganizing each time, with identical answers. A later test across restarts found that the same rule for revising the order can make things far worse.
 4. **Links between investigations set the limit, not their number.** 2,272 unknowns were fine when unlinked. At six links per investigation most runs failed at 1,136.
 5. **Only one of six decisions had an established basis when it was made.** An earlier version of this page said four. See the second correction.
 
@@ -129,7 +129,7 @@ We found no evidence yet that investigators would do this encoding themselves. T
 
 ## What this suggests next
 
-1. Return a few useful explanations, not all of them. Smallest first, or grouped by source.
+1. Keep explanations as a diagram and show the smallest breaker, not the full list.
 2. Represent who knew what. A single clock forced the Hawaii case to enter shared records twice.
 3. Keep the learned organization across restarts and measure it. This is the first concrete requirement found here for something durable beyond the log. SQLite could hold it.
 4. Test it as a store: concurrent agents, long-lived forks and crash recovery. None of that was tested, so the storage architecture stays open.
