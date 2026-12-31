@@ -2,7 +2,9 @@
 
 [All guides](README.md) · [Storage charter](charter.md)
 
-We want developers to be able to revisit a decision, change one assumption and keep the original evidence available. Each step below asks what still gets in their way.
+We want developers to explore many possible histories without rebuilding the storage machinery for each application. Our first test is a decision made under uncertainty. Follow a report back to its source, correct it and find which explanations still hold. Then change the domain and see which parts of the engine transfer.
+
+The [research thesis](charter.md#research-thesis) connects these experiments to native execution, shared data structures and adaptive retrieval. A dedicated storage format remains an open question.
 
 ## Where we are
 
