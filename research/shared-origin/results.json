@@ -1,0 +1,204 @@
+{
+ "informed": "Before writing this the author had read 630 histories and 144 extra confirmations in the description of PR #45. All other numbers were unseen.",
+ "part1": {
+  "histories": 630,
+  "prefixes": 4410,
+  "labels_by_origin": {
+   "single": 1064,
+   "corroborated": 448,
+   "conflict": 2520,
+   "empty": 378
+  },
+  "labels_by_message": {
+   "single": 920,
+   "corroborated": 592,
+   "conflict": 2520,
+   "empty": 378
+  },
+  "final_labels": {
+   "conflict": 630
+  },
+  "extra_corroborated": {
+   "prefixes": 144,
+   "histories": 112
+  },
+  "extra_would_be_labelled": {
+   "single": 144
+  },
+  "other_differences": 0,
+  "final_substituted_for_earlier": {
+   "prefixes": 1890,
+   "histories": 540
+  },
+  "substitution_hides": {
+   "single -> conflict": 1064,
+   "corroborated -> conflict": 448,
+   "empty -> conflict": 378
+  },
+  "first_extra_example": {
+   "history": "ACBDNWR",
+   "prefix": "AC"
+  },
+  "agreeing_implementations": [
+   "rules.py",
+   "database.py after reopen",
+   "store.mjs after reopen"
+  ],
+  "without_N": {
+   "histories": 90,
+   "prefixes": 540,
+   "final_labels": {
+    "corroborated": 90
+   },
+   "final_substituted_for_earlier": {
+    "prefixes": 344,
+    "histories": 90
+   },
+   "extra_corroborated": {
+    "prefixes": 42,
+    "histories": 30
+   }
+  }
+ },
+ "part2": {
+  "first_flag": [
+   {
+    "id": "copied-error",
+    "timeline": "AC--",
+    "outage": false,
+    "first positive report": 1,
+    "two active messages": 2,
+    "two active origins": null
+   },
+   {
+    "id": "delayed-confirmation",
+    "timeline": "AC-B",
+    "outage": true,
+    "first positive report": 1,
+    "two active messages": 2,
+    "two active origins": 4
+   },
+   {
+    "id": "isolated-error",
+    "timeline": "A---",
+    "outage": false,
+    "first positive report": 1,
+    "two active messages": null,
+    "two active origins": null
+   },
+   {
+    "id": "isolated-real",
+    "timeline": "A---",
+    "outage": true,
+    "first positive report": 1,
+    "two active messages": null,
+    "two active origins": null
+   },
+   {
+    "id": "shared-error",
+    "timeline": "AB--",
+    "outage": false,
+    "first positive report": 1,
+    "two active messages": 2,
+    "two active origins": 2
+   },
+   {
+    "id": "ordinary",
+    "timeline": "AB--",
+    "outage": true,
+    "first positive report": 1,
+    "two active messages": 2,
+    "two active origins": 2
+   },
+   {
+    "id": "correction",
+    "timeline": "AWC-RB",
+    "outage": true,
+    "first positive report": 1,
+    "two active messages": 5,
+    "two active origins": 6
+   },
+   {
+    "id": "disputed",
+    "timeline": "ANB-",
+    "outage": true,
+    "first positive report": 1,
+    "two active messages": null,
+    "two active origins": null
+   },
+   {
+    "id": "training",
+    "timeline": "D---",
+    "outage": false,
+    "first positive report": null,
+    "two active messages": null,
+    "two active origins": null
+   }
+  ],
+  "score": {
+   "first positive report": {
+    "false_flags": [
+     "copied-error",
+     "isolated-error",
+     "shared-error"
+    ],
+    "missed": [],
+    "delay": {
+     "delayed-confirmation": 0,
+     "isolated-real": 0,
+     "ordinary": 0,
+     "correction": 0,
+     "disputed": 0
+    }
+   },
+   "two active messages": {
+    "false_flags": [
+     "copied-error",
+     "shared-error"
+    ],
+    "missed": [
+     "isolated-real",
+     "disputed"
+    ],
+    "delay": {
+     "delayed-confirmation": 1,
+     "ordinary": 1,
+     "correction": 4
+    }
+   },
+   "two active origins": {
+    "false_flags": [
+     "shared-error"
+    ],
+    "missed": [
+     "isolated-real",
+     "disputed"
+    ],
+    "delay": {
+     "delayed-confirmation": 3,
+     "ordinary": 1,
+     "correction": 5
+    }
+   }
+  },
+  "identical_observations": [
+   [
+    "isolated-error",
+    "isolated-real"
+   ],
+   [
+    "shared-error",
+    "ordinary"
+   ]
+  ],
+  "any_rule_errs_on_at_least": 2,
+  "missing_link": {
+   "note": "same fixtures, copy link C -> A never recorded, so C looks like its own origin",
+   "two active origins flags": {
+    "copied-error": 2,
+    "delayed-confirmation": 2,
+    "correction": 5
+   }
+  }
+ }
+}
