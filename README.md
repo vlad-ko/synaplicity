@@ -1,8 +1,12 @@
 # Synaplicity
 
-Synaplicity is a local JavaScript library for keeping alternative histories. You can save what was known when a decision was made, explore a different assumption and see how a later correction changes the evidence. The original version stays available.
+**How can a data store adapt its connections through experience while preserving the original evidence?**
 
-**Status** · Prototype. Use it in memory in a browser or Node.js, or save commits to SQLite in Node.js. The native engine is experimental.
+A sentence you heard yesterday can take on a different meaning after a conversation today. The words are exactly as you remember them. What changed is how they connect to everything else you know.
+
+Synaplicity is research into **digital neuroplasticity**. Our ambition is to build a memory engine where connections between records can form, strengthen or weaken as new evidence arrives. A developer should be able to return to any point in that history, change one assumption and follow a different path without losing the original.
+
+*Ridiculously fast. Intimately familiar.*
 
 ## What if one of them lied?
 
@@ -19,11 +23,15 @@ Dee also appeared in a live interview. That gives her a second way to establish 
 
 </details>
 
-The app supplies the reports and the relationships between them. Synaplicity keeps the versions and can evaluate which recorded reasons still support a claim. The investigator decides whether to trust the clock and what to do next.
+This investigation explores one part of that vision. What happens when a connection you relied on no longer holds?
+
+In the current prototype, the app supplies the reports and the links between them. Synaplicity preserves each version and checks which alibis still have support. The investigator decides whether to trust the clock and what to do next.
 
 ## Try the same change in code
 
-Run this from the repository root with Node.js 24. No package installation is required.
+The JavaScript library runs in memory in a browser or Node.js. In Node.js you can also [save a history in SQLite](docs/history.md). The [native engine](docs/native.md) is experimental.
+
+Run this example from the repository root with Node.js 24. No package installation is required.
 
 ```sh
 node --input-type=module <<'JS'
@@ -63,5 +71,3 @@ Consider an outage review. A timeout occurred before a rollback, but the trace r
 | Review or contribute | [Independent review brief](docs/independent-review.md) · [Contributing](CONTRIBUTING.md) |
 
 [Browse all guides by task](docs/README.md)
-
-*Ridiculously fast. Intimately familiar.* We measure the first goal against equivalent workloads. The second starts with whether you can replace the case data with your own.
