@@ -1,16 +1,28 @@
 # Synaplicity
 
-**How can a data store adapt its connections through experience while preserving the original evidence?**
+**An open-source storage engine for information that keeps changing.**
 
-A sentence you heard yesterday can take on a different meaning after a conversation today. The words are exactly as you remember them. What changed is how they connect to everything else you know.
-
-Synaplicity is research into **digital neuroplasticity**. Our ambition is to build a memory engine where connections between records can form, strengthen or weaken as new evidence arrives. A developer should be able to return to any point in that history, change one assumption and follow a different path without losing the original.
+We want developers to explore a million ways a story could unfold as easily as they query a single record today. Change an assumption, follow the consequences across competing explanations and return to the exact evidence behind an earlier decision.
 
 *Ridiculously fast. Intimately familiar.*
 
-## What if one of them lied?
+## Why build it?
 
-A courier is killed at 21:10. Five people have keys to the vault. Four have alibis. Can you reopen three of those alibis by questioning a single source?
+**Five devices agree on the time. They all checked the same clock.**
+
+Imagine a missile warning appears on three screens. All three reports trace back to one message from a training exercise. A correction can retract the warning. It can’t undo the panic.
+
+We want an application to expose that shared source **before someone acts**. Waiting for another report can also delay a genuine warning. A reviewer needs to see where each report came from, which ones repeat each other and what evidence is still missing.
+
+## Our research thesis
+
+We call this research **digital neuroplasticity**. We think a store designed around evolving relationships can make it practical to ask what holds across many alternatives at once. Histories could share the evidence they have in common. A correction could update only the conclusions that depend on it. The engine could learn faster ways to retrieve familiar connections without giving a claim more weight each time someone repeats it.
+
+The prototype preserves revisions and follows links the application supplies. It cannot uncover an origin nobody recorded. People and the applications they build decide which evidence to trust and when to act.
+
+## Put the clock to the test
+
+A courier is killed at 21:10. Five people have keys to the vault. Four have alibis. Set the station clock aside and three of those alibis fall apart. The interesting one is the fourth.
 
 [Try the investigation in Unspoken Geometry](https://unspoken-geometry.vercel.app/). Select a person to see the evidence behind their alibi. Set a source aside, then restore it.
 
@@ -23,9 +35,7 @@ Dee also appeared in a live interview. That gives her a second way to establish 
 
 </details>
 
-This investigation explores one part of that vision. What happens when a connection you relied on no longer holds?
-
-In the current prototype, the app supplies the reports and the links between them. Synaplicity preserves each version and checks which alibis still have support. The investigator decides whether to trust the clock and what to do next.
+Unspoken Geometry supplies the reports and their connections. Synaplicity checks which alibis still have support under the assumptions you choose.
 
 ## Try the same change in code
 
@@ -58,7 +68,18 @@ For the smaller browser example, run `python3 -m http.server 8000 --bind 127.0.0
 
 ## When would I use this?
 
-Consider an outage review. A timeout occurred before a rollback, but the trace reached the team afterward. An ordinary timeline can put both events in order. To review the decision fairly, you also need to know which reports had arrived and whether they shared a source. [Replay that incident](docs/start.md) or [compare the approach with your existing database](docs/use-cases.md).
+The station clock has a counterpart in incident response. A monitor, a pager and an AI summary can all repeat one observation. A team rolls back a deployment. Two minutes later, an independent trace arrives. It supports the diagnosis, but it arrived too late to inform the rollback.
+
+[Replay the rollback](docs/start.md) to see what survives when you set the monitor aside. Then [compare the approach with your existing database](docs/use-cases.md).
+
+## Help us test the thesis
+
+Bring a case where a correction reaches further than you expected, or one where an ordinary database already does the job well. Both help us decide what deserves a place in the engine.
+
+- **Developers** can [replace the station clock with a source from another domain](docs/walkthrough.md). Show us the application code you still had to write.
+- **Researchers** can [challenge the storage design](docs/charter.md) with a workload where sharing breaks down, an index becomes expensive to maintain or explanations outgrow the results they describe.
+
+Start with [invented records and a reproducible example](CONTRIBUTING.md).
 
 ## Documentation
 
@@ -71,3 +92,7 @@ Consider an outage review. A timeout occurred before a rollback, but the trace r
 | Review or contribute | [Independent review brief](docs/independent-review.md) · [Contributing](CONTRIBUTING.md) |
 
 [Browse all guides by task](docs/README.md)
+
+## License and credit
+
+Synaplicity is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for project attribution and [third-party notices](THIRD_PARTY_NOTICES.md) for shared code. If you publish research using Synaplicity, please [cite the project](CITATION.cff) and include the revision you tested.
