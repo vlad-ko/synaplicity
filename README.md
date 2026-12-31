@@ -1,18 +1,20 @@
 # Synaplicity
 
-**How can a data store adapt its connections through experience while preserving the original evidence?**
+**Five devices agree on the time. They all checked the same clock.**
 
-Five devices agree on the time. How many clocks did they check?
+We’re building Synaplicity so an application can expose that shared dependency **before someone acts on it**. Trace a conclusion back to its sources, set one aside and see which parts of the story still hold.
 
-A single bad clock can give five witnesses the same wrong answer. When a decision depends on those reports, two questions matter. **What still holds if the clock was wrong? What could we have known when we acted?**
+Imagine a missile warning appears on three screens. All three reports trace back to a single message from a training exercise. The time to surface that detail is while someone is reviewing the warning. A correction can retract the warning. It can’t undo the panic.
 
-Synaplicity is research into **digital neuroplasticity**. We want to build a memory engine that lets applications revise the connections between records, explore competing explanations and return to the evidence behind any earlier decision. As experience changes how the engine organizes that evidence for retrieval, the same historical question should still give the same answer.
+The prototype follows the links an application records. If all three reports omit their origin, the gap remains. Deciding whether to issue a warning belongs to the people responsible for it.
+
+Our research into **digital neuroplasticity** starts with a practical goal. As new evidence arrives, applications should be able to revise connections, explore competing explanations and still recover exactly what was known when a decision was made. The engine should get faster at following familiar paths without giving a claim more weight each time someone repeats it.
 
 *Ridiculously fast. Intimately familiar.*
 
-## What if the station clock was wrong?
+## Put the clock to the test
 
-A courier is killed at 21:10. Five people have keys to the vault. Four have alibis. Can you reopen three of those alibis by questioning a single source?
+A courier is killed at 21:10. Five people have keys to the vault. Four have alibis. Set the station clock aside and three of those alibis fall apart. The interesting one is the fourth.
 
 [Try the investigation in Unspoken Geometry](https://unspoken-geometry.vercel.app/). Select a person to see the evidence behind their alibi. Set a source aside, then restore it.
 
@@ -25,7 +27,7 @@ Dee also appeared in a live interview. That gives her a second way to establish 
 
 </details>
 
-In the current prototype, the app supplies the reports and the links between them. Synaplicity preserves each version and checks which alibis still have support. The investigator decides whether to trust the clock and what to do next.
+Unspoken Geometry supplies the reports and their connections. Synaplicity checks which alibis still have support under the assumptions you choose.
 
 ## Try the same change in code
 
