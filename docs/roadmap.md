@@ -12,6 +12,19 @@ The portable engine can branch from a saved revision, compare histories, record 
 
 The first storage measurements exposed a cost we could remove. Every new branch rebuilt an index of the records it inherited. Branches [now share the earlier index](storage-benchmarks.md#shared-branch-indexes). That made wide histories cheaper while leaving a different problem for deep ones. Repeated reads of distant records can still cross many branches.
 
+## Choosing how to answer a query
+
+The next experiment starts with a correction to a report. A summary may answer a familiar question cheaply. A new question can depend on information the summary discarded. Rebuilding it could cost more than giving the whole task to an incremental solver.
+
+Test a selector against always using the solver for verdicts. Use a shared tree for counts where appropriate. Compare counts, minimal explanations and historical reads separately against methods that return the same result. A timeout must remain visible, even when a fallback succeeds.
+
+- Freeze the selection rule before the evaluation. Reserve unseen streams with changing questions, corrections, restorations, new rules and both sparse and tangled dependencies.
+- Check current and historical answers against independent replay after reopening. Include a small exhaustive case and a workload where the selector loses.
+- Charge setup, learning, switching, failed work and fallback. Report total elapsed time, median and tail latency, peak memory and stored bytes. Time retrieval, dependency evaluation and output construction separately.
+- Keep the simpler default if switching fails to improve complete workloads within the same resource budget. Record which workloads justify another trial.
+
+[Compare the research and counterexamples](https://github.com/vlad-ko/synaplicity/issues/46). A faster in-memory path leaves the physical storage question open.
+
 ## What would justify the next investment?
 
 ### Can a developer reuse the model?
