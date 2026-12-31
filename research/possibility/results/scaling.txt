@@ -1,0 +1,132 @@
+
+shared
+   20 view        finished 3/3 first      15.1 split10       0.6 correction      0.2 nodes      18.0 once         -
+   20 view-fixed  finished 3/3 first      15.0 split10       0.7 correction      0.2 nodes      18.0 once         -
+   20 once        finished 3/3 first      27.8 split10       0.6 correction      0.1 nodes      18.0 once      95.0
+   20 once-fixed  finished 3/3 first      30.3 split10       0.6 correction      0.1 nodes      18.0 once      95.0
+   20 sat         finished 3/3 first       0.5 split10         - correction      0.0 nodes         - once         -
+   20 ganak       finished 3/3 first      13.7 split10      96.2 correction     16.7 nodes         - once         -
+   40 view        finished 3/3 first      14.6 split10       1.1 correction      0.4 nodes      46.0 once         -
+   40 view-fixed  finished 3/3 first      15.2 split10       1.2 correction      0.4 nodes      46.0 once         -
+   40 once        finished 3/3 first      29.1 split10       1.1 correction      0.2 nodes      46.0 once       264
+   40 once-fixed  finished 3/3 first      25.6 split10       0.8 correction      0.1 nodes      46.0 once       264
+   40 sat         finished 3/3 first       0.7 split10         - correction      0.0 nodes         - once         -
+   40 ganak       finished 3/3 first      31.6 split10       232 correction     27.8 nodes         - once         -
+  100 view        finished 3/3 first      17.6 split10      12.7 correction      3.0 nodes       220 once         -
+  100 view-fixed  finished 3/3 first      18.2 split10      13.0 correction      3.5 nodes       220 once         -
+  100 once        finished 3/3 first      41.8 split10      20.0 correction      4.2 nodes       220 once       980
+  100 once-fixed  finished 3/3 first      34.1 split10      11.1 correction      1.4 nodes       220 once       980
+  100 sat         finished 3/3 first       1.3 split10         - correction      0.1 nodes         - once         -
+  100 ganak       finished 3/3 first      66.6 split10       598 correction     62.6 nodes         - once         -
+  400 view        finished 3/3 first      55.1 split10       481 correction     72.7 nodes     1,407 once         -
+  400 view-fixed  finished 3/3 first      55.1 split10       101 correction     44.0 nodes     1,407 once         -
+  400 once        finished 0/3 first         - split10         - correction        - nodes         - once         -
+  400 once-fixed  finished 3/3 first       577 split10       110 correction     15.8 nodes     1,407 once     8,661
+  400 sat         finished 3/3 first       4.1 split10         - correction      0.3 nodes         - once         -
+  400 ganak       finished 1/3 first       900 split10     6,953 correction        - nodes         - once         -
+ 2000 view        finished 0/3 first         - split10         - correction        - nodes         - once         -
+ 2000 view-fixed  finished 0/3 first     4,176 split10     1,164 correction        - nodes    12,484 once         -
+ 2000 once-fixed  finished 0/3 first         - split10         - correction        - nodes         - once         -
+ 2000 sat         finished 3/3 first      10.9 split10         - correction      0.9 nodes         - once         -
+ 2000 ganak       finished 0/3 first     8,377 split10         - correction        - nodes         - once         -
+
+otel
+   60 view        finished 3/3 first      33.3 split10       9.2 correction      3.3 nodes      87.0 once         -
+   60 view-fixed  finished 3/3 first      30.0 split10       4.3 correction      1.2 nodes      87.0 once         -
+   60 once        finished 3/3 first      37.9 split10      10.9 correction      1.0 nodes      87.0 once       807
+   60 once-fixed  finished 3/3 first      29.1 split10       8.6 correction      0.5 nodes      87.0 once       807
+   60 sat         finished 3/3 first       0.7 split10         - correction      0.0 nodes         - once         -
+   60 ganak       finished 3/3 first      11.7 split10      91.1 correction     11.1 nodes         - once         -
+  120 view        finished 3/3 first      37.2 split10      13.6 correction      8.7 nodes       158 once         -
+  120 view-fixed  finished 3/3 first      31.5 split10      11.0 correction      7.5 nodes       158 once         -
+  120 once        finished 3/3 first       590 split10      19.5 correction      6.1 nodes       164 once     2,846
+  120 once-fixed  finished 3/3 first      71.3 split10       8.4 correction      1.4 nodes       158 once     2,413
+  120 sat         finished 3/3 first       1.8 split10         - correction      0.1 nodes         - once         -
+  120 ganak       finished 3/3 first      13.9 split10       105 correction     13.6 nodes         - once         -
+  240 view        finished 3/3 first      56.5 split10      48.5 correction     38.5 nodes       283 once         -
+  240 view-fixed  finished 3/3 first      57.1 split10      52.6 correction     26.4 nodes       283 once         -
+  240 once        finished 3/3 first     3,591 split10       185 correction     49.6 nodes       303 once     9,408
+  240 once-fixed  finished 3/3 first       387 split10      27.3 correction      5.5 nodes       283 once     5,672
+  240 sat         finished 3/3 first       3.1 split10         - correction      0.2 nodes         - once         -
+  240 ganak       finished 3/3 first      31.8 split10       225 correction     29.2 nodes         - once         -
+  480 view        finished 2/3 first      89.8 split10      47.9 correction        - nodes       540 once         -
+  480 view-fixed  finished 3/3 first      89.6 split10      43.4 correction     99.5 nodes       540 once         -
+  480 once        finished 3/3 first    12,887 split10       484 correction     80.9 nodes       573 once    28,869
+  480 once-fixed  finished 3/3 first     1,086 split10      21.8 correction      2.8 nodes       540 once    12,348
+  480 sat         finished 3/3 first       6.2 split10         - correction      0.3 nodes         - once         -
+  480 ganak       finished 3/3 first      53.6 split10       399 correction     37.4 nodes         - once         -
+
+weak
+   20 view        finished 3/3 first      12.6 split10       3.1 correction      0.5 nodes       600 once         -
+   20 view-fixed  finished 3/3 first      12.8 split10       3.3 correction      0.6 nodes       600 once         -
+   20 once        finished 3/3 first      16.5 split10       3.4 correction      0.7 nodes       572 once     2,053
+   20 once-fixed  finished 3/3 first      18.1 split10       4.5 correction      1.5 nodes       600 once     2,411
+   20 sat         finished 3/3 first       0.5 split10         - correction      0.0 nodes         - once         -
+   20 ganak       finished 3/3 first      60.0 split10       107 correction     56.8 nodes         - once         -
+   40 view        finished 3/3 first       210 split10       168 correction     14.4 nodes     5,611 once         -
+   40 view-fixed  finished 3/3 first       660 split10     1,507 correction      467 nodes   199,111 once         -
+   40 once        finished 3/3 first     1,220 split10       107 correction     22.5 nodes     6,245 once    14,820
+   40 once-fixed  finished 0/3 first     8,938 split10     1,864 correction        - nodes   199,111 once 3,730,787
+   40 sat         finished 3/3 first       0.8 split10         - correction      0.0 nodes         - once         -
+   40 ganak       finished 3/3 first       219 split10     1,937 correction      195 nodes         - once         -
+   60 view        finished 0/3 first     9,252 split10     3,574 correction        - nodes    56,308 once         -
+   60 view-fixed  finished 0/3 first         - split10         - correction        - nodes         - once         -
+   60 once        finished 0/3 first         - split10         - correction        - nodes         - once         -
+   60 once-fixed  finished 0/3 first         - split10         - correction        - nodes         - once         -
+   60 sat         finished 3/3 first       1.1 split10         - correction      0.1 nodes         - once         -
+   60 ganak       finished 2/3 first       909 split10     3,641 correction        - nodes         - once         -
+   80 view        finished 0/3 first         - split10         - correction        - nodes         - once         -
+   80 sat         finished 3/3 first       0.7 split10         - correction      0.0 nodes         - once         -
+   80 ganak       finished 0/3 first     2,674 split10    20,649 correction        - nodes         - once         -
+  100 sat         finished 3/3 first       1.5 split10         - correction      0.1 nodes         - once         -
+  100 ganak       finished 0/3 first     9,815 split10         - correction        - nodes         - once         -
+
+adversarial
+   20 view        finished 3/3 first      18.1 split10       4.5 correction      2.3 nodes       842 once         -
+   20 view-fixed  finished 3/3 first      19.2 split10       4.2 correction      3.5 nodes       842 once         -
+   20 once        finished 3/3 first       811 split10       3.7 correction      2.5 nodes       567 once    17,981
+   20 once-fixed  finished 3/3 first       119 split10       4.8 correction     10.4 nodes       842 once    81,999
+   20 sat         finished 3/3 first       0.9 split10         - correction      0.1 nodes         - once         -
+   20 ganak       finished 3/3 first      32.4 split10       216 correction     33.3 nodes         - once         -
+   40 view        finished 2/3 first     2,682 split10       116 correction        - nodes    17,641 once         -
+   40 view-fixed  finished 0/3 first     4,496 split10       230 correction        - nodes    29,930 once         -
+   40 once        finished 0/3 first         - split10         - correction        - nodes         - once         -
+   40 once-fixed  finished 0/3 first         - split10         - correction        - nodes         - once         -
+   40 sat         finished 3/3 first       1.3 split10         - correction      0.1 nodes         - once         -
+   40 ganak       finished 0/3 first     1,374 split10    16,632 correction        - nodes         - once         -
+   60 view        finished 0/3 first         - split10         - correction        - nodes         - once         -
+   60 view-fixed  finished 0/3 first         - split10         - correction        - nodes         - once         -
+   60 sat         finished 3/3 first       2.2 split10         - correction      0.1 nodes         - once         -
+   60 ganak       finished 0/3 first     4,027 split10         - correction        - nodes         - once         -
+   80 sat         finished 3/3 first       2.6 split10         - correction      0.2 nodes         - once         -
+   80 ganak       finished 0/3 first     7,166 split10         - correction        - nodes         - once         -
+  100 sat         finished 3/3 first       2.2 split10         - correction      0.1 nodes         - once         -
+  100 ganak       finished 0/3 first         - split10         - correction        - nodes         - once         -
+
+parity
+   20 view        finished 3/3 first      14.8 split10       0.7 correction      0.4 nodes      18.0 once         -
+   20 view-fixed  finished 3/3 first      15.5 split10       0.6 correction      0.5 nodes      18.0 once         -
+   20 once        finished 3/3 first      56.1 split10       0.5 correction      0.3 nodes      18.0 once     1,553
+   20 once-fixed  finished 3/3 first      31.3 split10       0.6 correction      1.2 nodes      18.0 once    12,121
+   20 sat         finished 3/3 first       0.6 split10         - correction      0.0 nodes         - once         -
+   20 ganak       finished 3/3 first       8.0 split10      60.8 correction      8.9 nodes         - once         -
+   40 view        finished 3/3 first      65.1 split10       2.3 correction      7.3 nodes       123 once         -
+   40 view-fixed  finished 3/3 first      78.6 split10       1.6 correction     90.4 nodes       181 once         -
+   40 once        finished 3/3 first     7,878 split10       3.1 correction      1.9 nodes       118 once    90,977
+   40 once-fixed  finished 0/3 first         - split10         - correction        - nodes         - once         -
+   40 sat         finished 3/3 first       1.0 split10         - correction      0.1 nodes         - once         -
+   40 ganak       finished 3/3 first      17.4 split10       139 correction     16.3 nodes         - once         -
+   60 view        finished 3/3 first       386 split10      27.9 correction     82.0 nodes       791 once         -
+   60 view-fixed  finished 0/3 first     6,756 split10      47.4 correction        - nodes     1,353 once         -
+   60 once        finished 0/3 first         - split10         - correction        - nodes         - once         -
+   60 sat         finished 3/3 first       1.4 split10         - correction      0.1 nodes         - once         -
+   60 ganak       finished 3/3 first      51.9 split10       422 correction     47.2 nodes         - once         -
+   80 view        finished 2/3 first     3,432 split10      14.9 correction        - nodes       159 once         -
+   80 view-fixed  finished 0/3 first         - split10         - correction        - nodes         - once         -
+   80 sat         finished 3/3 first       1.6 split10         - correction      0.2 nodes         - once         -
+   80 ganak       finished 2/3 first      37.9 split10         - correction        - nodes         - once         -
+  100 view        finished 1/3 first     2,925 split10      44.7 correction        - nodes       717 once         -
+  100 sat         finished 3/3 first       1.6 split10         - correction      0.1 nodes         - once         -
+  100 ganak       finished 3/3 first      30.0 split10       398 correction     84.9 nodes         - once         -
+
+cases with a finisher 72 disagreements between engines 0

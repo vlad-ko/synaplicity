@@ -1,0 +1,109 @@
+
+## AWS us-east-1, 19 to 20 October 2025
+
+23:47 PDT (7,761 worlds over 15 unknowns)
+
+23:48 PDT (7,680 worlds over 15 unknowns)
+- dns-broke-dynamodb: possible
+- dynamodb-explains-all: possible
+
+00:38 PDT (256 worlds over 15 unknowns)
+- dns-broke-dynamodb: necessary (documented facts alone)
+
+02:25 PDT (34 worlds over 22 unknowns)
+- leases-block-launches: possible
+
+04:14 PDT (12 worlds over 22 unknowns)
+- leases-block-launches: necessary (needs assumptions and inferences)
+
+05:00 PDT (6 worlds over 22 unknowns)
+- dynamodb-explains-all: necessary (needs inferences)
+
+05:30 PDT (92 worlds over 30 unknowns)
+- health-checks-cause-errors: possible
+
+06:52 PDT (32 worlds over 30 unknowns)
+- health-checks-cause-errors: necessary (documented facts alone)
+
+07:04 PDT (512 worlds over 36 unknowns)
+- one-chain-from-dns: possible
+
+published report (1 worlds over 39 unknowns)
+- one-chain-from-dns: necessary (needs assumptions and inferences)
+- decision restart-lease-managers at 04:14 PDT: basis was necessary
+- decision disable-failover at 09:36 PDT: basis was necessary
+
+## Cloudflare, 18 November 2025
+
+11:28 UTC (201 worlds over 9 unknowns)
+
+11:32 UTC (86 worlds over 9 unknowns)
+- kv-is-the-cause: possible
+
+11:35 UTC (29 worlds over 9 unknowns)
+- attack-is-the-cause: possible
+- proxy-is-the-common-cause: possible
+
+13:05 UTC (94 worlds over 16 unknowns)
+- kv-is-the-cause: unsupported
+- proxy-is-the-common-cause: necessary (needs inferences)
+
+13:37 UTC (324 worlds over 20 unknowns)
+- file-is-the-cause: possible
+
+14:30 UTC (18 worlds over 20 unknowns)
+- attack-is-the-cause: unsupported
+- file-is-the-cause: necessary (needs inferences)
+- decision repair-kv at 11:35 UTC: basis was possible
+- decision bypass at 13:05 UTC: basis was necessary
+- decision roll-back-file at 13:37 UTC: basis was possible
+
+## Hawaii false missile alert, 13 January 2018
+
+**Public**
+
+08:07 HST (16 worlds over 5 unknowns)
+
+08:10 HST (32 worlds over 10 unknowns)
+- wrong-button: possible
+- believed-it-was-real: possible
+
+09:13 HST (4 worlds over 11 unknowns)
+- wrong-button: necessary (needs assumptions)
+- believed-it-was-real: unsupported
+
+30 January (22 worlds over 15 unknowns)
+- wrong-button: unsupported
+- believed-it-was-real: possible
+
+April report (6 worlds over 15 unknowns)
+- believed-it-was-real: necessary (documented facts alone)
+- decision public-explanation at 09:13 HST: basis was necessary
+
+**Investigators**
+
+08:07 HST (16 worlds over 5 unknowns)
+
+08:10 HST (32 worlds over 10 unknowns)
+- wrong-button: possible
+- believed-it-was-real: possible
+
+30 January (44 worlds over 15 unknowns)
+- wrong-button: unsupported
+
+April report (12 worlds over 15 unknowns)
+- believed-it-was-real: necessary (documented facts alone)
+
+## Questions across alternatives
+Cloudflare 12:00, how each observation would split what is left (ddos, no ddos, over causes only)
+  kv_fault [7, 7] attack verdict if true / false: ['possible', 'possible']
+  mixed_config [14, 14] attack verdict if true / false: ['possible', 'possible']
+  status_attacked [8, 14] attack verdict if true / false: ['necessary', 'possible']
+  status_chance [14, 8] attack verdict if true / false: ['possible', 'necessary']
+  is the attack theory necessary anywhere before 13:37? ['possible', 'possible', 'possible', 'possible']
+Hawaii 16 January: wrong-button is necessary to the public, possible to investigators; smallest differences that explain it: [['trust-official'], ['governor-account']]
+Hawaii 29 January: wrong-button is necessary to the public, possible to investigators; smallest differences that explain it: [['trust-official'], ['governor-account']]
+Hawaii 31 January: wrong-button is unsupported to the public, unsupported to investigators; smallest differences that explain it: [[]]
+AWS 09:36 PDT health-checks-cause-errors necessary | single records it cannot lose: [] | larger breakers, size: how many: {2: 4}
+AWS 13:20 PDT one-chain-from-dns possible | single records it cannot lose: - | larger breakers, size: how many: -
+AWS published report one-chain-from-dns necessary | single records it cannot lose: ['connect-recovers-again', 'lambda-recovers-again', 'nlb-recovers', 'report-chain', 'sts-recovers-again'] | larger breakers, size: how many: {2: 4, 3: 6, 5: 8, 8: 243}

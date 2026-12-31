@@ -1,0 +1,14 @@
+{"case": "incident", "unknowns": 20, "ms": 302.76, "agrees": true, "worlds": 5}
+{"case": "shared", "unknowns": 20, "ms": 3.047, "agrees": true, "worlds": 288}
+{"case": "shared", "unknowns": 40, "ms": 5.959, "agrees": true, "worlds": 633216}
+{"case": "shared", "unknowns": 100, "ms": 12.883, "agrees": true, "worlds": 226949796739072}
+{"case": "shared", "unknowns": 400, "ms": 72.04, "agrees": true, "worlds": 2683112614800907341780248683887703086546227508603047116800}
+{"case": "otel", "unknowns": 60, "ms": 8.237, "agrees": true, "worlds": 193536}
+{"case": "otel", "unknowns": 120, "ms": 12.867, "agrees": true, "worlds": 62521344}
+{"case": "weak", "unknowns": 20, "ms": 9.295, "agrees": true, "worlds": 70360}
+{"case": "weak", "unknowns": 40, "ms": 1671.437, "agrees": true, "worlds": 3168323568}
+{"case": "weak", "unknowns": 60, "error": "psql:<stdin>:124: ERROR:  canceling statement due to statement timeout"}
+{"case": "adversarial", "unknowns": 20, "ms": 1503.321, "agrees": true, "worlds": 1733}
+{"case": "adversarial", "unknowns": 40, "ms": 17232.9, "agrees": true, "worlds": 204822}
+{"case": "parity", "unknowns": 20, "ms": 12.012, "agrees": true, "worlds": 32}
+{"case": "parity", "unknowns": 40, "ms": 19.485, "agrees": true, "worlds": 16}

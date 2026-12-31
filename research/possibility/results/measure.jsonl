@@ -1,0 +1,545 @@
+{"fn": "width", "args": ["aws"], "width": 5, "unknowns": 39}
+{"fn": "width", "args": ["cloudflare"], "width": 5, "unknowns": 20}
+{"fn": "width", "args": ["hawaii"], "width": 4, "unknowns": 15}
+{"fn": "compile", "args": ["aws", "manual", 0], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.41, "nodes": 40, "split_ms": 0.061, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "dynamic", 0], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.4, "nodes": 40, "split_ms": 0.06, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "dynamic", 1], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.46, "nodes": 40, "split_ms": 0.055, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "dynamic", 2], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.41, "nodes": 40, "split_ms": 0.061, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "learned-1", 0], "unknowns": 39, "plan_ms": 9.4, "compile_ms": 0.6, "nodes": 40, "split_ms": 0.074, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "learned-1", 1], "unknowns": 39, "plan_ms": 10.12, "compile_ms": 0.38, "nodes": 40, "split_ms": 0.063, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "learned-1", 2], "unknowns": 39, "plan_ms": 10.27, "compile_ms": 0.4, "nodes": 40, "split_ms": 0.063, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "learned-2", 0], "unknowns": 39, "plan_ms": 28.9, "compile_ms": 0.35, "nodes": 40, "split_ms": 0.06, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "learned-2", 1], "unknowns": 39, "plan_ms": 28.93, "compile_ms": 0.37, "nodes": 40, "split_ms": 0.063, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "learned-2", 2], "unknowns": 39, "plan_ms": 28.69, "compile_ms": 0.36, "nodes": 40, "split_ms": 0.061, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 0], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.4, "nodes": 40, "split_ms": 0.062, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 1], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.43, "nodes": 40, "split_ms": 0.06, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 2], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.46, "nodes": 40, "split_ms": 0.06, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 3], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.44, "nodes": 40, "split_ms": 0.056, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 4], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.46, "nodes": 40, "split_ms": 0.067, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 5], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.42, "nodes": 40, "split_ms": 0.068, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 6], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.45, "nodes": 40, "split_ms": 0.058, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 7], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.45, "nodes": 40, "split_ms": 0.063, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 8], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.43, "nodes": 40, "split_ms": 0.056, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 9], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.38, "nodes": 40, "split_ms": 0.06, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 10], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.39, "nodes": 40, "split_ms": 0.06, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 11], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.42, "nodes": 40, "split_ms": 0.06, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 12], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.4, "nodes": 40, "split_ms": 0.06, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 13], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.39, "nodes": 40, "split_ms": 0.06, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 14], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.46, "nodes": 40, "split_ms": 0.059, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 15], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.4, "nodes": 40, "split_ms": 0.065, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 16], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.45, "nodes": 40, "split_ms": 0.055, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 17], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.42, "nodes": 40, "split_ms": 0.057, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 18], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.43, "nodes": 40, "split_ms": 0.058, "worlds": "1"}
+{"fn": "compile", "args": ["aws", "random", 19], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.49, "nodes": 40, "split_ms": 0.057, "worlds": "1"}
+{"fn": "corrections", "args": ["aws", "view", "manual"], "first_ms": 11.58, "correction_ms": 0.28, "worst_ms": 0.58, "nodes": null}
+{"fn": "corrections", "args": ["aws", "once", "manual"], "first_ms": 12.69, "correction_ms": 0.17, "worst_ms": 0.22, "nodes": 681}
+{"fn": "corrections", "args": ["aws", "sat", "manual"], "first_ms": 4.43, "correction_ms": 0.03, "worst_ms": 0.07, "nodes": null}
+{"fn": "corrections", "args": ["aws", "ganak", "manual"], "first_ms": 660.86, "correction_ms": 3.315, "worst_ms": 7.28, "nodes": null}
+{"fn": "why", "args": ["aws", "-", "-"], "end": "timeout"}
+{"fn": "compile", "args": ["cloudflare", "manual", 0], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.33, "nodes": 20, "split_ms": 0.06, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "dynamic", 0], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.35, "nodes": 20, "split_ms": 0.046, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "dynamic", 1], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.35, "nodes": 20, "split_ms": 0.04, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "dynamic", 2], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.34, "nodes": 20, "split_ms": 0.047, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "learned-1", 0], "unknowns": 20, "plan_ms": 9.56, "compile_ms": 0.25, "nodes": 20, "split_ms": 0.047, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "learned-1", 1], "unknowns": 20, "plan_ms": 9.39, "compile_ms": 0.29, "nodes": 20, "split_ms": 0.044, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "learned-1", 2], "unknowns": 20, "plan_ms": 9.71, "compile_ms": 0.29, "nodes": 20, "split_ms": 0.04, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "learned-2", 0], "unknowns": 20, "plan_ms": 19.84, "compile_ms": 0.23, "nodes": 20, "split_ms": 0.04, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "learned-2", 1], "unknowns": 20, "plan_ms": 19.71, "compile_ms": 0.24, "nodes": 20, "split_ms": 0.04, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "learned-2", 2], "unknowns": 20, "plan_ms": 19.95, "compile_ms": 0.28, "nodes": 20, "split_ms": 0.044, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 0], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.33, "nodes": 20, "split_ms": 0.044, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 1], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.34, "nodes": 20, "split_ms": 0.038, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 2], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.34, "nodes": 20, "split_ms": 0.049, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 3], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.36, "nodes": 20, "split_ms": 0.045, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 4], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.26, "nodes": 20, "split_ms": 0.043, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 5], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.28, "nodes": 20, "split_ms": 0.045, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 6], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.28, "nodes": 20, "split_ms": 0.039, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 7], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.33, "nodes": 20, "split_ms": 0.039, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 8], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.25, "nodes": 20, "split_ms": 0.044, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 9], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.27, "nodes": 20, "split_ms": 0.045, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 10], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.32, "nodes": 20, "split_ms": 0.04, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 11], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.26, "nodes": 20, "split_ms": 0.044, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 12], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.26, "nodes": 20, "split_ms": 0.043, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 13], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.31, "nodes": 20, "split_ms": 0.046, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 14], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.29, "nodes": 20, "split_ms": 0.044, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 15], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.37, "nodes": 20, "split_ms": 0.045, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 16], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.3, "nodes": 20, "split_ms": 0.047, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 17], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.27, "nodes": 20, "split_ms": 0.045, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 18], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.27, "nodes": 20, "split_ms": 0.044, "worlds": "2"}
+{"fn": "compile", "args": ["cloudflare", "random", 19], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.26, "nodes": 20, "split_ms": 0.04, "worlds": "2"}
+{"fn": "corrections", "args": ["cloudflare", "view", "manual"], "first_ms": 11.52, "correction_ms": 0.13, "worst_ms": 0.19, "nodes": null}
+{"fn": "corrections", "args": ["cloudflare", "once", "manual"], "first_ms": 11.93, "correction_ms": 0.08, "worst_ms": 0.12, "nodes": 266}
+{"fn": "corrections", "args": ["cloudflare", "sat", "manual"], "first_ms": 4.41, "correction_ms": 0.02, "worst_ms": 0.06, "nodes": null}
+{"fn": "corrections", "args": ["cloudflare", "ganak", "manual"], "first_ms": 9.0, "correction_ms": 2.4400000000000004, "worst_ms": 6.28, "nodes": null}
+{"fn": "why", "args": ["cloudflare", "-", "-"], "why": [["file-is-the-cause", 12, 4, 3.83], ["proxy-is-the-common-cause", 1, 1, 0.56]]}
+{"fn": "compile", "args": ["hawaii", "manual", 0], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.24, "nodes": 15, "split_ms": 0.033, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "dynamic", 0], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.2, "nodes": 16, "split_ms": 0.035, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "dynamic", 1], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.21, "nodes": 19, "split_ms": 0.035, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "dynamic", 2], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.21, "nodes": 17, "split_ms": 0.039, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "learned-1", 0], "unknowns": 15, "plan_ms": 10.17, "compile_ms": 0.25, "nodes": 20, "split_ms": 0.042, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "learned-1", 1], "unknowns": 15, "plan_ms": 9.88, "compile_ms": 0.26, "nodes": 20, "split_ms": 0.045, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "learned-1", 2], "unknowns": 15, "plan_ms": 9.37, "compile_ms": 0.19, "nodes": 20, "split_ms": 0.035, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "learned-2", 0], "unknowns": 15, "plan_ms": 17.6, "compile_ms": 0.24, "nodes": 16, "split_ms": 0.033, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "learned-2", 1], "unknowns": 15, "plan_ms": 17.75, "compile_ms": 0.19, "nodes": 16, "split_ms": 0.039, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "learned-2", 2], "unknowns": 15, "plan_ms": 17.45, "compile_ms": 0.19, "nodes": 16, "split_ms": 0.032, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 0], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.2, "nodes": 16, "split_ms": 0.035, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 1], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.21, "nodes": 19, "split_ms": 0.037, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 2], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.2, "nodes": 17, "split_ms": 0.034, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 3], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.24, "nodes": 23, "split_ms": 0.045, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 4], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.21, "nodes": 15, "split_ms": 0.038, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 5], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.19, "nodes": 15, "split_ms": 0.033, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 6], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.19, "nodes": 16, "split_ms": 0.037, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 7], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.22, "nodes": 16, "split_ms": 0.038, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 8], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.21, "nodes": 23, "split_ms": 0.04, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 9], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.23, "nodes": 15, "split_ms": 0.034, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 10], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.2, "nodes": 16, "split_ms": 0.033, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 11], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.21, "nodes": 21, "split_ms": 0.034, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 12], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.2, "nodes": 17, "split_ms": 0.038, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 13], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.24, "nodes": 17, "split_ms": 0.039, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 14], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.24, "nodes": 17, "split_ms": 0.035, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 15], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.19, "nodes": 20, "split_ms": 0.034, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 16], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.21, "nodes": 23, "split_ms": 0.039, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 17], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.21, "nodes": 20, "split_ms": 0.038, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 18], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.2, "nodes": 20, "split_ms": 0.035, "worlds": "6"}
+{"fn": "compile", "args": ["hawaii", "random", 19], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.2, "nodes": 18, "split_ms": 0.036, "worlds": "6"}
+{"fn": "corrections", "args": ["hawaii", "view", "manual"], "first_ms": 11.46, "correction_ms": 0.09, "worst_ms": 0.16, "nodes": null}
+{"fn": "corrections", "args": ["hawaii", "once", "manual"], "first_ms": 11.6, "correction_ms": 0.07, "worst_ms": 0.14, "nodes": 384}
+{"fn": "corrections", "args": ["hawaii", "sat", "manual"], "first_ms": 4.52, "correction_ms": 0.02, "worst_ms": 0.03, "nodes": null}
+{"fn": "corrections", "args": ["hawaii", "ganak", "manual"], "first_ms": 11.12, "correction_ms": 5.4, "worst_ms": 7.59, "nodes": null}
+{"fn": "why", "args": ["hawaii", "-", "-"], "why": [["believed-it-was-real", 1, 1, 0.46]]}
+{"fn": "compile", "args": ["1-0-0", "manual", 0], "unknowns": 71, "plan_ms": 0, "compile_ms": 1.05, "nodes": 85, "split_ms": 0.258, "worlds": "7128"}
+{"fn": "compile", "args": ["1-0-1", "manual", 1], "unknowns": 71, "plan_ms": 0, "compile_ms": 1.04, "nodes": 85, "split_ms": 0.269, "worlds": "7128"}
+{"fn": "compile", "args": ["2-0-0", "manual", 0], "unknowns": 142, "plan_ms": 0, "compile_ms": 3.22, "nodes": 169, "split_ms": 0.523, "worlds": "50808384"}
+{"fn": "compile", "args": ["2-0-1", "manual", 1], "unknowns": 142, "plan_ms": 0, "compile_ms": 2.91, "nodes": 169, "split_ms": 0.507, "worlds": "50808384"}
+{"fn": "compile", "args": ["4-0-0", "manual", 0], "unknowns": 284, "plan_ms": 0, "compile_ms": 9.39, "nodes": 337, "split_ms": 1.376, "worlds": "2581491884691456"}
+{"fn": "compile", "args": ["4-0-1", "manual", 1], "unknowns": 284, "plan_ms": 0, "compile_ms": 9.2, "nodes": 337, "split_ms": 1.376, "worlds": "2581491884691456"}
+{"fn": "compile", "args": ["8-0-0", "manual", 0], "unknowns": 568, "plan_ms": 0, "compile_ms": 39.23, "nodes": 673, "split_ms": 2.345, "worlds": "6664100350727845560764319399936"}
+{"fn": "compile", "args": ["8-0-1", "manual", 1], "unknowns": 568, "plan_ms": 0, "compile_ms": 37.67, "nodes": 673, "split_ms": 2.257, "worlds": "6664100350727845560764319399936"}
+{"fn": "compile", "args": ["16-0-0", "manual", 0], "unknowns": 1136, "plan_ms": 0, "compile_ms": 199.06, "nodes": 1345, "split_ms": 5.632, "worlds": "44410233484570994213000653521574901719114747913438527116804096"}
+{"fn": "compile", "args": ["16-0-1", "manual", 1], "unknowns": 1136, "plan_ms": 0, "compile_ms": 197.66, "nodes": 1345, "split_ms": 5.798, "worlds": "44410233484570994213000653521574901719114747913438527116804096"}
+{"fn": "compile", "args": ["32-0-0", "manual", 0], "unknowns": 2272, "plan_ms": 0, "compile_ms": 961.04, "nodes": 2689, "split_ms": 12.101, "worlds": "1972268838154110750891069736666736669163552560729620615021748201489961724767140809823440104865368708523875809256380842377216"}
+{"fn": "compile", "args": ["32-0-1", "manual", 1], "unknowns": 2272, "plan_ms": 0, "compile_ms": 953.92, "nodes": 2689, "split_ms": 11.848, "worlds": "1972268838154110750891069736666736669163552560729620615021748201489961724767140809823440104865368708523875809256380842377216"}
+{"fn": "compile", "args": ["1-0-0", "dynamic", 0], "unknowns": 71, "plan_ms": 0, "compile_ms": 3.64, "nodes": 747, "split_ms": 1.564, "worlds": "7128"}
+{"fn": "compile", "args": ["1-0-1", "dynamic", 1], "unknowns": 71, "plan_ms": 0, "compile_ms": 1.83, "nodes": 318, "split_ms": 0.59, "worlds": "7128"}
+{"fn": "compile", "args": ["2-0-0", "dynamic", 0], "unknowns": 142, "plan_ms": 0, "compile_ms": 58.75, "nodes": 211, "split_ms": 8.229, "worlds": "50808384"}
+{"fn": "compile", "args": ["2-0-1", "dynamic", 1], "unknowns": 142, "plan_ms": 0, "compile_ms": 37.0, "nodes": 153, "split_ms": 4.461, "worlds": "50808384"}
+{"fn": "compile", "args": ["4-0-0", "dynamic", 0], "unknowns": 284, "plan_ms": 0, "compile_ms": 140.75, "nodes": 328, "split_ms": 17.967, "worlds": "2581491884691456"}
+{"fn": "compile", "args": ["4-0-1", "dynamic", 1], "unknowns": 284, "plan_ms": 0, "compile_ms": 165.46, "nodes": 564, "split_ms": 16.692, "worlds": "2581491884691456"}
+{"fn": "compile", "args": ["8-0-0", "dynamic", 0], "unknowns": 568, "plan_ms": 0, "compile_ms": 891.43, "nodes": 1106, "split_ms": 86.326, "worlds": "6664100350727845560764319399936"}
+{"fn": "compile", "args": ["8-0-1", "dynamic", 1], "unknowns": 568, "plan_ms": 0, "compile_ms": 864.13, "nodes": 1277, "split_ms": 57.834, "worlds": "6664100350727845560764319399936"}
+{"fn": "compile", "args": ["16-0-0", "dynamic", 0], "unknowns": 1136, "plan_ms": 0, "compile_ms": 15157.88, "nodes": 3424, "split_ms": 390.59, "worlds": "44410233484570994213000653521574901719114747913438527116804096"}
+{"fn": "compile", "args": ["16-0-1", "dynamic", 1], "unknowns": 1136, "plan_ms": 0, "compile_ms": 13517.98, "nodes": 1643, "split_ms": 414.393, "worlds": "44410233484570994213000653521574901719114747913438527116804096"}
+{"fn": "compile", "args": ["32-0-0", "dynamic", 0], "end": "timeout"}
+{"fn": "compile", "args": ["32-0-1", "dynamic", 1], "end": "timeout"}
+{"fn": "compile", "args": ["1-0-0", "learned-1", 0], "unknowns": 71, "plan_ms": 11.29, "compile_ms": 1.26, "nodes": 89, "split_ms": 0.277, "worlds": "7128"}
+{"fn": "compile", "args": ["1-0-1", "learned-1", 1], "unknowns": 71, "plan_ms": 9.96, "compile_ms": 1.17, "nodes": 89, "split_ms": 0.281, "worlds": "7128"}
+{"fn": "compile", "args": ["2-0-0", "learned-1", 0], "unknowns": 142, "plan_ms": 10.79, "compile_ms": 2.36, "nodes": 177, "split_ms": 0.521, "worlds": "50808384"}
+{"fn": "compile", "args": ["2-0-1", "learned-1", 1], "unknowns": 142, "plan_ms": 11.59, "compile_ms": 2.45, "nodes": 177, "split_ms": 0.555, "worlds": "50808384"}
+{"fn": "compile", "args": ["4-0-0", "learned-1", 0], "unknowns": 284, "plan_ms": 14.91, "compile_ms": 5.96, "nodes": 353, "split_ms": 2.073, "worlds": "2581491884691456"}
+{"fn": "compile", "args": ["4-0-1", "learned-1", 1], "unknowns": 284, "plan_ms": 15.34, "compile_ms": 6.42, "nodes": 353, "split_ms": 1.501, "worlds": "2581491884691456"}
+{"fn": "compile", "args": ["8-0-0", "learned-1", 0], "unknowns": 568, "plan_ms": 30.07, "compile_ms": 21.49, "nodes": 705, "split_ms": 2.811, "worlds": "6664100350727845560764319399936"}
+{"fn": "compile", "args": ["8-0-1", "learned-1", 1], "unknowns": 568, "plan_ms": 28.58, "compile_ms": 18.41, "nodes": 705, "split_ms": 2.459, "worlds": "6664100350727845560764319399936"}
+{"fn": "compile", "args": ["16-0-0", "learned-1", 0], "unknowns": 1136, "plan_ms": 85.75, "compile_ms": 80.47, "nodes": 1409, "split_ms": 6.213, "worlds": "44410233484570994213000653521574901719114747913438527116804096"}
+{"fn": "compile", "args": ["16-0-1", "learned-1", 1], "unknowns": 1136, "plan_ms": 90.58, "compile_ms": 110.23, "nodes": 1409, "split_ms": 6.931, "worlds": "44410233484570994213000653521574901719114747913438527116804096"}
+{"fn": "compile", "args": ["32-0-0", "learned-1", 0], "unknowns": 2272, "plan_ms": 337.06, "compile_ms": 414.7, "nodes": 2817, "split_ms": 12.147, "worlds": "1972268838154110750891069736666736669163552560729620615021748201489961724767140809823440104865368708523875809256380842377216"}
+{"fn": "compile", "args": ["32-0-1", "learned-1", 1], "unknowns": 2272, "plan_ms": 351.26, "compile_ms": 459.65, "nodes": 2817, "split_ms": 12.136, "worlds": "1972268838154110750891069736666736669163552560729620615021748201489961724767140809823440104865368708523875809256380842377216"}
+{"fn": "compile", "args": ["1-0-0", "learned-2", 0], "unknowns": 71, "plan_ms": 85.6, "compile_ms": 1.98, "nodes": 90, "split_ms": 0.501, "worlds": "7128"}
+{"fn": "compile", "args": ["1-0-1", "learned-2", 1], "unknowns": 71, "plan_ms": 43.79, "compile_ms": 1.29, "nodes": 95, "split_ms": 0.285, "worlds": "7128"}
+{"fn": "compile", "args": ["2-0-0", "learned-2", 0], "unknowns": 142, "plan_ms": 78.66, "compile_ms": 2.15, "nodes": 188, "split_ms": 0.901, "worlds": "50808384"}
+{"fn": "compile", "args": ["2-0-1", "learned-2", 1], "unknowns": 142, "plan_ms": 82.71, "compile_ms": 2.19, "nodes": 188, "split_ms": 0.894, "worlds": "50808384"}
+{"fn": "compile", "args": ["4-0-0", "learned-2", 0], "unknowns": 284, "plan_ms": 164.9, "compile_ms": 5.9, "nodes": 376, "split_ms": 1.573, "worlds": "2581491884691456"}
+{"fn": "compile", "args": ["4-0-1", "learned-2", 1], "unknowns": 284, "plan_ms": 157.69, "compile_ms": 5.45, "nodes": 376, "split_ms": 1.531, "worlds": "2581491884691456"}
+{"fn": "compile", "args": ["8-0-0", "learned-2", 0], "unknowns": 568, "plan_ms": 325.14, "compile_ms": 16.89, "nodes": 747, "split_ms": 2.729, "worlds": "6664100350727845560764319399936"}
+{"fn": "compile", "args": ["8-0-1", "learned-2", 1], "unknowns": 568, "plan_ms": 330.74, "compile_ms": 15.64, "nodes": 747, "split_ms": 2.603, "worlds": "6664100350727845560764319399936"}
+{"fn": "compile", "args": ["16-0-0", "learned-2", 0], "unknowns": 1136, "plan_ms": 723.83, "compile_ms": 90.29, "nodes": 1500, "split_ms": 6.742, "worlds": "44410233484570994213000653521574901719114747913438527116804096"}
+{"fn": "compile", "args": ["16-0-1", "learned-2", 1], "unknowns": 1136, "plan_ms": 825.38, "compile_ms": 94.02, "nodes": 1500, "split_ms": 7.086, "worlds": "44410233484570994213000653521574901719114747913438527116804096"}
+{"fn": "compile", "args": ["32-0-0", "learned-2", 0], "unknowns": 2272, "plan_ms": 1649.58, "compile_ms": 401.94, "nodes": 2987, "split_ms": 12.047, "worlds": "1972268838154110750891069736666736669163552560729620615021748201489961724767140809823440104865368708523875809256380842377216"}
+{"fn": "compile", "args": ["32-0-1", "learned-2", 1], "unknowns": 2272, "plan_ms": 1598.42, "compile_ms": 396.18, "nodes": 2987, "split_ms": 12.572, "worlds": "1972268838154110750891069736666736669163552560729620615021748201489961724767140809823440104865368708523875809256380842377216"}
+{"fn": "compile", "args": ["1-0-0", "random", 0], "unknowns": 71, "plan_ms": 0, "compile_ms": 4.08, "nodes": 747, "split_ms": 1.674, "worlds": "7128"}
+{"fn": "compile", "args": ["1-0-1", "random", 1], "unknowns": 71, "plan_ms": 0, "compile_ms": 1.88, "nodes": 318, "split_ms": 0.625, "worlds": "7128"}
+{"fn": "compile", "args": ["2-0-0", "random", 0], "unknowns": 142, "plan_ms": 0, "compile_ms": 60.28, "nodes": 9604, "split_ms": 19.92, "worlds": "50808384"}
+{"fn": "compile", "args": ["2-0-1", "random", 1], "unknowns": 142, "plan_ms": 0, "compile_ms": 70.21, "nodes": 13209, "split_ms": 27.584, "worlds": "50808384"}
+{"fn": "compile", "args": ["4-0-0", "random", 0], "end": "timeout"}
+{"fn": "compile", "args": ["4-0-1", "random", 1], "end": "timeout"}
+{"fn": "width", "args": ["2-0-0"], "width": 5}
+{"fn": "partial", "args": ["2-0-0", 2, "-"], "verdict": "possible", "verdict_ms": 0.14, "settled": 106, "unknowns": 142, "settled_ms": 4.8, "worlds_at_least": 14209, "finished": false}
+{"fn": "width", "args": ["8-0-0"], "width": 5}
+{"fn": "partial", "args": ["8-0-0", 2, "-"], "verdict": "possible", "verdict_ms": 0.49, "settled": 424, "unknowns": 568, "settled_ms": 49.17, "worlds_at_least": 7553, "finished": false}
+{"fn": "width", "args": ["32-0-0"], "width": 5}
+{"fn": "partial", "args": ["32-0-0", 2, "-"], "verdict": "possible", "verdict_ms": 1.71, "settled": 1696, "unknowns": 2272, "settled_ms": 905.89, "worlds_at_least": 1297, "finished": false}
+{"fn": "compile", "args": ["2-2-0", "manual", 0], "unknowns": 142, "plan_ms": 0, "compile_ms": 3.27, "nodes": 168, "split_ms": 0.577, "worlds": "46189440"}
+{"fn": "compile", "args": ["2-2-1", "manual", 1], "unknowns": 142, "plan_ms": 0, "compile_ms": 3.7, "nodes": 186, "split_ms": 0.567, "worlds": "17278272"}
+{"fn": "compile", "args": ["4-2-0", "manual", 0], "unknowns": 284, "plan_ms": 0, "compile_ms": 10.75, "nodes": 402, "split_ms": 1.656, "worlds": "161765765314560"}
+{"fn": "compile", "args": ["4-2-1", "manual", 1], "unknowns": 284, "plan_ms": 0, "compile_ms": 11.26, "nodes": 516, "split_ms": 1.713, "worlds": "5645484988416"}
+{"fn": "compile", "args": ["8-2-0", "manual", 0], "unknowns": 568, "plan_ms": 0, "compile_ms": 56.63, "nodes": 1942, "split_ms": 5.328, "worlds": "3990909358379149911675371520"}
+{"fn": "compile", "args": ["8-2-1", "manual", 1], "unknowns": 568, "plan_ms": 0, "compile_ms": 52.27, "nodes": 1491, "split_ms": 4.425, "worlds": "39874187906444772287447040000"}
+{"fn": "compile", "args": ["16-2-0", "manual", 0], "unknowns": 1136, "plan_ms": 0, "compile_ms": 263.27, "nodes": 8479, "split_ms": 27.728, "worlds": "1221399671530737316084489032979366563862702844805120000"}
+{"fn": "compile", "args": ["16-2-1", "manual", 1], "unknowns": 1136, "plan_ms": 0, "compile_ms": 258.7, "nodes": 5389, "split_ms": 15.835, "worlds": "25340687667969725638438842780210506162665836490260480000"}
+{"fn": "compile", "args": ["32-2-0", "manual", 0], "unknowns": 2272, "plan_ms": 0, "compile_ms": 1417.78, "nodes": 38660, "split_ms": 111.217, "worlds": "52464345313589682395775846230553386447326115068071401583789119343978166435732188335810079198723119775744000000000"}
+{"fn": "compile", "args": ["32-2-1", "manual", 1], "unknowns": 2272, "plan_ms": 0, "compile_ms": 1649.32, "nodes": 53966, "split_ms": 161.247, "worlds": "10767444737568801495445142320647994147543748555229371505475711204556758109686667305552629491579440830999429120000000"}
+{"fn": "compile", "args": ["2-2-0", "dynamic", 0], "unknowns": 142, "plan_ms": 0, "compile_ms": 59.72, "nodes": 147, "split_ms": 6.084, "worlds": "46189440"}
+{"fn": "compile", "args": ["2-2-1", "dynamic", 1], "unknowns": 142, "plan_ms": 0, "compile_ms": 38.9, "nodes": 176, "split_ms": 4.407, "worlds": "17278272"}
+{"fn": "compile", "args": ["4-2-0", "dynamic", 0], "unknowns": 284, "plan_ms": 0, "compile_ms": 307.39, "nodes": 350, "split_ms": 5.58, "worlds": "161765765314560"}
+{"fn": "compile", "args": ["4-2-1", "dynamic", 1], "unknowns": 284, "plan_ms": 0, "compile_ms": 169.65, "nodes": 518, "split_ms": 5.049, "worlds": "5645484988416"}
+{"fn": "compile", "args": ["8-2-0", "dynamic", 0], "unknowns": 568, "plan_ms": 0, "compile_ms": 1570.61, "nodes": 1510, "split_ms": 138.158, "worlds": "3990909358379149911675371520"}
+{"fn": "compile", "args": ["8-2-1", "dynamic", 1], "unknowns": 568, "plan_ms": 0, "compile_ms": 775.37, "nodes": 1469, "split_ms": 92.659, "worlds": "39874187906444772287447040000"}
+{"fn": "compile", "args": ["16-2-0", "dynamic", 0], "end": "timeout"}
+{"fn": "compile", "args": ["16-2-1", "dynamic", 1], "unknowns": 1136, "plan_ms": 0, "compile_ms": 15757.7, "nodes": 2573, "split_ms": 317.395, "worlds": "25340687667969725638438842780210506162665836490260480000"}
+{"fn": "compile", "args": ["32-2-0", "dynamic", 0], "end": "timeout"}
+{"fn": "compile", "args": ["32-2-1", "dynamic", 1], "end": "timeout"}
+{"fn": "compile", "args": ["2-2-0", "learned-1", 0], "unknowns": 142, "plan_ms": 10.52, "compile_ms": 2.74, "nodes": 212, "split_ms": 0.915, "worlds": "46189440"}
+{"fn": "compile", "args": ["2-2-1", "learned-1", 1], "unknowns": 142, "plan_ms": 10.59, "compile_ms": 4.5, "nodes": 515, "split_ms": 1.536, "worlds": "17278272"}
+{"fn": "compile", "args": ["4-2-0", "learned-1", 0], "unknowns": 284, "plan_ms": 15.0, "compile_ms": 17.35, "nodes": 1134, "split_ms": 2.909, "worlds": "161765765314560"}
+{"fn": "compile", "args": ["4-2-1", "learned-1", 1], "unknowns": 284, "plan_ms": 14.32, "compile_ms": 28.45, "nodes": 1528, "split_ms": 3.208, "worlds": "5645484988416"}
+{"fn": "compile", "args": ["8-2-0", "learned-1", 0], "unknowns": 568, "plan_ms": 31.52, "compile_ms": 686.25, "nodes": 2958, "split_ms": 7.715, "worlds": "3990909358379149911675371520"}
+{"fn": "compile", "args": ["8-2-1", "learned-1", 1], "unknowns": 568, "plan_ms": 32.21, "compile_ms": 68.2, "nodes": 1674, "split_ms": 4.582, "worlds": "39874187906444772287447040000"}
+{"fn": "compile", "args": ["16-2-0", "learned-1", 0], "unknowns": 1136, "plan_ms": 84.85, "compile_ms": 14778.24, "nodes": 45104, "split_ms": 125.143, "worlds": "1221399671530737316084489032979366563862702844805120000"}
+{"fn": "compile", "args": ["16-2-1", "learned-1", 1], "unknowns": 1136, "plan_ms": 82.92, "compile_ms": 11557.61, "nodes": 22796, "split_ms": 73.004, "worlds": "25340687667969725638438842780210506162665836490260480000"}
+{"fn": "compile", "args": ["32-2-0", "learned-1", 0], "end": "timeout"}
+{"fn": "compile", "args": ["32-2-1", "learned-1", 1], "end": "timeout"}
+{"fn": "compile", "args": ["2-2-0", "learned-2", 0], "unknowns": 142, "plan_ms": 80.83, "compile_ms": 2.26, "nodes": 174, "split_ms": 0.832, "worlds": "46189440"}
+{"fn": "compile", "args": ["2-2-1", "learned-2", 1], "unknowns": 142, "plan_ms": 86.52, "compile_ms": 2.52, "nodes": 204, "split_ms": 0.994, "worlds": "17278272"}
+{"fn": "compile", "args": ["4-2-0", "learned-2", 0], "unknowns": 284, "plan_ms": 167.48, "compile_ms": 14.55, "nodes": 641, "split_ms": 1.853, "worlds": "161765765314560"}
+{"fn": "compile", "args": ["4-2-1", "learned-2", 1], "unknowns": 284, "plan_ms": 170.16, "compile_ms": 14.61, "nodes": 380, "split_ms": 1.213, "worlds": "5645484988416"}
+{"fn": "compile", "args": ["8-2-0", "learned-2", 0], "unknowns": 568, "plan_ms": 347.74, "compile_ms": 56.21, "nodes": 1364, "split_ms": 4.137, "worlds": "3990909358379149911675371520"}
+{"fn": "compile", "args": ["8-2-1", "learned-2", 1], "unknowns": 568, "plan_ms": 347.35, "compile_ms": 32.28, "nodes": 1341, "split_ms": 4.291, "worlds": "39874187906444772287447040000"}
+{"fn": "compile", "args": ["16-2-0", "learned-2", 0], "unknowns": 1136, "plan_ms": 745.96, "compile_ms": 773.86, "nodes": 4416, "split_ms": 16.187, "worlds": "1221399671530737316084489032979366563862702844805120000"}
+{"fn": "compile", "args": ["16-2-1", "learned-2", 1], "unknowns": 1136, "plan_ms": 764.14, "compile_ms": 650.06, "nodes": 3094, "split_ms": 10.834, "worlds": "25340687667969725638438842780210506162665836490260480000"}
+{"fn": "compile", "args": ["32-2-0", "learned-2", 0], "end": "timeout"}
+{"fn": "compile", "args": ["32-2-1", "learned-2", 1], "unknowns": 2272, "plan_ms": 1707.86, "compile_ms": 9612.24, "nodes": 61499, "split_ms": 184.393, "worlds": "10767444737568801495445142320647994147543748555229371505475711204556758109686667305552629491579440830999429120000000"}
+{"fn": "compile", "args": ["2-2-0", "random", 0], "unknowns": 142, "plan_ms": 0, "compile_ms": 47.89, "nodes": 7784, "split_ms": 15.54, "worlds": "46189440"}
+{"fn": "compile", "args": ["2-2-1", "random", 1], "unknowns": 142, "plan_ms": 0, "compile_ms": 55.47, "nodes": 6467, "split_ms": 12.636, "worlds": "17278272"}
+{"fn": "compile", "args": ["4-2-0", "random", 0], "end": "timeout"}
+{"fn": "compile", "args": ["4-2-1", "random", 1], "unknowns": 284, "plan_ms": 0, "compile_ms": 8016.5, "nodes": 69833, "split_ms": 141.781, "worlds": "5645484988416"}
+{"fn": "compile", "args": ["8-2-0", "random", 0], "end": "timeout"}
+{"fn": "compile", "args": ["8-2-1", "random", 1], "end": "timeout"}
+{"fn": "width", "args": ["2-2-0"], "width": 5}
+{"fn": "partial", "args": ["2-2-0", 2, "-"], "verdict": "possible", "verdict_ms": 0.36, "settled": 107, "unknowns": 142, "settled_ms": 7.43, "worlds_at_least": 13977, "finished": false}
+{"fn": "width", "args": ["8-2-0"], "width": 8}
+{"fn": "partial", "args": ["8-2-0", 2, "-"], "verdict": "possible", "verdict_ms": 0.4, "settled": 438, "unknowns": 568, "settled_ms": 51.35, "worlds_at_least": 7230, "finished": false}
+{"fn": "width", "args": ["32-2-0"], "width": 26}
+{"fn": "partial", "args": ["32-2-0", 2, "-"], "verdict": "possible", "verdict_ms": 1.65, "settled": 1744, "unknowns": 2272, "settled_ms": 906.75, "worlds_at_least": 1156, "finished": false}
+{"fn": "compile", "args": ["2-6-0", "manual", 0], "unknowns": 142, "plan_ms": 0, "compile_ms": 3.33, "nodes": 233, "split_ms": 0.848, "worlds": "8173440"}
+{"fn": "compile", "args": ["2-6-1", "manual", 1], "unknowns": 142, "plan_ms": 0, "compile_ms": 3.54, "nodes": 275, "split_ms": 0.956, "worlds": "8716896"}
+{"fn": "compile", "args": ["4-6-0", "manual", 0], "unknowns": 284, "plan_ms": 0, "compile_ms": 10.82, "nodes": 408, "split_ms": 1.565, "worlds": "455393664000"}
+{"fn": "compile", "args": ["4-6-1", "manual", 1], "unknowns": 284, "plan_ms": 0, "compile_ms": 11.67, "nodes": 422, "split_ms": 1.457, "worlds": "526781325312"}
+{"fn": "compile", "args": ["8-6-0", "manual", 0], "unknowns": 568, "plan_ms": 0, "compile_ms": 50.11, "nodes": 1230, "split_ms": 3.343, "worlds": "83960278755494068224000"}
+{"fn": "compile", "args": ["8-6-1", "manual", 1], "unknowns": 568, "plan_ms": 0, "compile_ms": 106.08, "nodes": 9294, "split_ms": 20.699, "worlds": "3771603520204365103104000"}
+{"fn": "compile", "args": ["16-6-0", "manual", 0], "end": "timeout"}
+{"fn": "compile", "args": ["16-6-1", "manual", 1], "unknowns": 1136, "plan_ms": 0, "compile_ms": 276.02, "nodes": 4040, "split_ms": 14.377, "worlds": "52220854858577655564317494890316431360000000"}
+{"fn": "compile", "args": ["32-6-0", "manual", 0], "end": "timeout"}
+{"fn": "compile", "args": ["32-6-1", "manual", 1], "end": "timeout"}
+{"fn": "compile", "args": ["2-6-0", "dynamic", 0], "unknowns": 142, "plan_ms": 0, "compile_ms": 96.82, "nodes": 175, "split_ms": 1.282, "worlds": "8173440"}
+{"fn": "compile", "args": ["2-6-1", "dynamic", 1], "unknowns": 142, "plan_ms": 0, "compile_ms": 37.85, "nodes": 285, "split_ms": 5.17, "worlds": "8716896"}
+{"fn": "compile", "args": ["4-6-0", "dynamic", 0], "unknowns": 284, "plan_ms": 0, "compile_ms": 194.51, "nodes": 464, "split_ms": 26.062, "worlds": "455393664000"}
+{"fn": "compile", "args": ["4-6-1", "dynamic", 1], "unknowns": 284, "plan_ms": 0, "compile_ms": 162.11, "nodes": 435, "split_ms": 4.464, "worlds": "526781325312"}
+{"fn": "compile", "args": ["8-6-0", "dynamic", 0], "unknowns": 568, "plan_ms": 0, "compile_ms": 1111.69, "nodes": 1276, "split_ms": 23.597, "worlds": "83960278755494068224000"}
+{"fn": "compile", "args": ["8-6-1", "dynamic", 1], "unknowns": 568, "plan_ms": 0, "compile_ms": 1432.67, "nodes": 1005, "split_ms": 31.751, "worlds": "3771603520204365103104000"}
+{"fn": "compile", "args": ["16-6-0", "dynamic", 0], "end": "timeout"}
+{"fn": "compile", "args": ["16-6-1", "dynamic", 1], "unknowns": 1136, "plan_ms": 0, "compile_ms": 14733.65, "nodes": 2858, "split_ms": 304.31, "worlds": "52220854858577655564317494890316431360000000"}
+{"fn": "compile", "args": ["32-6-0", "dynamic", 0], "end": "timeout"}
+{"fn": "compile", "args": ["32-6-1", "dynamic", 1], "end": "timeout"}
+{"fn": "compile", "args": ["2-6-0", "learned-1", 0], "unknowns": 142, "plan_ms": 11.35, "compile_ms": 10.89, "nodes": 1349, "split_ms": 2.699, "worlds": "8173440"}
+{"fn": "compile", "args": ["2-6-1", "learned-1", 1], "unknowns": 142, "plan_ms": 11.09, "compile_ms": 4.31, "nodes": 455, "split_ms": 1.467, "worlds": "8716896"}
+{"fn": "compile", "args": ["4-6-0", "learned-1", 0], "unknowns": 284, "plan_ms": 15.21, "compile_ms": 258.83, "nodes": 2309, "split_ms": 5.315, "worlds": "455393664000"}
+{"fn": "compile", "args": ["4-6-1", "learned-1", 1], "unknowns": 284, "plan_ms": 15.04, "compile_ms": 75.15, "nodes": 912, "split_ms": 1.935, "worlds": "526781325312"}
+{"fn": "compile", "args": ["8-6-0", "learned-1", 0], "unknowns": 568, "plan_ms": 33.46, "compile_ms": 2309.53, "nodes": 5885, "split_ms": 13.1, "worlds": "83960278755494068224000"}
+{"fn": "compile", "args": ["8-6-1", "learned-1", 1], "unknowns": 568, "plan_ms": 34.24, "compile_ms": 8135.63, "nodes": 8971, "split_ms": 22.483, "worlds": "3771603520204365103104000"}
+{"fn": "compile", "args": ["16-6-0", "learned-1", 0], "end": "timeout"}
+{"fn": "compile", "args": ["16-6-1", "learned-1", 1], "end": "timeout"}
+{"fn": "compile", "args": ["2-6-0", "learned-2", 0], "unknowns": 142, "plan_ms": 83.4, "compile_ms": 2.82, "nodes": 206, "split_ms": 0.882, "worlds": "8173440"}
+{"fn": "compile", "args": ["2-6-1", "learned-2", 1], "unknowns": 142, "plan_ms": 82.4, "compile_ms": 3.03, "nodes": 271, "split_ms": 1.009, "worlds": "8716896"}
+{"fn": "compile", "args": ["4-6-0", "learned-2", 0], "unknowns": 284, "plan_ms": 169.63, "compile_ms": 22.42, "nodes": 673, "split_ms": 1.794, "worlds": "455393664000"}
+{"fn": "compile", "args": ["4-6-1", "learned-2", 1], "unknowns": 284, "plan_ms": 168.59, "compile_ms": 13.27, "nodes": 406, "split_ms": 1.099, "worlds": "526781325312"}
+{"fn": "compile", "args": ["8-6-0", "learned-2", 0], "unknowns": 568, "plan_ms": 370.09, "compile_ms": 221.79, "nodes": 2894, "split_ms": 6.38, "worlds": "83960278755494068224000"}
+{"fn": "compile", "args": ["8-6-1", "learned-2", 1], "unknowns": 568, "plan_ms": 362.34, "compile_ms": 277.89, "nodes": 5052, "split_ms": 11.15, "worlds": "3771603520204365103104000"}
+{"fn": "compile", "args": ["16-6-0", "learned-2", 0], "end": "timeout"}
+{"fn": "compile", "args": ["16-6-1", "learned-2", 1], "end": "timeout"}
+{"fn": "compile", "args": ["2-6-0", "random", 0], "unknowns": 142, "plan_ms": 0, "compile_ms": 53.66, "nodes": 6512, "split_ms": 11.531, "worlds": "8173440"}
+{"fn": "compile", "args": ["2-6-1", "random", 1], "unknowns": 142, "plan_ms": 0, "compile_ms": 62.64, "nodes": 8195, "split_ms": 17.059, "worlds": "8716896"}
+{"fn": "compile", "args": ["4-6-0", "random", 0], "end": "timeout"}
+{"fn": "compile", "args": ["4-6-1", "random", 1], "unknowns": 284, "plan_ms": 0, "compile_ms": 8711.97, "nodes": 76583, "split_ms": 132.384, "worlds": "526781325312"}
+{"fn": "compile", "args": ["8-6-0", "random", 0], "end": "timeout"}
+{"fn": "compile", "args": ["8-6-1", "random", 1], "end": "timeout"}
+{"fn": "width", "args": ["2-6-0"], "width": 5}
+{"fn": "partial", "args": ["2-6-0", 2, "-"], "verdict": "possible", "verdict_ms": 0.13, "settled": 110, "unknowns": 142, "settled_ms": 3.88, "worlds_at_least": 15471, "finished": false}
+{"fn": "width", "args": ["8-6-0"], "width": 26}
+{"fn": "partial", "args": ["8-6-0", 2, "-"], "verdict": "possible", "verdict_ms": 0.47, "settled": 464, "unknowns": 568, "settled_ms": 55.23, "worlds_at_least": 6700, "finished": false}
+{"fn": "width", "args": ["32-6-0"], "width": 144}
+{"fn": "partial", "args": ["32-6-0", 2, "-"], "verdict": "unsupported", "verdict_ms": 1.82, "settled": 1853, "unknowns": 2272, "settled_ms": 1000.58, "worlds_at_least": 1139, "finished": false}
+{"fn": "compile", "args": ["otel120", "learned-1", 0], "unknowns": 120, "plan_ms": 2.22, "compile_ms": 17.73, "nodes": 1423, "split_ms": 3.058, "worlds": "62521344"}
+{"fn": "compile", "args": ["otel120", "learned-1", 1], "unknowns": 120, "plan_ms": 2.29, "compile_ms": 17.94, "nodes": 1423, "split_ms": 3.083, "worlds": "62521344"}
+{"fn": "compile", "args": ["otel120", "learned-1", 2], "unknowns": 120, "plan_ms": 2.24, "compile_ms": 17.98, "nodes": 1423, "split_ms": 2.998, "worlds": "62521344"}
+{"fn": "compile", "args": ["otel240", "learned-1", 0], "unknowns": 240, "plan_ms": 5.7, "compile_ms": 3989.74, "nodes": 576554, "split_ms": 1393.362, "worlds": "3893474818321809408"}
+{"fn": "compile", "args": ["otel240", "learned-1", 1], "unknowns": 240, "plan_ms": 5.82, "compile_ms": 4091.4, "nodes": 576554, "split_ms": 1390.968, "worlds": "3893474818321809408"}
+{"fn": "compile", "args": ["otel240", "learned-1", 2], "unknowns": 240, "plan_ms": 5.8, "compile_ms": 3908.77, "nodes": 576554, "split_ms": 1360.276, "worlds": "3893474818321809408"}
+{"fn": "compile", "args": ["otel480", "learned-1", 0], "unknowns": 480, "plan_ms": 17.17, "compile_ms": 161.96, "nodes": 29029, "split_ms": 64.333, "worlds": "2514904941881081658273489852825600"}
+{"fn": "compile", "args": ["otel480", "learned-1", 1], "unknowns": 480, "plan_ms": 17.09, "compile_ms": 154.53, "nodes": 29029, "split_ms": 64.068, "worlds": "2514904941881081658273489852825600"}
+{"fn": "compile", "args": ["otel480", "learned-1", 2], "unknowns": 480, "plan_ms": 17.14, "compile_ms": 155.08, "nodes": 29029, "split_ms": 64.293, "worlds": "2514904941881081658273489852825600"}
+{"fn": "compile", "args": ["otel120", "learned-2", 0], "unknowns": 120, "plan_ms": 57.24, "compile_ms": 6.54, "nodes": 544, "split_ms": 1.278, "worlds": "62521344"}
+{"fn": "compile", "args": ["otel120", "learned-2", 1], "unknowns": 120, "plan_ms": 57.24, "compile_ms": 4.45, "nodes": 388, "split_ms": 0.93, "worlds": "62521344"}
+{"fn": "compile", "args": ["otel120", "learned-2", 2], "unknowns": 120, "plan_ms": 57.3, "compile_ms": 2.08, "nodes": 283, "split_ms": 0.742, "worlds": "62521344"}
+{"fn": "compile", "args": ["otel240", "learned-2", 0], "unknowns": 240, "plan_ms": 117.47, "compile_ms": 5.63, "nodes": 736, "split_ms": 1.836, "worlds": "3893474818321809408"}
+{"fn": "compile", "args": ["otel240", "learned-2", 1], "unknowns": 240, "plan_ms": 118.14, "compile_ms": 7.88, "nodes": 964, "split_ms": 2.297, "worlds": "3893474818321809408"}
+{"fn": "compile", "args": ["otel240", "learned-2", 2], "unknowns": 240, "plan_ms": 118.62, "compile_ms": 10.1, "nodes": 1029, "split_ms": 2.615, "worlds": "3893474818321809408"}
+{"fn": "compile", "args": ["otel480", "learned-2", 0], "unknowns": 480, "plan_ms": 249.92, "compile_ms": 24.91, "nodes": 2822, "split_ms": 6.143, "worlds": "2514904941881081658273489852825600"}
+{"fn": "compile", "args": ["otel480", "learned-2", 1], "unknowns": 480, "plan_ms": 255.08, "compile_ms": 23.68, "nodes": 1116, "split_ms": 2.836, "worlds": "2514904941881081658273489852825600"}
+{"fn": "compile", "args": ["otel480", "learned-2", 2], "unknowns": 480, "plan_ms": 251.49, "compile_ms": 25.53, "nodes": 1274, "split_ms": 3.332, "worlds": "2514904941881081658273489852825600"}
+{"fn": "compile", "args": ["otel120", "dynamic", 0], "unknowns": 120, "plan_ms": 0, "compile_ms": 29.72, "nodes": 146, "split_ms": 0.967, "worlds": "62521344"}
+{"fn": "compile", "args": ["otel120", "dynamic", 1], "unknowns": 120, "plan_ms": 0, "compile_ms": 22.86, "nodes": 341, "split_ms": 1.295, "worlds": "62521344"}
+{"fn": "compile", "args": ["otel120", "dynamic", 2], "unknowns": 120, "plan_ms": 0, "compile_ms": 18.87, "nodes": 192, "split_ms": 1.12, "worlds": "62521344"}
+{"fn": "compile", "args": ["otel240", "dynamic", 0], "unknowns": 240, "plan_ms": 0, "compile_ms": 120.5, "nodes": 417, "split_ms": 3.672, "worlds": "3893474818321809408"}
+{"fn": "compile", "args": ["otel240", "dynamic", 1], "unknowns": 240, "plan_ms": 0, "compile_ms": 125.28, "nodes": 320, "split_ms": 3.781, "worlds": "3893474818321809408"}
+{"fn": "compile", "args": ["otel240", "dynamic", 2], "unknowns": 240, "plan_ms": 0, "compile_ms": 104.68, "nodes": 305, "split_ms": 3.141, "worlds": "3893474818321809408"}
+{"fn": "compile", "args": ["otel480", "dynamic", 0], "unknowns": 480, "plan_ms": 0, "compile_ms": 485.95, "nodes": 638, "split_ms": 12.263, "worlds": "2514904941881081658273489852825600"}
+{"fn": "compile", "args": ["otel480", "dynamic", 1], "unknowns": 480, "plan_ms": 0, "compile_ms": 549.97, "nodes": 629, "split_ms": 14.19, "worlds": "2514904941881081658273489852825600"}
+{"fn": "compile", "args": ["otel480", "dynamic", 2], "unknowns": 480, "plan_ms": 0, "compile_ms": 479.8, "nodes": 748, "split_ms": 14.021, "worlds": "2514904941881081658273489852825600"}
+{"fn": "corrections", "args": ["8-2-0", "view", "learned-2"], "first_ms": 397.22, "correction_ms": 64.875, "worst_ms": 116.42, "nodes": null}
+{"fn": "corrections", "args": ["8-2-0", "once", "learned-2"], "end": "timeout"}
+{"fn": "corrections", "args": ["8-2-0", "sat", "learned-2"], "first_ms": 340.83, "correction_ms": 0.3, "worst_ms": 0.35, "nodes": null}
+{"fn": "corrections", "args": ["8-2-0", "ganak", "learned-2"], "first_ms": 413.75, "correction_ms": 79.315, "worst_ms": 89.95, "nodes": null}
+{"fn": "corrections", "args": ["4-6-0", "view", "learned-2"], "first_ms": 212.28, "correction_ms": 23.42, "worst_ms": 50.07, "nodes": null}
+{"fn": "corrections", "args": ["4-6-0", "once", "learned-2"], "end": "timeout"}
+{"fn": "corrections", "args": ["4-6-0", "sat", "learned-2"], "first_ms": 180.7, "correction_ms": 0.16, "worst_ms": 0.19, "nodes": null}
+{"fn": "corrections", "args": ["4-6-0", "ganak", "learned-2"], "first_ms": 222.63, "correction_ms": 23.685000000000002, "worst_ms": 25.01, "nodes": null}
+{"fn": "corrections", "args": ["otel240", "view", "learned-2"], "first_ms": 137.99, "correction_ms": 7.085, "worst_ms": 20.74, "nodes": null}
+{"fn": "corrections", "args": ["otel240", "once", "learned-2"], "end": "timeout"}
+{"fn": "corrections", "args": ["otel240", "sat", "learned-2"], "first_ms": 133.32, "correction_ms": 0.1, "worst_ms": 0.14, "nodes": null}
+{"fn": "corrections", "args": ["otel240", "ganak", "learned-2"], "first_ms": 167.3, "correction_ms": 27.135, "worst_ms": 30.91, "nodes": null}
+{"fn": "compile", "args": ["aws@157", "manual", 0], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.26, "nodes": 24, "split_ms": 0.06, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "dynamic", 0], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.25, "nodes": 29, "split_ms": 0.063, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "dynamic", 1], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.27, "nodes": 38, "split_ms": 0.065, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "dynamic", 2], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.36, "nodes": 42, "split_ms": 0.064, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "learned-1", 0], "unknowns": 39, "plan_ms": 9.62, "compile_ms": 0.25, "nodes": 27, "split_ms": 0.065, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "learned-1", 1], "unknowns": 39, "plan_ms": 9.9, "compile_ms": 0.24, "nodes": 27, "split_ms": 0.06, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "learned-1", 2], "unknowns": 39, "plan_ms": 9.52, "compile_ms": 0.25, "nodes": 27, "split_ms": 0.056, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "learned-2", 0], "unknowns": 39, "plan_ms": 28.6, "compile_ms": 0.29, "nodes": 27, "split_ms": 0.061, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "learned-2", 1], "unknowns": 39, "plan_ms": 28.89, "compile_ms": 0.26, "nodes": 27, "split_ms": 0.062, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "learned-2", 2], "unknowns": 39, "plan_ms": 27.51, "compile_ms": 0.28, "nodes": 27, "split_ms": 0.055, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 0], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.28, "nodes": 29, "split_ms": 0.065, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 1], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.26, "nodes": 38, "split_ms": 0.065, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 2], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.28, "nodes": 42, "split_ms": 0.066, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 3], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.26, "nodes": 34, "split_ms": 0.062, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 4], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.31, "nodes": 49, "split_ms": 0.063, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 5], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.25, "nodes": 36, "split_ms": 0.066, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 6], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.31, "nodes": 44, "split_ms": 0.064, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 7], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.32, "nodes": 44, "split_ms": 0.068, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 8], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.27, "nodes": 39, "split_ms": 0.064, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 9], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.26, "nodes": 34, "split_ms": 0.056, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 10], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.3, "nodes": 33, "split_ms": 0.059, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 11], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.27, "nodes": 48, "split_ms": 0.077, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 12], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.27, "nodes": 45, "split_ms": 0.063, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 13], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.37, "nodes": 35, "split_ms": 0.085, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 14], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.31, "nodes": 52, "split_ms": 0.064, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 15], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.34, "nodes": 36, "split_ms": 0.066, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 16], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.3, "nodes": 53, "split_ms": 0.074, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 17], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.26, "nodes": 26, "split_ms": 0.062, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 18], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.3, "nodes": 58, "split_ms": 0.066, "worlds": "4456448"}
+{"fn": "compile", "args": ["aws@157", "random", 19], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.27, "nodes": 36, "split_ms": 0.061, "worlds": "4456448"}
+{"fn": "corrections", "args": ["aws@157", "view", "manual"], "first_ms": 11.54, "correction_ms": 0.13, "worst_ms": 0.18, "nodes": null}
+{"fn": "corrections", "args": ["aws@157", "once", "manual"], "first_ms": 13.68, "correction_ms": 0.15, "worst_ms": 0.25, "nodes": 681}
+{"fn": "corrections", "args": ["aws@157", "sat", "manual"], "first_ms": 4.63, "correction_ms": 0.03, "worst_ms": 0.04, "nodes": null}
+{"fn": "corrections", "args": ["aws@157", "ganak", "manual"], "first_ms": 13.97, "correction_ms": 7.765, "worst_ms": 8.08, "nodes": null}
+{"fn": "why", "args": ["aws@157", "-", "-"], "why": [["dns-broke-dynamodb", 164, 11, 38.07]]}
+{"fn": "compile", "args": ["aws@342", "manual", 0], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.3, "nodes": 32, "split_ms": 0.066, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "dynamic", 0], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.32, "nodes": 59, "split_ms": 0.071, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "dynamic", 1], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.36, "nodes": 44, "split_ms": 0.07, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "dynamic", 2], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.38, "nodes": 64, "split_ms": 0.074, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "learned-1", 0], "unknowns": 39, "plan_ms": 9.36, "compile_ms": 0.3, "nodes": 42, "split_ms": 0.07, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "learned-1", 1], "unknowns": 39, "plan_ms": 9.49, "compile_ms": 0.34, "nodes": 42, "split_ms": 0.068, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "learned-1", 2], "unknowns": 39, "plan_ms": 10.27, "compile_ms": 0.31, "nodes": 42, "split_ms": 0.077, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "learned-2", 0], "unknowns": 39, "plan_ms": 28.1, "compile_ms": 0.29, "nodes": 36, "split_ms": 0.068, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "learned-2", 1], "unknowns": 39, "plan_ms": 27.93, "compile_ms": 0.34, "nodes": 36, "split_ms": 0.072, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "learned-2", 2], "unknowns": 39, "plan_ms": 28.79, "compile_ms": 0.33, "nodes": 36, "split_ms": 0.07, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 0], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.37, "nodes": 59, "split_ms": 0.072, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 1], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.35, "nodes": 44, "split_ms": 0.072, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 2], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.37, "nodes": 64, "split_ms": 0.07, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 3], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.42, "nodes": 45, "split_ms": 0.065, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 4], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.38, "nodes": 66, "split_ms": 0.073, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 5], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.32, "nodes": 74, "split_ms": 0.08, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 6], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.33, "nodes": 78, "split_ms": 0.082, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 7], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.41, "nodes": 53, "split_ms": 0.071, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 8], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.34, "nodes": 41, "split_ms": 0.086, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 9], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.33, "nodes": 47, "split_ms": 0.071, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 10], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.34, "nodes": 53, "split_ms": 0.072, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 11], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.32, "nodes": 45, "split_ms": 0.071, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 12], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.36, "nodes": 62, "split_ms": 0.072, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 13], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.3, "nodes": 55, "split_ms": 0.076, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 14], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.38, "nodes": 50, "split_ms": 0.071, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 15], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.36, "nodes": 49, "split_ms": 0.065, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 16], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.41, "nodes": 55, "split_ms": 0.081, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 17], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.33, "nodes": 65, "split_ms": 0.084, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 18], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.39, "nodes": 65, "split_ms": 0.075, "worlds": "47104"}
+{"fn": "compile", "args": ["aws@342", "random", 19], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.33, "nodes": 43, "split_ms": 0.076, "worlds": "47104"}
+{"fn": "corrections", "args": ["aws@342", "view", "manual"], "first_ms": 11.77, "correction_ms": 0.17, "worst_ms": 0.27, "nodes": null}
+{"fn": "corrections", "args": ["aws@342", "once", "manual"], "first_ms": 13.39, "correction_ms": 0.15, "worst_ms": 0.2, "nodes": 681}
+{"fn": "corrections", "args": ["aws@342", "sat", "manual"], "first_ms": 4.71, "correction_ms": 0.03, "worst_ms": 0.09, "nodes": null}
+{"fn": "corrections", "args": ["aws@342", "ganak", "manual"], "first_ms": 12.59, "correction_ms": 6.609999999999999, "worst_ms": 7.81, "nodes": null}
+{"fn": "why", "args": ["aws@342", "-", "-"], "why": [["dns-broke-dynamodb", 3404, 17, 1225.95], ["dynamodb-explains-all", 453, 9, 127.02], ["leases-block-launches", 4, 2, 2.02]]}
+{"fn": "compile", "args": ["aws@436", "manual", 0], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.41, "nodes": 28, "split_ms": 0.059, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "dynamic", 0], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.35, "nodes": 28, "split_ms": 0.058, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "dynamic", 1], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.38, "nodes": 28, "split_ms": 0.059, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "dynamic", 2], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.42, "nodes": 28, "split_ms": 0.058, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "learned-1", 0], "unknowns": 39, "plan_ms": 9.27, "compile_ms": 0.32, "nodes": 28, "split_ms": 0.061, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "learned-1", 1], "unknowns": 39, "plan_ms": 9.27, "compile_ms": 0.31, "nodes": 28, "split_ms": 0.057, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "learned-1", 2], "unknowns": 39, "plan_ms": 9.45, "compile_ms": 0.36, "nodes": 28, "split_ms": 0.064, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "learned-2", 0], "unknowns": 39, "plan_ms": 28.22, "compile_ms": 0.35, "nodes": 28, "split_ms": 0.06, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "learned-2", 1], "unknowns": 39, "plan_ms": 27.24, "compile_ms": 0.33, "nodes": 28, "split_ms": 0.064, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "learned-2", 2], "unknowns": 39, "plan_ms": 27.8, "compile_ms": 0.36, "nodes": 28, "split_ms": 0.06, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 0], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.35, "nodes": 28, "split_ms": 0.062, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 1], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.37, "nodes": 28, "split_ms": 0.064, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 2], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.43, "nodes": 28, "split_ms": 0.058, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 3], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.34, "nodes": 28, "split_ms": 0.063, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 4], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.39, "nodes": 28, "split_ms": 0.062, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 5], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.34, "nodes": 28, "split_ms": 0.064, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 6], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.35, "nodes": 28, "split_ms": 0.062, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 7], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.39, "nodes": 28, "split_ms": 0.061, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 8], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.36, "nodes": 28, "split_ms": 0.062, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 9], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.34, "nodes": 28, "split_ms": 0.068, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 10], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.38, "nodes": 28, "split_ms": 0.063, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 11], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.35, "nodes": 28, "split_ms": 0.069, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 12], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.34, "nodes": 28, "split_ms": 0.069, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 13], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.34, "nodes": 28, "split_ms": 0.062, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 14], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.36, "nodes": 28, "split_ms": 0.058, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 15], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.35, "nodes": 28, "split_ms": 0.056, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 16], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.37, "nodes": 28, "split_ms": 0.065, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 17], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.34, "nodes": 28, "split_ms": 0.062, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 18], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.4, "nodes": 28, "split_ms": 0.059, "worlds": "4096"}
+{"fn": "compile", "args": ["aws@436", "random", 19], "unknowns": 39, "plan_ms": 0, "compile_ms": 0.36, "nodes": 28, "split_ms": 0.06, "worlds": "4096"}
+{"fn": "corrections", "args": ["aws@436", "view", "manual"], "first_ms": 11.44, "correction_ms": 0.2, "worst_ms": 0.44, "nodes": null}
+{"fn": "corrections", "args": ["aws@436", "once", "manual"], "first_ms": 12.98, "correction_ms": 0.15, "worst_ms": 0.19, "nodes": 681}
+{"fn": "corrections", "args": ["aws@436", "sat", "manual"], "first_ms": 4.43, "correction_ms": 0.03, "worst_ms": 0.06, "nodes": null}
+{"fn": "corrections", "args": ["aws@436", "ganak", "manual"], "first_ms": 10.77, "correction_ms": 4.9399999999999995, "worst_ms": 7.69, "nodes": null}
+{"fn": "why", "args": ["aws@436", "-", "-"], "why": [["dns-broke-dynamodb", 3404, 17, 1522.07], ["dynamodb-explains-all", 453, 9, 169.34], ["health-checks-cause-errors", 2, 2, 1.61], ["leases-block-launches", 4, 2, 2.26]]}
+{"fn": "compile", "args": ["cloudflare@125", "manual", 0], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.23, "nodes": 46, "split_ms": 0.064, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "dynamic", 0], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.23, "nodes": 41, "split_ms": 0.061, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "dynamic", 1], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.29, "nodes": 95, "split_ms": 0.075, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "dynamic", 2], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.29, "nodes": 60, "split_ms": 0.059, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "learned-1", 0], "unknowns": 20, "plan_ms": 9.1, "compile_ms": 0.26, "nodes": 31, "split_ms": 0.057, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "learned-1", 1], "unknowns": 20, "plan_ms": 9.04, "compile_ms": 0.22, "nodes": 31, "split_ms": 0.056, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "learned-1", 2], "unknowns": 20, "plan_ms": 9.53, "compile_ms": 0.22, "nodes": 31, "split_ms": 0.052, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "learned-2", 0], "unknowns": 20, "plan_ms": 20.59, "compile_ms": 0.23, "nodes": 26, "split_ms": 0.06, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "learned-2", 1], "unknowns": 20, "plan_ms": 19.84, "compile_ms": 0.27, "nodes": 35, "split_ms": 0.058, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "learned-2", 2], "unknowns": 20, "plan_ms": 19.9, "compile_ms": 0.25, "nodes": 22, "split_ms": 0.049, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 0], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.23, "nodes": 41, "split_ms": 0.059, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 1], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.28, "nodes": 95, "split_ms": 0.069, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 2], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.25, "nodes": 60, "split_ms": 0.063, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 3], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.25, "nodes": 48, "split_ms": 0.061, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 4], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.26, "nodes": 49, "split_ms": 0.056, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 5], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.24, "nodes": 49, "split_ms": 0.064, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 6], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.32, "nodes": 53, "split_ms": 0.061, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 7], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.26, "nodes": 52, "split_ms": 0.054, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 8], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.23, "nodes": 34, "split_ms": 0.053, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 9], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.22, "nodes": 32, "split_ms": 0.069, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 10], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.24, "nodes": 45, "split_ms": 0.073, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 11], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.22, "nodes": 50, "split_ms": 0.06, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 12], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.29, "nodes": 49, "split_ms": 0.062, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 13], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.29, "nodes": 40, "split_ms": 0.06, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 14], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.24, "nodes": 50, "split_ms": 0.063, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 15], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.27, "nodes": 40, "split_ms": 0.056, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 16], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.22, "nodes": 47, "split_ms": 0.057, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 17], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.26, "nodes": 36, "split_ms": 0.053, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 18], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.24, "nodes": 50, "split_ms": 0.068, "worlds": "1504"}
+{"fn": "compile", "args": ["cloudflare@125", "random", 19], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.23, "nodes": 44, "split_ms": 0.061, "worlds": "1504"}
+{"fn": "corrections", "args": ["cloudflare@125", "view", "manual"], "first_ms": 11.31, "correction_ms": 0.1, "worst_ms": 0.14, "nodes": null}
+{"fn": "corrections", "args": ["cloudflare@125", "once", "manual"], "first_ms": 11.89, "correction_ms": 0.1, "worst_ms": 0.15, "nodes": 266}
+{"fn": "corrections", "args": ["cloudflare@125", "sat", "manual"], "first_ms": 4.37, "correction_ms": 0.02, "worst_ms": 0.06, "nodes": null}
+{"fn": "corrections", "args": ["cloudflare@125", "ganak", "manual"], "first_ms": 12.68, "correction_ms": 6.585, "worst_ms": 7.75, "nodes": null}
+{"fn": "why", "args": ["cloudflare@125", "-", "-"], "why": [["proxy-is-the-common-cause", 1, 1, 0.48]]}
+{"fn": "compile", "args": ["cloudflare@157", "manual", 0], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.24, "nodes": 29, "split_ms": 0.055, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "dynamic", 0], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.33, "nodes": 70, "split_ms": 0.062, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "dynamic", 1], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.36, "nodes": 61, "split_ms": 0.062, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "dynamic", 2], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.39, "nodes": 66, "split_ms": 0.066, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "learned-1", 0], "unknowns": 20, "plan_ms": 9.15, "compile_ms": 0.26, "nodes": 32, "split_ms": 0.055, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "learned-1", 1], "unknowns": 20, "plan_ms": 9.08, "compile_ms": 0.26, "nodes": 32, "split_ms": 0.052, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "learned-1", 2], "unknowns": 20, "plan_ms": 9.6, "compile_ms": 0.26, "nodes": 32, "split_ms": 0.061, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "learned-2", 0], "unknowns": 20, "plan_ms": 19.74, "compile_ms": 0.24, "nodes": 23, "split_ms": 0.055, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "learned-2", 1], "unknowns": 20, "plan_ms": 19.76, "compile_ms": 0.25, "nodes": 23, "split_ms": 0.054, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "learned-2", 2], "unknowns": 20, "plan_ms": 19.72, "compile_ms": 0.23, "nodes": 25, "split_ms": 0.054, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 0], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.34, "nodes": 70, "split_ms": 0.058, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 1], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.42, "nodes": 61, "split_ms": 0.057, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 2], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.31, "nodes": 66, "split_ms": 0.062, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 3], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.32, "nodes": 62, "split_ms": 0.059, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 4], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.29, "nodes": 40, "split_ms": 0.054, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 5], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.3, "nodes": 97, "split_ms": 0.086, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 6], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.34, "nodes": 51, "split_ms": 0.078, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 7], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.32, "nodes": 67, "split_ms": 0.066, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 8], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.26, "nodes": 38, "split_ms": 0.06, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 9], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.26, "nodes": 37, "split_ms": 0.06, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 10], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.33, "nodes": 69, "split_ms": 0.067, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 11], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.32, "nodes": 95, "split_ms": 0.078, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 12], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.3, "nodes": 44, "split_ms": 0.062, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 13], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.31, "nodes": 66, "split_ms": 0.063, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 14], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.32, "nodes": 81, "split_ms": 0.064, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 15], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.3, "nodes": 36, "split_ms": 0.053, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 16], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.31, "nodes": 78, "split_ms": 0.07, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 17], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.27, "nodes": 31, "split_ms": 0.056, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 18], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.28, "nodes": 42, "split_ms": 0.06, "worlds": "324"}
+{"fn": "compile", "args": ["cloudflare@157", "random", 19], "unknowns": 20, "plan_ms": 0, "compile_ms": 0.3, "nodes": 48, "split_ms": 0.057, "worlds": "324"}
+{"fn": "corrections", "args": ["cloudflare@157", "view", "manual"], "first_ms": 11.93, "correction_ms": 0.13, "worst_ms": 0.18, "nodes": null}
+{"fn": "corrections", "args": ["cloudflare@157", "once", "manual"], "first_ms": 13.24, "correction_ms": 0.12, "worst_ms": 0.21, "nodes": 266}
+{"fn": "corrections", "args": ["cloudflare@157", "sat", "manual"], "first_ms": 6.11, "correction_ms": 0.02, "worst_ms": 0.06, "nodes": null}
+{"fn": "corrections", "args": ["cloudflare@157", "ganak", "manual"], "first_ms": 14.22, "correction_ms": 6.865, "worst_ms": 8.77, "nodes": null}
+{"fn": "why", "args": ["cloudflare@157", "-", "-"], "why": [["proxy-is-the-common-cause", 1, 1, 0.51]]}
+{"fn": "compile", "args": ["hawaii@24480", "manual", 0], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.22, "nodes": 21, "split_ms": 0.041, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "dynamic", 0], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.2, "nodes": 32, "split_ms": 0.051, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "dynamic", 1], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.23, "nodes": 39, "split_ms": 0.045, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "dynamic", 2], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.24, "nodes": 27, "split_ms": 0.044, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "learned-1", 0], "unknowns": 15, "plan_ms": 8.96, "compile_ms": 0.24, "nodes": 25, "split_ms": 0.043, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "learned-1", 1], "unknowns": 15, "plan_ms": 9.07, "compile_ms": 0.22, "nodes": 25, "split_ms": 0.05, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "learned-1", 2], "unknowns": 15, "plan_ms": 9.22, "compile_ms": 0.2, "nodes": 25, "split_ms": 0.048, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "learned-2", 0], "unknowns": 15, "plan_ms": 17.86, "compile_ms": 0.2, "nodes": 26, "split_ms": 0.051, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "learned-2", 1], "unknowns": 15, "plan_ms": 18.2, "compile_ms": 0.2, "nodes": 26, "split_ms": 0.043, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "learned-2", 2], "unknowns": 15, "plan_ms": 32.79, "compile_ms": 0.25, "nodes": 26, "split_ms": 0.046, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 0], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.25, "nodes": 32, "split_ms": 0.045, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 1], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.22, "nodes": 39, "split_ms": 0.045, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 2], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.24, "nodes": 27, "split_ms": 0.044, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 3], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.23, "nodes": 35, "split_ms": 0.05, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 4], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.22, "nodes": 34, "split_ms": 0.049, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 5], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.2, "nodes": 25, "split_ms": 0.046, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 6], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.2, "nodes": 24, "split_ms": 0.05, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 7], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.22, "nodes": 33, "split_ms": 0.044, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 8], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.23, "nodes": 36, "split_ms": 0.048, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 9], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.3, "nodes": 32, "split_ms": 0.05, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 10], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.21, "nodes": 31, "split_ms": 0.048, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 11], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.25, "nodes": 33, "split_ms": 0.06, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 12], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.21, "nodes": 30, "split_ms": 0.043, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 13], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.21, "nodes": 24, "split_ms": 0.048, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 14], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.21, "nodes": 34, "split_ms": 0.046, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 15], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.21, "nodes": 27, "split_ms": 0.048, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 16], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.2, "nodes": 31, "split_ms": 0.045, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 17], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.24, "nodes": 30, "split_ms": 0.042, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 18], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.2, "nodes": 33, "split_ms": 0.049, "worlds": "22"}
+{"fn": "compile", "args": ["hawaii@24480", "random", 19], "unknowns": 15, "plan_ms": 0, "compile_ms": 0.2, "nodes": 30, "split_ms": 0.047, "worlds": "22"}
+{"fn": "corrections", "args": ["hawaii@24480", "view", "manual"], "first_ms": 10.98, "correction_ms": 0.09, "worst_ms": 0.14, "nodes": null}
+{"fn": "corrections", "args": ["hawaii@24480", "once", "manual"], "first_ms": 11.56, "correction_ms": 0.065, "worst_ms": 0.12, "nodes": 384}
+{"fn": "corrections", "args": ["hawaii@24480", "sat", "manual"], "first_ms": 4.46, "correction_ms": 0.02, "worst_ms": 0.05, "nodes": null}
+{"fn": "corrections", "args": ["hawaii@24480", "ganak", "manual"], "first_ms": 11.37, "correction_ms": 5.745, "worst_ms": 6.84, "nodes": null}
+{"fn": "why", "args": ["hawaii@24480", "-", "-"], "why": []}
+{"fn": "corrections", "args": ["8-2-0", "once", "manual"], "end": "timeout"}
+{"fn": "corrections", "args": ["4-6-0", "once", "manual"], "end": "timeout"}
+{"fn": "corrections", "args": ["otel240", "once", "manual"], "first_ms": 146.62, "correction_ms": 1.755, "worst_ms": 2.3, "nodes": 5665}
+{"fn": "stream", "args": ["8-2-0", "manual", "-"], "answer_ms": 1976.9, "adapt_ms": 0, "total_ms": 1976.9, "median_nodes": 1977.0, "reorganised": 0, "first_answer_ms": 66.6, "answers": "cba494dc9b"}
+{"fn": "stream", "args": ["8-2-0", "learned-once", "-"], "answer_ms": 2076.1, "adapt_ms": 349.2, "total_ms": 2425.3, "median_nodes": 1375.5, "reorganised": 0, "first_answer_ms": 415.4, "answers": "cba494dc9b"}
+{"fn": "stream", "args": ["8-2-0", "experience", "-"], "answer_ms": 2681.5, "adapt_ms": 238.4, "total_ms": 2919.9, "median_nodes": 1559.5, "reorganised": 1, "first_answer_ms": 1309.2, "answers": "cba494dc9b"}
+{"fn": "stream", "args": ["8-2-0", "relearn-always", "-"], "answer_ms": 2143.2, "adapt_ms": 9913.5, "total_ms": 12056.8, "median_nodes": 1375.5, "reorganised": 0, "first_answer_ms": 424.8, "answers": "cba494dc9b"}
+{"fn": "stream", "args": ["8-2-0", "dynamic-always", "-"], "answer_ms": 39732.1, "adapt_ms": 0, "total_ms": 39732.1, "median_nodes": 1519.0, "reorganised": 0, "first_answer_ms": 1093.5, "answers": "cba494dc9b"}
+{"fn": "stream", "args": ["8-2-1", "manual", "-"], "answer_ms": 1796.4, "adapt_ms": 0, "total_ms": 1796.4, "median_nodes": 1485.0, "reorganised": 0, "first_answer_ms": 58.4, "answers": "d587833e90"}
+{"fn": "stream", "args": ["8-2-1", "learned-once", "-"], "answer_ms": 1536.4, "adapt_ms": 351.3, "total_ms": 1887.7, "median_nodes": 1400.5, "reorganised": 0, "first_answer_ms": 403.2, "answers": "d587833e90"}
+{"fn": "stream", "args": ["8-2-1", "experience", "-"], "answer_ms": 3034.1, "adapt_ms": 320.2, "total_ms": 3354.3, "median_nodes": 1399.0, "reorganised": 1, "first_answer_ms": 1490.1, "answers": "d587833e90"}
+{"fn": "stream", "args": ["8-2-1", "relearn-always", "-"], "answer_ms": 1370.2, "adapt_ms": 9789.3, "total_ms": 11159.5, "median_nodes": 1400.5, "reorganised": 0, "first_answer_ms": 393.8, "answers": "d587833e90"}
+{"fn": "stream", "args": ["8-2-1", "dynamic-always", "-"], "answer_ms": 37324.9, "adapt_ms": 0, "total_ms": 37324.9, "median_nodes": 1214.0, "reorganised": 0, "first_answer_ms": 1074.3, "answers": "d587833e90"}
+{"fn": "stream", "args": ["4-6-0", "manual", "-"], "answer_ms": 614.2, "adapt_ms": 0, "total_ms": 614.2, "median_nodes": 404.0, "reorganised": 0, "first_answer_ms": 23.1, "answers": "cf865dd976"}
+{"fn": "stream", "args": ["4-6-0", "learned-once", "-"], "answer_ms": 901.4, "adapt_ms": 168.9, "total_ms": 1070.3, "median_nodes": 680.0, "reorganised": 0, "first_answer_ms": 204.5, "answers": "cf865dd976"}
+{"fn": "stream", "args": ["4-6-0", "experience", "-"], "answer_ms": 753.2, "adapt_ms": 76.9, "total_ms": 830.1, "median_nodes": 419.0, "reorganised": 1, "first_answer_ms": 287.5, "answers": "cf865dd976"}
+{"fn": "stream", "args": ["4-6-0", "relearn-always", "-"], "answer_ms": 854.1, "adapt_ms": 4841.3, "total_ms": 5695.4, "median_nodes": 680.0, "reorganised": 0, "first_answer_ms": 206.2, "answers": "cf865dd976"}
+{"fn": "stream", "args": ["4-6-0", "dynamic-always", "-"], "answer_ms": 6439.6, "adapt_ms": 0, "total_ms": 6439.6, "median_nodes": 501.5, "reorganised": 0, "first_answer_ms": 207.9, "answers": "cf865dd976"}
+{"fn": "stream", "args": ["4-6-1", "manual", "-"], "answer_ms": 729.0, "adapt_ms": 0, "total_ms": 729.0, "median_nodes": 412.0, "reorganised": 0, "first_answer_ms": 24.6, "answers": "11a75af206"}
+{"fn": "stream", "args": ["4-6-1", "learned-once", "-"], "answer_ms": 666.0, "adapt_ms": 176.5, "total_ms": 842.5, "median_nodes": 393.0, "reorganised": 0, "first_answer_ms": 206.8, "answers": "11a75af206"}
+{"fn": "stream", "args": ["4-6-1", "experience", "-"], "answer_ms": 1019.4, "adapt_ms": 81.3, "total_ms": 1100.7, "median_nodes": 340.0, "reorganised": 1, "first_answer_ms": 276.2, "answers": "11a75af206"}
+{"fn": "stream", "args": ["4-6-1", "relearn-always", "-"], "answer_ms": 616.6, "adapt_ms": 4947.4, "total_ms": 5563.9, "median_nodes": 393.0, "reorganised": 0, "first_answer_ms": 201.3, "answers": "11a75af206"}
+{"fn": "stream", "args": ["4-6-1", "dynamic-always", "-"], "answer_ms": 5409.5, "adapt_ms": 0, "total_ms": 5409.5, "median_nodes": 439.5, "reorganised": 0, "first_answer_ms": 193.1, "answers": "11a75af206"}
+{"fn": "stream", "args": ["otel240", "manual", "-"], "answer_ms": 551.0, "adapt_ms": 0, "total_ms": 551.0, "median_nodes": 361.0, "reorganised": 0, "first_answer_ms": 18.4, "answers": "cd6a2b93eb"}
+{"fn": "stream", "args": ["otel240", "learned-once", "-"], "answer_ms": 851.4, "adapt_ms": 121.2, "total_ms": 972.5, "median_nodes": 1723.0, "reorganised": 0, "first_answer_ms": 139.4, "answers": "cd6a2b93eb"}
+{"fn": "stream", "args": ["otel240", "experience", "-"], "answer_ms": 598.8, "adapt_ms": 265.6, "total_ms": 864.4, "median_nodes": 657.5, "reorganised": 4, "first_answer_ms": 163.4, "answers": "cd6a2b93eb"}
+{"fn": "stream", "args": ["otel240", "relearn-always", "-"], "answer_ms": 819.1, "adapt_ms": 3584.8, "total_ms": 4404.0, "median_nodes": 1723.0, "reorganised": 0, "first_answer_ms": 136.4, "answers": "cd6a2b93eb"}
+{"fn": "stream", "args": ["otel240", "dynamic-always", "-"], "answer_ms": 5822.4, "adapt_ms": 0, "total_ms": 5822.4, "median_nodes": 380.0, "reorganised": 0, "first_answer_ms": 129.7, "answers": "cd6a2b93eb"}

@@ -1,0 +1,198 @@
+width bound: {'aws': 5, 'cloudflare': 5, 'hawaii': 4, '2-0-0': 5, '8-0-0': 5, '32-0-0': 5, '2-2-0': 5, '8-2-0': 8, '32-2-0': 26, '2-6-0': 5, '8-6-0': 26, '32-6-0': 144}
+
+REAL CASES nodes (min/median/max), compile ms, plan ms
+aws@157 manual 24 24 24 | compile 0.3 plan 0 split 0.1 runs 1
+aws@157 dynamic 29 38 42 | compile 0.3 plan 0 split 0.1 runs 3
+aws@157 learned-1 27 27 27 | compile 0.2 plan 9.6 split 0.1 runs 3
+aws@157 learned-2 27 27 27 | compile 0.3 plan 28.6 split 0.1 runs 3
+aws@157 random 26 38.5 58 | compile 0.3 plan 0.0 split 0.1 runs 20
+  corrections view ('11.5', '0.1', '0.2', None)
+  corrections once ('13.7', '0.1', '0.2', 681)
+  corrections sat ('4.6', '0.0', '0.0', None)
+  corrections ganak ('14.0', '7.8', '8.1', None)
+  why [['dns-broke-dynamodb', 164, 11, 38.07]]
+aws@342 manual 32 32 32 | compile 0.3 plan 0 split 0.1 runs 1
+aws@342 dynamic 44 59 64 | compile 0.4 plan 0 split 0.1 runs 3
+aws@342 learned-1 42 42 42 | compile 0.3 plan 9.5 split 0.1 runs 3
+aws@342 learned-2 36 36 36 | compile 0.3 plan 28.1 split 0.1 runs 3
+aws@342 random 41 54.0 78 | compile 0.4 plan 0.0 split 0.1 runs 20
+  corrections view ('11.8', '0.2', '0.3', None)
+  corrections once ('13.4', '0.1', '0.2', 681)
+  corrections sat ('4.7', '0.0', '0.1', None)
+  corrections ganak ('12.6', '6.6', '7.8', None)
+  why [['dns-broke-dynamodb', 3404, 17, 1225.95], ['dynamodb-explains-all', 453, 9, 127.02], ['leases-block-launches', 4, 2, 2.02]]
+aws@436 manual 28 28 28 | compile 0.4 plan 0 split 0.1 runs 1
+aws@436 dynamic 28 28 28 | compile 0.4 plan 0 split 0.1 runs 3
+aws@436 learned-1 28 28 28 | compile 0.3 plan 9.3 split 0.1 runs 3
+aws@436 learned-2 28 28 28 | compile 0.3 plan 27.8 split 0.1 runs 3
+aws@436 random 28 28.0 28 | compile 0.4 plan 0.0 split 0.1 runs 20
+  corrections view ('11.4', '0.2', '0.4', None)
+  corrections once ('13.0', '0.1', '0.2', 681)
+  corrections sat ('4.4', '0.0', '0.1', None)
+  corrections ganak ('10.8', '4.9', '7.7', None)
+  why [['dns-broke-dynamodb', 3404, 17, 1522.07], ['dynamodb-explains-all', 453, 9, 169.34], ['health-checks-cause-errors', 2, 2, 1.61], ['leases-block-launches', 4, 2, 2.26]]
+cloudflare@125 manual 46 46 46 | compile 0.2 plan 0 split 0.1 runs 1
+cloudflare@125 dynamic 41 60 95 | compile 0.3 plan 0 split 0.1 runs 3
+cloudflare@125 learned-1 31 31 31 | compile 0.2 plan 9.1 split 0.1 runs 3
+cloudflare@125 learned-2 22 26 35 | compile 0.2 plan 19.9 split 0.1 runs 3
+cloudflare@125 random 32 48.5 95 | compile 0.2 plan 0.0 split 0.1 runs 20
+  corrections view ('11.3', '0.1', '0.1', None)
+  corrections once ('11.9', '0.1', '0.1', 266)
+  corrections sat ('4.4', '0.0', '0.1', None)
+  corrections ganak ('12.7', '6.6', '7.8', None)
+  why [['proxy-is-the-common-cause', 1, 1, 0.48]]
+cloudflare@157 manual 29 29 29 | compile 0.2 plan 0 split 0.1 runs 1
+cloudflare@157 dynamic 61 66 70 | compile 0.4 plan 0 split 0.1 runs 3
+cloudflare@157 learned-1 32 32 32 | compile 0.3 plan 9.2 split 0.1 runs 3
+cloudflare@157 learned-2 23 23 25 | compile 0.2 plan 19.7 split 0.1 runs 3
+cloudflare@157 random 31 61.5 97 | compile 0.3 plan 0.0 split 0.1 runs 20
+  corrections view ('11.9', '0.1', '0.2', None)
+  corrections once ('13.2', '0.1', '0.2', 266)
+  corrections sat ('6.1', '0.0', '0.1', None)
+  corrections ganak ('14.2', '6.9', '8.8', None)
+  why [['proxy-is-the-common-cause', 1, 1, 0.51]]
+hawaii@24480 manual 21 21 21 | compile 0.2 plan 0 split 0.0 runs 1
+hawaii@24480 dynamic 27 32 39 | compile 0.2 plan 0 split 0.0 runs 3
+hawaii@24480 learned-1 25 25 25 | compile 0.2 plan 9.1 split 0.0 runs 3
+hawaii@24480 learned-2 26 26 26 | compile 0.2 plan 18.2 split 0.0 runs 3
+hawaii@24480 random 24 31.5 39 | compile 0.2 plan 0.0 split 0.0 runs 20
+  corrections view ('11.0', '0.1', '0.1', None)
+  corrections once ('11.6', '0.1', '0.1', 384)
+  corrections sat ('4.5', '0.0', '0.1', None)
+  corrections ganak ('11.4', '5.7', '6.8', None)
+  why []
+
+PORTFOLIOS two seeds: nodes / compile ms / plan ms
+links 0 copies  1 unknowns   71 manual     [(85, '1.1', '0'), (85, '1.0', '0')]
+links 0 copies  1 unknowns   71 dynamic    [(747, '3.6', '0'), (318, '1.8', '0')]
+links 0 copies  1 unknowns   71 learned-1  [(89, '1.3', '11.3'), (89, '1.2', '10.0')]
+links 0 copies  1 unknowns   71 learned-2  [(90, '2.0', '85.6'), (95, '1.3', '43.8')]
+links 0 copies  1 unknowns   71 random     [(747, '4.1', '0'), (318, '1.9', '0')]
+links 0 copies  2 unknowns  142 manual     [(169, '3.2', '0'), (169, '2.9', '0')]
+links 0 copies  2 unknowns  142 dynamic    [(211, '58.8', '0'), (153, '37.0', '0')]
+links 0 copies  2 unknowns  142 learned-1  [(177, '2.4', '10.8'), (177, '2.5', '11.6')]
+links 0 copies  2 unknowns  142 learned-2  [(188, '2.1', '78.7'), (188, '2.2', '82.7')]
+links 0 copies  2 unknowns  142 random     [(9604, '60.3', '0'), (13209, '70.2', '0')]
+links 0 copies  4 unknowns  284 manual     [(337, '9.4', '0'), (337, '9.2', '0')]
+links 0 copies  4 unknowns  284 dynamic    [(328, '141', '0'), (564, '165', '0')]
+links 0 copies  4 unknowns  284 learned-1  [(353, '6.0', '14.9'), (353, '6.4', '15.3')]
+links 0 copies  4 unknowns  284 learned-2  [(376, '5.9', '165'), (376, '5.5', '158')]
+links 0 copies  4 unknowns  284 random     ['timeout', 'timeout']
+links 0 copies  8 unknowns  568 manual     [(673, '39.2', '0'), (673, '37.7', '0')]
+links 0 copies  8 unknowns  568 dynamic    [(1106, '891', '0'), (1277, '864', '0')]
+links 0 copies  8 unknowns  568 learned-1  [(705, '21.5', '30.1'), (705, '18.4', '28.6')]
+links 0 copies  8 unknowns  568 learned-2  [(747, '16.9', '325'), (747, '15.6', '331')]
+links 0 copies 16 unknowns 1136 manual     [(1345, '199', '0'), (1345, '198', '0')]
+links 0 copies 16 unknowns 1136 dynamic    [(3424, '15,158', '0'), (1643, '13,518', '0')]
+links 0 copies 16 unknowns 1136 learned-1  [(1409, '80.5', '85.8'), (1409, '110', '90.6')]
+links 0 copies 16 unknowns 1136 learned-2  [(1500, '90.3', '724'), (1500, '94.0', '825')]
+links 0 copies 32 unknowns 2272 manual     [(2689, '961', '0'), (2689, '954', '0')]
+links 0 copies 32 unknowns 2272 dynamic    ['timeout', 'timeout']
+links 0 copies 32 unknowns 2272 learned-1  [(2817, '415', '337'), (2817, '460', '351')]
+links 0 copies 32 unknowns 2272 learned-2  [(2987, '402', '1,650'), (2987, '396', '1,598')]
+links 2 copies  2 unknowns  142 manual     [(168, '3.3', '0'), (186, '3.7', '0')]
+links 2 copies  2 unknowns  142 dynamic    [(147, '59.7', '0'), (176, '38.9', '0')]
+links 2 copies  2 unknowns  142 learned-1  [(212, '2.7', '10.5'), (515, '4.5', '10.6')]
+links 2 copies  2 unknowns  142 learned-2  [(174, '2.3', '80.8'), (204, '2.5', '86.5')]
+links 2 copies  2 unknowns  142 random     [(7784, '47.9', '0'), (6467, '55.5', '0')]
+links 2 copies  4 unknowns  284 manual     [(402, '10.8', '0'), (516, '11.3', '0')]
+links 2 copies  4 unknowns  284 dynamic    [(350, '307', '0'), (518, '170', '0')]
+links 2 copies  4 unknowns  284 learned-1  [(1134, '17.4', '15.0'), (1528, '28.4', '14.3')]
+links 2 copies  4 unknowns  284 learned-2  [(641, '14.6', '167'), (380, '14.6', '170')]
+links 2 copies  4 unknowns  284 random     ['timeout', (69833, '8,016', '0')]
+links 2 copies  8 unknowns  568 manual     [(1942, '56.6', '0'), (1491, '52.3', '0')]
+links 2 copies  8 unknowns  568 dynamic    [(1510, '1,571', '0'), (1469, '775', '0')]
+links 2 copies  8 unknowns  568 learned-1  [(2958, '686', '31.5'), (1674, '68.2', '32.2')]
+links 2 copies  8 unknowns  568 learned-2  [(1364, '56.2', '348'), (1341, '32.3', '347')]
+links 2 copies  8 unknowns  568 random     ['timeout', 'timeout']
+links 2 copies 16 unknowns 1136 manual     [(8479, '263', '0'), (5389, '259', '0')]
+links 2 copies 16 unknowns 1136 dynamic    ['timeout', (2573, '15,758', '0')]
+links 2 copies 16 unknowns 1136 learned-1  [(45104, '14,778', '84.8'), (22796, '11,558', '82.9')]
+links 2 copies 16 unknowns 1136 learned-2  [(4416, '774', '746'), (3094, '650', '764')]
+links 2 copies 32 unknowns 2272 manual     [(38660, '1,418', '0'), (53966, '1,649', '0')]
+links 2 copies 32 unknowns 2272 dynamic    ['timeout', 'timeout']
+links 2 copies 32 unknowns 2272 learned-1  ['timeout', 'timeout']
+links 2 copies 32 unknowns 2272 learned-2  ['timeout', (61499, '9,612', '1,708')]
+links 6 copies  2 unknowns  142 manual     [(233, '3.3', '0'), (275, '3.5', '0')]
+links 6 copies  2 unknowns  142 dynamic    [(175, '96.8', '0'), (285, '37.9', '0')]
+links 6 copies  2 unknowns  142 learned-1  [(1349, '10.9', '11.3'), (455, '4.3', '11.1')]
+links 6 copies  2 unknowns  142 learned-2  [(206, '2.8', '83.4'), (271, '3.0', '82.4')]
+links 6 copies  2 unknowns  142 random     [(6512, '53.7', '0'), (8195, '62.6', '0')]
+links 6 copies  4 unknowns  284 manual     [(408, '10.8', '0'), (422, '11.7', '0')]
+links 6 copies  4 unknowns  284 dynamic    [(464, '195', '0'), (435, '162', '0')]
+links 6 copies  4 unknowns  284 learned-1  [(2309, '259', '15.2'), (912, '75.2', '15.0')]
+links 6 copies  4 unknowns  284 learned-2  [(673, '22.4', '170'), (406, '13.3', '169')]
+links 6 copies  4 unknowns  284 random     ['timeout', (76583, '8,712', '0')]
+links 6 copies  8 unknowns  568 manual     [(1230, '50.1', '0'), (9294, '106', '0')]
+links 6 copies  8 unknowns  568 dynamic    [(1276, '1,112', '0'), (1005, '1,433', '0')]
+links 6 copies  8 unknowns  568 learned-1  [(5885, '2,310', '33.5'), (8971, '8,136', '34.2')]
+links 6 copies  8 unknowns  568 learned-2  [(2894, '222', '370'), (5052, '278', '362')]
+links 6 copies  8 unknowns  568 random     ['timeout', 'timeout']
+links 6 copies 16 unknowns 1136 manual     ['timeout', (4040, '276', '0')]
+links 6 copies 16 unknowns 1136 dynamic    ['timeout', (2858, '14,734', '0')]
+links 6 copies 16 unknowns 1136 learned-1  ['timeout', 'timeout']
+links 6 copies 16 unknowns 1136 learned-2  ['timeout', 'timeout']
+links 6 copies 32 unknowns 2272 manual     ['timeout', 'timeout']
+links 6 copies 32 unknowns 2272 dynamic    ['timeout', 'timeout']
+
+OTEL
+120 learned-1 [(1423, '17.7', '2.2'), (1423, '17.9', '2.3'), (1423, '18.0', '2.2')]
+120 learned-2 [(544, '6.5', '57.2'), (388, '4.5', '57.2'), (283, '2.1', '57.3')]
+120 dynamic [(146, '29.7', '0'), (341, '22.9', '0'), (192, '18.9', '0')]
+240 learned-1 [(576554, '3,990', '5.7'), (576554, '4,091', '5.8'), (576554, '3,909', '5.8')]
+240 learned-2 [(736, '5.6', '117'), (964, '7.9', '118'), (1029, '10.1', '119')]
+240 dynamic [(417, '120', '0'), (320, '125', '0'), (305, '105', '0')]
+480 learned-1 [(29029, '162', '17.2'), (29029, '155', '17.1'), (29029, '155', '17.1')]
+480 learned-2 [(2822, '24.9', '250'), (1116, '23.7', '255'), (1274, '25.5', '251')]
+480 dynamic [(638, '486', '0'), (629, '550', '0'), (748, '480', '0')]
+
+STREAM / CORRECTIONS / PARTIAL
+{'fn': 'partial', 'args': ['2-0-0', 2, '-'], 'verdict': 'possible', 'verdict_ms': 0.14, 'settled': 106, 'unknowns': 142, 'settled_ms': 4.8, 'worlds_at_least': 14209, 'finished': False}
+{'fn': 'partial', 'args': ['8-0-0', 2, '-'], 'verdict': 'possible', 'verdict_ms': 0.49, 'settled': 424, 'unknowns': 568, 'settled_ms': 49.17, 'worlds_at_least': 7553, 'finished': False}
+{'fn': 'partial', 'args': ['32-0-0', 2, '-'], 'verdict': 'possible', 'verdict_ms': 1.71, 'settled': 1696, 'unknowns': 2272, 'settled_ms': 905.89, 'worlds_at_least': 1297, 'finished': False}
+{'fn': 'partial', 'args': ['2-2-0', 2, '-'], 'verdict': 'possible', 'verdict_ms': 0.36, 'settled': 107, 'unknowns': 142, 'settled_ms': 7.43, 'worlds_at_least': 13977, 'finished': False}
+{'fn': 'partial', 'args': ['8-2-0', 2, '-'], 'verdict': 'possible', 'verdict_ms': 0.4, 'settled': 438, 'unknowns': 568, 'settled_ms': 51.35, 'worlds_at_least': 7230, 'finished': False}
+{'fn': 'partial', 'args': ['32-2-0', 2, '-'], 'verdict': 'possible', 'verdict_ms': 1.65, 'settled': 1744, 'unknowns': 2272, 'settled_ms': 906.75, 'worlds_at_least': 1156, 'finished': False}
+{'fn': 'partial', 'args': ['2-6-0', 2, '-'], 'verdict': 'possible', 'verdict_ms': 0.13, 'settled': 110, 'unknowns': 142, 'settled_ms': 3.88, 'worlds_at_least': 15471, 'finished': False}
+{'fn': 'partial', 'args': ['8-6-0', 2, '-'], 'verdict': 'possible', 'verdict_ms': 0.47, 'settled': 464, 'unknowns': 568, 'settled_ms': 55.23, 'worlds_at_least': 6700, 'finished': False}
+{'fn': 'partial', 'args': ['32-6-0', 2, '-'], 'verdict': 'unsupported', 'verdict_ms': 1.82, 'settled': 1853, 'unknowns': 2272, 'settled_ms': 1000.58, 'worlds_at_least': 1139, 'finished': False}
+{'fn': 'corrections', 'args': ['8-2-0', 'view', 'learned-2'], 'first_ms': 397.22, 'correction_ms': 64.875, 'worst_ms': 116.42, 'nodes': None}
+{'fn': 'corrections', 'args': ['8-2-0', 'once', 'learned-2'], 'end': 'timeout'}
+{'fn': 'corrections', 'args': ['8-2-0', 'sat', 'learned-2'], 'first_ms': 340.83, 'correction_ms': 0.3, 'worst_ms': 0.35, 'nodes': None}
+{'fn': 'corrections', 'args': ['8-2-0', 'ganak', 'learned-2'], 'first_ms': 413.75, 'correction_ms': 79.315, 'worst_ms': 89.95, 'nodes': None}
+{'fn': 'corrections', 'args': ['4-6-0', 'view', 'learned-2'], 'first_ms': 212.28, 'correction_ms': 23.42, 'worst_ms': 50.07, 'nodes': None}
+{'fn': 'corrections', 'args': ['4-6-0', 'once', 'learned-2'], 'end': 'timeout'}
+{'fn': 'corrections', 'args': ['4-6-0', 'sat', 'learned-2'], 'first_ms': 180.7, 'correction_ms': 0.16, 'worst_ms': 0.19, 'nodes': None}
+{'fn': 'corrections', 'args': ['4-6-0', 'ganak', 'learned-2'], 'first_ms': 222.63, 'correction_ms': 23.685000000000002, 'worst_ms': 25.01, 'nodes': None}
+{'fn': 'corrections', 'args': ['otel240', 'view', 'learned-2'], 'first_ms': 137.99, 'correction_ms': 7.085, 'worst_ms': 20.74, 'nodes': None}
+{'fn': 'corrections', 'args': ['otel240', 'once', 'learned-2'], 'end': 'timeout'}
+{'fn': 'corrections', 'args': ['otel240', 'sat', 'learned-2'], 'first_ms': 133.32, 'correction_ms': 0.1, 'worst_ms': 0.14, 'nodes': None}
+{'fn': 'corrections', 'args': ['otel240', 'ganak', 'learned-2'], 'first_ms': 167.3, 'correction_ms': 27.135, 'worst_ms': 30.91, 'nodes': None}
+{'fn': 'corrections', 'args': ['8-2-0', 'once', 'manual'], 'end': 'timeout'}
+{'fn': 'corrections', 'args': ['4-6-0', 'once', 'manual'], 'end': 'timeout'}
+{'fn': 'corrections', 'args': ['otel240', 'once', 'manual'], 'first_ms': 146.62, 'correction_ms': 1.755, 'worst_ms': 2.3, 'nodes': 5665}
+{'fn': 'stream', 'args': ['8-2-0', 'manual', '-'], 'answer_ms': 1976.9, 'adapt_ms': 0, 'total_ms': 1976.9, 'median_nodes': 1977.0, 'reorganised': 0, 'first_answer_ms': 66.6, 'answers': 'cba494dc9b'}
+{'fn': 'stream', 'args': ['8-2-0', 'learned-once', '-'], 'answer_ms': 2076.1, 'adapt_ms': 349.2, 'total_ms': 2425.3, 'median_nodes': 1375.5, 'reorganised': 0, 'first_answer_ms': 415.4, 'answers': 'cba494dc9b'}
+{'fn': 'stream', 'args': ['8-2-0', 'experience', '-'], 'answer_ms': 2681.5, 'adapt_ms': 238.4, 'total_ms': 2919.9, 'median_nodes': 1559.5, 'reorganised': 1, 'first_answer_ms': 1309.2, 'answers': 'cba494dc9b'}
+{'fn': 'stream', 'args': ['8-2-0', 'relearn-always', '-'], 'answer_ms': 2143.2, 'adapt_ms': 9913.5, 'total_ms': 12056.8, 'median_nodes': 1375.5, 'reorganised': 0, 'first_answer_ms': 424.8, 'answers': 'cba494dc9b'}
+{'fn': 'stream', 'args': ['8-2-0', 'dynamic-always', '-'], 'answer_ms': 39732.1, 'adapt_ms': 0, 'total_ms': 39732.1, 'median_nodes': 1519.0, 'reorganised': 0, 'first_answer_ms': 1093.5, 'answers': 'cba494dc9b'}
+{'fn': 'stream', 'args': ['8-2-1', 'manual', '-'], 'answer_ms': 1796.4, 'adapt_ms': 0, 'total_ms': 1796.4, 'median_nodes': 1485.0, 'reorganised': 0, 'first_answer_ms': 58.4, 'answers': 'd587833e90'}
+{'fn': 'stream', 'args': ['8-2-1', 'learned-once', '-'], 'answer_ms': 1536.4, 'adapt_ms': 351.3, 'total_ms': 1887.7, 'median_nodes': 1400.5, 'reorganised': 0, 'first_answer_ms': 403.2, 'answers': 'd587833e90'}
+{'fn': 'stream', 'args': ['8-2-1', 'experience', '-'], 'answer_ms': 3034.1, 'adapt_ms': 320.2, 'total_ms': 3354.3, 'median_nodes': 1399.0, 'reorganised': 1, 'first_answer_ms': 1490.1, 'answers': 'd587833e90'}
+{'fn': 'stream', 'args': ['8-2-1', 'relearn-always', '-'], 'answer_ms': 1370.2, 'adapt_ms': 9789.3, 'total_ms': 11159.5, 'median_nodes': 1400.5, 'reorganised': 0, 'first_answer_ms': 393.8, 'answers': 'd587833e90'}
+{'fn': 'stream', 'args': ['8-2-1', 'dynamic-always', '-'], 'answer_ms': 37324.9, 'adapt_ms': 0, 'total_ms': 37324.9, 'median_nodes': 1214.0, 'reorganised': 0, 'first_answer_ms': 1074.3, 'answers': 'd587833e90'}
+{'fn': 'stream', 'args': ['4-6-0', 'manual', '-'], 'answer_ms': 614.2, 'adapt_ms': 0, 'total_ms': 614.2, 'median_nodes': 404.0, 'reorganised': 0, 'first_answer_ms': 23.1, 'answers': 'cf865dd976'}
+{'fn': 'stream', 'args': ['4-6-0', 'learned-once', '-'], 'answer_ms': 901.4, 'adapt_ms': 168.9, 'total_ms': 1070.3, 'median_nodes': 680.0, 'reorganised': 0, 'first_answer_ms': 204.5, 'answers': 'cf865dd976'}
+{'fn': 'stream', 'args': ['4-6-0', 'experience', '-'], 'answer_ms': 753.2, 'adapt_ms': 76.9, 'total_ms': 830.1, 'median_nodes': 419.0, 'reorganised': 1, 'first_answer_ms': 287.5, 'answers': 'cf865dd976'}
+{'fn': 'stream', 'args': ['4-6-0', 'relearn-always', '-'], 'answer_ms': 854.1, 'adapt_ms': 4841.3, 'total_ms': 5695.4, 'median_nodes': 680.0, 'reorganised': 0, 'first_answer_ms': 206.2, 'answers': 'cf865dd976'}
+{'fn': 'stream', 'args': ['4-6-0', 'dynamic-always', '-'], 'answer_ms': 6439.6, 'adapt_ms': 0, 'total_ms': 6439.6, 'median_nodes': 501.5, 'reorganised': 0, 'first_answer_ms': 207.9, 'answers': 'cf865dd976'}
+{'fn': 'stream', 'args': ['4-6-1', 'manual', '-'], 'answer_ms': 729.0, 'adapt_ms': 0, 'total_ms': 729.0, 'median_nodes': 412.0, 'reorganised': 0, 'first_answer_ms': 24.6, 'answers': '11a75af206'}
+{'fn': 'stream', 'args': ['4-6-1', 'learned-once', '-'], 'answer_ms': 666.0, 'adapt_ms': 176.5, 'total_ms': 842.5, 'median_nodes': 393.0, 'reorganised': 0, 'first_answer_ms': 206.8, 'answers': '11a75af206'}
+{'fn': 'stream', 'args': ['4-6-1', 'experience', '-'], 'answer_ms': 1019.4, 'adapt_ms': 81.3, 'total_ms': 1100.7, 'median_nodes': 340.0, 'reorganised': 1, 'first_answer_ms': 276.2, 'answers': '11a75af206'}
+{'fn': 'stream', 'args': ['4-6-1', 'relearn-always', '-'], 'answer_ms': 616.6, 'adapt_ms': 4947.4, 'total_ms': 5563.9, 'median_nodes': 393.0, 'reorganised': 0, 'first_answer_ms': 201.3, 'answers': '11a75af206'}
+{'fn': 'stream', 'args': ['4-6-1', 'dynamic-always', '-'], 'answer_ms': 5409.5, 'adapt_ms': 0, 'total_ms': 5409.5, 'median_nodes': 439.5, 'reorganised': 0, 'first_answer_ms': 193.1, 'answers': '11a75af206'}
+{'fn': 'stream', 'args': ['otel240', 'manual', '-'], 'answer_ms': 551.0, 'adapt_ms': 0, 'total_ms': 551.0, 'median_nodes': 361.0, 'reorganised': 0, 'first_answer_ms': 18.4, 'answers': 'cd6a2b93eb'}
+{'fn': 'stream', 'args': ['otel240', 'learned-once', '-'], 'answer_ms': 851.4, 'adapt_ms': 121.2, 'total_ms': 972.5, 'median_nodes': 1723.0, 'reorganised': 0, 'first_answer_ms': 139.4, 'answers': 'cd6a2b93eb'}
+{'fn': 'stream', 'args': ['otel240', 'experience', '-'], 'answer_ms': 598.8, 'adapt_ms': 265.6, 'total_ms': 864.4, 'median_nodes': 657.5, 'reorganised': 4, 'first_answer_ms': 163.4, 'answers': 'cd6a2b93eb'}
+{'fn': 'stream', 'args': ['otel240', 'relearn-always', '-'], 'answer_ms': 819.1, 'adapt_ms': 3584.8, 'total_ms': 4404.0, 'median_nodes': 1723.0, 'reorganised': 0, 'first_answer_ms': 136.4, 'answers': 'cd6a2b93eb'}
+{'fn': 'stream', 'args': ['otel240', 'dynamic-always', '-'], 'answer_ms': 5822.4, 'adapt_ms': 0, 'total_ms': 5822.4, 'median_nodes': 380.0, 'reorganised': 0, 'first_answer_ms': 129.7, 'answers': 'cd6a2b93eb'}

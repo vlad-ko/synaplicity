@@ -1,0 +1,915 @@
+{
+ "name": "aws",
+ "title": "AWS us-east-1, 19 to 20 October 2025",
+ "start": "23:48 PDT, 19 October",
+ "sources": [
+  "https://aws.amazon.com/message/101925/"
+ ],
+ "unknowns": [
+  "ddb_err",
+  "dns_bad",
+  "ddb_internal",
+  "net_fault",
+  "ddb_unlisted",
+  "lambda1",
+  "sts1",
+  "signin1",
+  "connect1",
+  "redshift1",
+  "lambda1_own",
+  "sts1_own",
+  "signin1_own",
+  "connect1_own",
+  "redshift1_own",
+  "sqs_stuck",
+  "ec2_err",
+  "leases_lost",
+  "lease_overload",
+  "real_shortage",
+  "literal",
+  "ec2_unlisted",
+  "backlog",
+  "backlog_other",
+  "nlb_err",
+  "flapping",
+  "nlb_own",
+  "targets_bad",
+  "nlb_unlisted",
+  "ddb_again",
+  "lambda3",
+  "lambda3_own",
+  "connect3",
+  "connect3_own",
+  "sts3",
+  "sts3_own",
+  "race",
+  "operator",
+  "dns_unlisted"
+ ],
+ "introduced": {
+  "ddb_err": -1,
+  "dns_bad": -1,
+  "ddb_internal": -1,
+  "net_fault": -1,
+  "ddb_unlisted": -1,
+  "lambda1": -1,
+  "sts1": -1,
+  "signin1": -1,
+  "connect1": -1,
+  "redshift1": -1,
+  "lambda1_own": -1,
+  "sts1_own": -1,
+  "signin1_own": -1,
+  "connect1_own": -1,
+  "redshift1_own": -1,
+  "sqs_stuck": 156,
+  "ec2_err": 157,
+  "leases_lost": 157,
+  "lease_overload": 157,
+  "real_shortage": 157,
+  "literal": 157,
+  "ec2_unlisted": 157,
+  "backlog": 340,
+  "backlog_other": 340,
+  "nlb_err": 342,
+  "flapping": 342,
+  "nlb_own": 342,
+  "targets_bad": 342,
+  "nlb_unlisted": 342,
+  "ddb_again": 342,
+  "lambda3": 436,
+  "lambda3_own": 436,
+  "connect3": 436,
+  "connect3_own": 436,
+  "sts3": 436,
+  "sts3_own": 436,
+  "race": 9999,
+  "operator": 9999,
+  "dns_unlisted": 9999
+ },
+ "about": {
+  "ddb_err": "DynamoDB API failing",
+  "dns_bad": "DynamoDB DNS record wrong",
+  "ddb_internal": "fault inside DynamoDB",
+  "net_fault": "regional network fault",
+  "ddb_unlisted": "some other cause of DynamoDB errors",
+  "lambda1": "Lambda failing, first phase",
+  "sts1": "STS failing, first phase",
+  "signin1": "console sign-in failing",
+  "connect1": "Connect failing, first phase",
+  "redshift1": "Redshift failing",
+  "lambda1_own": "Lambda has its own fault",
+  "sts1_own": "STS has its own fault",
+  "signin1_own": "sign-in has its own fault",
+  "connect1_own": "Connect has its own fault",
+  "redshift1_own": "Redshift has its own fault",
+  "sqs_stuck": "Lambda queue polling stuck after recovery",
+  "ec2_err": "EC2 launches failing",
+  "leases_lost": "host leases expired",
+  "lease_overload": "lease manager overloaded",
+  "real_shortage": "EC2 really is out of capacity",
+  "literal": "the insufficient-capacity message means what it says",
+  "ec2_unlisted": "some other cause of launch failures",
+  "backlog": "network configuration backlog",
+  "backlog_other": "backlog has another cause",
+  "nlb_err": "load balancer connection errors",
+  "flapping": "health checks alternate on half-configured instances",
+  "nlb_own": "fault in the load balancers",
+  "targets_bad": "targets really unhealthy",
+  "nlb_unlisted": "some other load balancer cause",
+  "ddb_again": "DynamoDB failing again",
+  "lambda3": "Lambda failing again",
+  "lambda3_own": "Lambda has a new fault",
+  "connect3": "Connect failing again",
+  "connect3_own": "Connect has a new fault",
+  "sts3": "STS failing again",
+  "sts3_own": "STS has a new fault",
+  "race": "race between DNS automation workers",
+  "operator": "operator changed DNS",
+  "dns_unlisted": "some other DNS cause"
+ },
+ "branches": {
+  "main": null
+ },
+ "log": [
+  {
+   "id": "why-dynamodb",
+   "kind": "evidence",
+   "known": -1,
+   "note": "Candidate causes, kept open with an unlisted one",
+   "says": [
+    "iff",
+    "ddb_err",
+    [
+     "or",
+     "dns_bad",
+     "ddb_internal",
+     "net_fault",
+     "ddb_unlisted"
+    ]
+   ],
+   "tag": "assumed",
+   "revision": 1,
+   "branch": "main"
+  },
+  {
+   "id": "dep-lambda1",
+   "kind": "evidence",
+   "known": -1,
+   "note": "The report documents the dependency. That responders had it in mind at the start is assumed",
+   "says": [
+    "implies",
+    "lambda1",
+    [
+     "or",
+     "ddb_err",
+     "lambda1_own"
+    ]
+   ],
+   "tag": "assumed",
+   "revision": 2,
+   "branch": "main"
+  },
+  {
+   "id": "dep-sts1",
+   "kind": "evidence",
+   "known": -1,
+   "note": "The report documents the dependency. That responders had it in mind at the start is assumed",
+   "says": [
+    "implies",
+    "sts1",
+    [
+     "or",
+     "ddb_err",
+     "sts1_own"
+    ]
+   ],
+   "tag": "assumed",
+   "revision": 3,
+   "branch": "main"
+  },
+  {
+   "id": "dep-signin1",
+   "kind": "evidence",
+   "known": -1,
+   "note": "The report documents the dependency. That responders had it in mind at the start is assumed",
+   "says": [
+    "implies",
+    "signin1",
+    [
+     "or",
+     "ddb_err",
+     "signin1_own"
+    ]
+   ],
+   "tag": "assumed",
+   "revision": 4,
+   "branch": "main"
+  },
+  {
+   "id": "dep-connect1",
+   "kind": "evidence",
+   "known": -1,
+   "note": "The report documents the dependency. That responders had it in mind at the start is assumed",
+   "says": [
+    "implies",
+    "connect1",
+    [
+     "or",
+     "ddb_err",
+     "connect1_own"
+    ]
+   ],
+   "tag": "assumed",
+   "revision": 5,
+   "branch": "main"
+  },
+  {
+   "id": "dep-redshift1",
+   "kind": "evidence",
+   "known": -1,
+   "note": "The report documents the dependency. That responders had it in mind at the start is assumed",
+   "says": [
+    "implies",
+    "redshift1",
+    [
+     "or",
+     "ddb_err",
+     "redshift1_own"
+    ]
+   ],
+   "tag": "assumed",
+   "revision": 6,
+   "branch": "main"
+  },
+  {
+   "id": "redshift-errors",
+   "kind": "evidence",
+   "known": -1,
+   "note": "Redshift API errors from 23:47",
+   "says": "redshift1",
+   "tag": "documented",
+   "revision": 7,
+   "branch": "main"
+  },
+  {
+   "id": "dynamodb-errors",
+   "kind": "evidence",
+   "known": 0,
+   "note": "DynamoDB error rates rise at 23:48",
+   "says": "ddb_err",
+   "tag": "documented",
+   "revision": 8,
+   "branch": "main"
+  },
+  {
+   "id": "lambda1-errors",
+   "kind": "evidence",
+   "known": 3,
+   "note": "Service errors begin",
+   "says": "lambda1",
+   "tag": "documented",
+   "revision": 9,
+   "branch": "main"
+  },
+  {
+   "id": "sts1-errors",
+   "kind": "evidence",
+   "known": 3,
+   "note": "Service errors begin",
+   "says": "sts1",
+   "tag": "documented",
+   "revision": 10,
+   "branch": "main"
+  },
+  {
+   "id": "signin1-errors",
+   "kind": "evidence",
+   "known": 3,
+   "note": "Service errors begin",
+   "says": "signin1",
+   "tag": "documented",
+   "revision": 11,
+   "branch": "main"
+  },
+  {
+   "id": "connect1-errors",
+   "kind": "evidence",
+   "known": 8,
+   "note": "Service errors begin",
+   "says": "connect1",
+   "tag": "documented",
+   "revision": 12,
+   "branch": "main"
+  },
+  {
+   "id": "q-dns",
+   "kind": "rule",
+   "known": 0,
+   "note": "Question asked of the store",
+   "when": [
+    "dns_bad",
+    "ddb_err"
+   ],
+   "for": "dns-broke-dynamodb",
+   "tag": "assumed",
+   "revision": 13,
+   "branch": "main"
+  },
+  {
+   "id": "q-common",
+   "kind": "rule",
+   "known": 0,
+   "note": "No service needs a fault of its own",
+   "when": [
+    "ddb_err",
+    "!lambda1_own",
+    "!sts1_own",
+    "!signin1_own",
+    "!connect1_own",
+    "!redshift1_own"
+   ],
+   "for": "dynamodb-explains-all",
+   "tag": "assumed",
+   "revision": 14,
+   "branch": "main"
+  },
+  {
+   "id": "dns-identified",
+   "kind": "evidence",
+   "known": 50,
+   "note": "00:38, engineers identify the DNS state as the source",
+   "says": "dns_bad",
+   "tag": "documented",
+   "revision": 15,
+   "branch": "main"
+  },
+  {
+   "id": "sts-recovers",
+   "kind": "evidence",
+   "known": 91,
+   "note": "01:19, STS recovers once internal endpoints return",
+   "says": [
+    "not",
+    "sts1_own"
+   ],
+   "tag": "inferred",
+   "revision": 16,
+   "branch": "main"
+  },
+  {
+   "id": "signin-recovers",
+   "kind": "evidence",
+   "known": 97,
+   "note": "01:25, sign-in recovers with the endpoints",
+   "says": [
+    "not",
+    "signin1_own"
+   ],
+   "tag": "inferred",
+   "revision": 17,
+   "branch": "main"
+  },
+  {
+   "id": "redshift-recovers",
+   "kind": "evidence",
+   "known": 153,
+   "note": "02:21, Redshift queries work again. The report later adds a separate Redshift defect affecting other Regions",
+   "says": [
+    "not",
+    "redshift1_own"
+   ],
+   "tag": "inferred",
+   "revision": 18,
+   "branch": "main"
+  },
+  {
+   "id": "lambda-recovers",
+   "kind": "evidence",
+   "known": 156,
+   "note": "02:24, Lambda operations recover",
+   "says": [
+    "not",
+    "lambda1_own"
+   ],
+   "tag": "inferred",
+   "revision": 19,
+   "branch": "main"
+  },
+  {
+   "id": "polling-stuck",
+   "kind": "evidence",
+   "known": 156,
+   "note": "Queue polling stays impaired",
+   "says": "sqs_stuck",
+   "tag": "documented",
+   "revision": 20,
+   "branch": "main"
+  },
+  {
+   "id": "dns-restored",
+   "kind": "evidence",
+   "known": 157,
+   "note": "02:25, restoring DNS restores DynamoDB, so no second cause is needed",
+   "says": [
+    "and",
+    [
+     "not",
+     "ddb_internal"
+    ],
+    [
+     "not",
+     "net_fault"
+    ],
+    [
+     "not",
+     "ddb_unlisted"
+    ]
+   ],
+   "tag": "inferred",
+   "revision": 21,
+   "branch": "main"
+  },
+  {
+   "id": "why-ec2",
+   "kind": "evidence",
+   "known": 157,
+   "note": "Candidate causes",
+   "says": [
+    "iff",
+    "ec2_err",
+    [
+     "or",
+     "leases_lost",
+     "real_shortage",
+     "ec2_unlisted"
+    ]
+   ],
+   "tag": "assumed",
+   "revision": 22,
+   "branch": "main"
+  },
+  {
+   "id": "launch-errors",
+   "kind": "evidence",
+   "known": 157,
+   "note": "Launches fail from 02:25",
+   "says": "ec2_err",
+   "tag": "documented",
+   "revision": 23,
+   "branch": "main"
+  },
+  {
+   "id": "capacity-message",
+   "kind": "evidence",
+   "known": 157,
+   "note": "The API returned insufficient capacity errors",
+   "says": [
+    "implies",
+    "literal",
+    "real_shortage"
+   ],
+   "tag": "documented",
+   "revision": 24,
+   "branch": "main"
+  },
+  {
+   "id": "lease-origin",
+   "kind": "evidence",
+   "known": 157,
+   "note": "Leases expire when state checks against DynamoDB fail. Documented mechanism, assumed known now",
+   "says": [
+    "implies",
+    "leases_lost",
+    "ddb_err"
+   ],
+   "tag": "assumed",
+   "revision": 25,
+   "branch": "main"
+  },
+  {
+   "id": "overload-needs-loss",
+   "kind": "evidence",
+   "known": 157,
+   "note": "Overload arises from re-establishing leases",
+   "says": [
+    "implies",
+    "lease_overload",
+    "leases_lost"
+   ],
+   "tag": "assumed",
+   "revision": 26,
+   "branch": "main"
+  },
+  {
+   "id": "q-leases",
+   "kind": "rule",
+   "known": 157,
+   "note": "Question asked of the store",
+   "when": [
+    "leases_lost",
+    "lease_overload"
+   ],
+   "for": "leases-block-launches",
+   "tag": "assumed",
+   "revision": 27,
+   "branch": "main"
+  },
+  {
+   "id": "overload-recognised",
+   "kind": "evidence",
+   "known": 266,
+   "note": "04:14, engineers throttle work and restart hosts. The report gives no time for the diagnosis",
+   "says": "lease_overload",
+   "tag": "inferred",
+   "revision": 28,
+   "branch": "main"
+  },
+  {
+   "id": "restart-lease-managers",
+   "kind": "decision",
+   "known": 266,
+   "note": "04:14, selective restarts",
+   "tag": "documented",
+   "basis": "leases-block-launches",
+   "revision": 29,
+   "branch": "main"
+  },
+  {
+   "id": "connect-recovers",
+   "kind": "evidence",
+   "known": 312,
+   "note": "05:00, remaining Connect errors end",
+   "says": [
+    "not",
+    "connect1_own"
+   ],
+   "tag": "inferred",
+   "revision": 30,
+   "branch": "main"
+  },
+  {
+   "id": "launches-succeed",
+   "kind": "evidence",
+   "known": 340,
+   "note": "05:28, launches succeed once leases return",
+   "says": [
+    "and",
+    [
+     "not",
+     "real_shortage"
+    ],
+    [
+     "not",
+     "ec2_unlisted"
+    ]
+   ],
+   "tag": "inferred",
+   "revision": 31,
+   "branch": "main"
+  },
+  {
+   "id": "why-backlog",
+   "kind": "evidence",
+   "known": 340,
+   "note": "Documented mechanism, assumed known now",
+   "says": [
+    "implies",
+    "backlog",
+    [
+     "or",
+     "leases_lost",
+     "backlog_other"
+    ]
+   ],
+   "tag": "assumed",
+   "revision": 32,
+   "branch": "main"
+  },
+  {
+   "id": "why-nlb",
+   "kind": "evidence",
+   "known": 342,
+   "note": "Candidate causes",
+   "says": [
+    "iff",
+    "nlb_err",
+    [
+     "or",
+     "flapping",
+     "nlb_own",
+     "targets_bad",
+     "nlb_unlisted",
+     "ddb_again"
+    ]
+   ],
+   "tag": "assumed",
+   "revision": 33,
+   "branch": "main"
+  },
+  {
+   "id": "nlb-errors",
+   "kind": "evidence",
+   "known": 342,
+   "note": "05:30, connection errors begin",
+   "says": "nlb_err",
+   "tag": "documented",
+   "revision": 34,
+   "branch": "main"
+  },
+  {
+   "id": "flapping-needs-backlog",
+   "kind": "evidence",
+   "known": 342,
+   "note": "Documented mechanism, assumed known now",
+   "says": [
+    "implies",
+    "flapping",
+    "backlog"
+   ],
+   "tag": "assumed",
+   "revision": 35,
+   "branch": "main"
+  },
+  {
+   "id": "q-flap",
+   "kind": "rule",
+   "known": 342,
+   "note": "Question asked of the store",
+   "when": [
+    "flapping",
+    "nlb_err"
+   ],
+   "for": "health-checks-cause-errors",
+   "tag": "assumed",
+   "revision": 36,
+   "branch": "main"
+  },
+  {
+   "id": "backlog-seen",
+   "kind": "evidence",
+   "known": 393,
+   "note": "06:21, propagation latency rises",
+   "says": "backlog",
+   "tag": "documented",
+   "revision": 37,
+   "branch": "main"
+  },
+  {
+   "id": "flapping-detected",
+   "kind": "evidence",
+   "known": 424,
+   "note": "06:52, monitoring detects the health check problem",
+   "says": "flapping",
+   "tag": "documented",
+   "revision": 38,
+   "branch": "main"
+  },
+  {
+   "id": "dep-lambda3",
+   "kind": "evidence",
+   "known": 436,
+   "note": "Either known outage, or a new fault",
+   "says": [
+    "implies",
+    "lambda3",
+    [
+     "or",
+     "nlb_err",
+     "ddb_again",
+     "lambda3_own"
+    ]
+   ],
+   "tag": "assumed",
+   "revision": 39,
+   "branch": "main"
+  },
+  {
+   "id": "lambda3-errors",
+   "kind": "evidence",
+   "known": 436,
+   "note": "Errors return",
+   "says": "lambda3",
+   "tag": "documented",
+   "revision": 40,
+   "branch": "main"
+  },
+  {
+   "id": "dep-connect3",
+   "kind": "evidence",
+   "known": 436,
+   "note": "Either known outage, or a new fault",
+   "says": [
+    "implies",
+    "connect3",
+    [
+     "or",
+     "nlb_err",
+     "ddb_again",
+     "connect3_own"
+    ]
+   ],
+   "tag": "assumed",
+   "revision": 41,
+   "branch": "main"
+  },
+  {
+   "id": "connect3-errors",
+   "kind": "evidence",
+   "known": 436,
+   "note": "Errors return",
+   "says": "connect3",
+   "tag": "documented",
+   "revision": 42,
+   "branch": "main"
+  },
+  {
+   "id": "dep-sts3",
+   "kind": "evidence",
+   "known": 436,
+   "note": "Either known outage, or a new fault",
+   "says": [
+    "implies",
+    "sts3",
+    [
+     "or",
+     "nlb_err",
+     "ddb_again",
+     "sts3_own"
+    ]
+   ],
+   "tag": "assumed",
+   "revision": 43,
+   "branch": "main"
+  },
+  {
+   "id": "sts3-errors",
+   "kind": "evidence",
+   "known": 523,
+   "note": "Errors return",
+   "says": "sts3",
+   "tag": "documented",
+   "revision": 44,
+   "branch": "main"
+  },
+  {
+   "id": "q-chain",
+   "kind": "rule",
+   "known": 436,
+   "note": "Everything traces back to the DNS fault",
+   "when": [
+    "dns_bad",
+    "leases_lost",
+    "backlog",
+    "flapping",
+    "!backlog_other",
+    "!ddb_again",
+    "!nlb_own",
+    "!lambda3_own",
+    "!connect3_own",
+    "!sts3_own"
+   ],
+   "for": "one-chain-from-dns",
+   "tag": "assumed",
+   "revision": 45,
+   "branch": "main"
+  },
+  {
+   "id": "disable-failover",
+   "kind": "decision",
+   "known": 588,
+   "note": "09:36, automatic health check failover disabled",
+   "tag": "documented",
+   "basis": "health-checks-cause-errors",
+   "revision": 46,
+   "branch": "main"
+  },
+  {
+   "id": "nlb-recovers",
+   "kind": "evidence",
+   "known": 588,
+   "note": "09:36, errors stop when failover is disabled",
+   "says": [
+    "and",
+    [
+     "not",
+     "nlb_own"
+    ],
+    [
+     "not",
+     "targets_bad"
+    ],
+    [
+     "not",
+     "nlb_unlisted"
+    ],
+    [
+     "not",
+     "ddb_again"
+    ]
+   ],
+   "tag": "inferred",
+   "revision": 47,
+   "branch": "main"
+  },
+  {
+   "id": "sts-recovers-again",
+   "kind": "evidence",
+   "known": 611,
+   "note": "09:59, STS returns with the load balancers",
+   "says": [
+    "not",
+    "sts3_own"
+   ],
+   "tag": "inferred",
+   "revision": 48,
+   "branch": "main"
+  },
+  {
+   "id": "lambda-recovers-again",
+   "kind": "evidence",
+   "known": 699,
+   "note": "11:27, capacity restored",
+   "says": [
+    "not",
+    "lambda3_own"
+   ],
+   "tag": "inferred",
+   "revision": 49,
+   "branch": "main"
+  },
+  {
+   "id": "connect-recovers-again",
+   "kind": "evidence",
+   "known": 812,
+   "note": "13:20, Connect restored as Lambda recovers",
+   "says": [
+    "not",
+    "connect3_own"
+   ],
+   "tag": "inferred",
+   "revision": 50,
+   "branch": "main"
+  },
+  {
+   "id": "why-dns",
+   "kind": "evidence",
+   "known": 9999,
+   "note": "Candidate causes",
+   "says": [
+    "implies",
+    "dns_bad",
+    [
+     "or",
+     "race",
+     "operator",
+     "dns_unlisted"
+    ]
+   ],
+   "tag": "assumed",
+   "revision": 51,
+   "branch": "main"
+  },
+  {
+   "id": "report-race",
+   "kind": "evidence",
+   "known": 9999,
+   "note": "The published summary. It gives no time for when this was understood",
+   "says": [
+    "and",
+    "race",
+    [
+     "not",
+     "operator"
+    ],
+    [
+     "not",
+     "dns_unlisted"
+    ]
+   ],
+   "tag": "documented",
+   "revision": 52,
+   "branch": "main"
+  },
+  {
+   "id": "report-chain",
+   "kind": "evidence",
+   "known": 9999,
+   "note": "The published summary attributes the backlog to delayed lease recovery",
+   "says": [
+    "not",
+    "backlog_other"
+   ],
+   "tag": "documented",
+   "revision": 53,
+   "branch": "main"
+  }
+ ],
+ "conclusions": [
+  "dns-broke-dynamodb",
+  "dynamodb-explains-all",
+  "health-checks-cause-errors",
+  "leases-block-launches",
+  "one-chain-from-dns"
+ ]
+}

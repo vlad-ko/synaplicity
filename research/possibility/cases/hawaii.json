@@ -1,0 +1,460 @@
+{
+ "name": "hawaii",
+ "title": "Hawaii false missile alert, 13 January 2018",
+ "start": "08:00 HST, 13 January",
+ "sources": [
+  "https://docs.fcc.gov/public/attachments/DOC-348923A2.pdf",
+  "https://fortune.com/2018/01/13/hawaii-false-missile-alert/",
+  "https://www.thegazette.com/?p=120775",
+  "https://www.staradvertiser.com/?p=731454"
+ ],
+ "unknowns": [
+  "launch",
+  "drill",
+  "alert_sent",
+  "rec_exercise",
+  "rec_not_drill",
+  "slip",
+  "meant_live",
+  "thought_real",
+  "malice",
+  "unlisted",
+  "official_ok",
+  "others_right",
+  "heard_ex",
+  "heard_not",
+  "statement_ok"
+ ],
+ "introduced": {
+  "launch": 5,
+  "drill": 5,
+  "alert_sent": 5,
+  "rec_exercise": 5,
+  "rec_not_drill": 5,
+  "slip": 10,
+  "meant_live": 10,
+  "thought_real": 10,
+  "malice": 10,
+  "unlisted": 10,
+  "official_ok": 73,
+  "others_right": 90,
+  "heard_ex": 90,
+  "heard_not": 90,
+  "statement_ok": 2880
+ },
+ "about": {
+  "launch": "a missile was launched",
+  "drill": "a drill was running",
+  "alert_sent": "live alert sent",
+  "rec_exercise": "recording said exercise",
+  "rec_not_drill": "recording said this is not a drill",
+  "slip": "officer chose the live option by accident",
+  "meant_live": "officer meant to send a live alert",
+  "thought_real": "officer believed the threat was real",
+  "malice": "officer sent it knowing it was a drill",
+  "unlisted": "some other explanation",
+  "official_ok": "the first official account is accurate",
+  "others_right": "the other officers report accurately",
+  "heard_ex": "officer heard exercise",
+  "heard_not": "officer heard this is not a drill",
+  "statement_ok": "the officer’s written statement is accurate"
+ },
+ "branches": {
+  "main": null,
+  "public": [
+   "main",
+   7
+  ],
+  "investigators": [
+   "main",
+   7
+  ]
+ },
+ "log": [
+  {
+   "id": "alert",
+   "kind": "evidence",
+   "known": 7,
+   "note": "08:07, live alert transmitted",
+   "says": "alert_sent",
+   "tag": "documented",
+   "revision": 1,
+   "branch": "main"
+  },
+  {
+   "id": "no-launch",
+   "kind": "evidence",
+   "known": 10,
+   "note": "08:10, Pacific Command told there was no launch",
+   "says": [
+    "not",
+    "launch"
+   ],
+   "tag": "documented",
+   "revision": 2,
+   "branch": "main"
+  },
+  {
+   "id": "why-sent",
+   "kind": "evidence",
+   "known": 10,
+   "note": "Candidate explanations",
+   "says": [
+    "one",
+    "slip",
+    "meant_live",
+    "unlisted"
+   ],
+   "tag": "assumed",
+   "revision": 3,
+   "branch": "main"
+  },
+  {
+   "id": "why-meant",
+   "kind": "evidence",
+   "known": 10,
+   "note": "Meaning to send it has two readings",
+   "says": [
+    "iff",
+    "meant_live",
+    [
+     "one",
+     "thought_real",
+     "malice"
+    ]
+   ],
+   "tag": "assumed",
+   "revision": 4,
+   "branch": "main"
+  },
+  {
+   "id": "no-belief-otherwise",
+   "kind": "evidence",
+   "known": 10,
+   "note": "Keeps the readings separate",
+   "says": [
+    "implies",
+    "thought_real",
+    "meant_live"
+   ],
+   "tag": "assumed",
+   "revision": 5,
+   "branch": "main"
+  },
+  {
+   "id": "q-slip",
+   "kind": "rule",
+   "known": 10,
+   "note": "The first public explanation",
+   "when": [
+    "slip"
+   ],
+   "for": "wrong-button",
+   "tag": "assumed",
+   "revision": 6,
+   "branch": "main"
+  },
+  {
+   "id": "q-real",
+   "kind": "rule",
+   "known": 10,
+   "note": "The later explanation",
+   "when": [
+    "thought_real"
+   ],
+   "for": "believed-it-was-real",
+   "tag": "assumed",
+   "revision": 7,
+   "branch": "main"
+  },
+  {
+   "id": "governor-account",
+   "kind": "evidence",
+   "known": 73,
+   "note": "About 09:13 HST, governor says an employee pushed the wrong button",
+   "says": [
+    "implies",
+    "official_ok",
+    [
+     "and",
+     "slip",
+     "drill"
+    ]
+   ],
+   "branch": "public",
+   "tag": "documented",
+   "revision": 8
+  },
+  {
+   "id": "trust-official",
+   "kind": "evidence",
+   "known": 73,
+   "note": "The public has no other account and takes it at face value",
+   "says": "official_ok",
+   "branch": "public",
+   "tag": "assumed",
+   "revision": 9
+  },
+  {
+   "id": "public-explanation",
+   "kind": "decision",
+   "known": 73,
+   "note": "First explanation given to the public",
+   "branch": "public",
+   "tag": "documented",
+   "basis": "wrong-button",
+   "revision": 10
+  },
+  {
+   "id": "drill-known",
+   "kind": "evidence",
+   "known": 90,
+   "note": "Agency staff knew a drill had been run. Time assumed",
+   "says": "drill",
+   "branch": "investigators",
+   "tag": "documented",
+   "revision": 11
+  },
+  {
+   "id": "i-recording",
+   "kind": "evidence",
+   "known": 90,
+   "note": "Contents of the recording. Time assumed",
+   "says": [
+    "and",
+    "rec_exercise",
+    "rec_not_drill"
+   ],
+   "branch": "investigators",
+   "tag": "documented",
+   "revision": 12
+  },
+  {
+   "id": "p-statement",
+   "kind": "evidence",
+   "known": 24480,
+   "note": "30 January, reports published",
+   "says": [
+    "implies",
+    "statement_ok",
+    [
+     "and",
+     "heard_not",
+     [
+      "not",
+      "heard_ex"
+     ],
+     "thought_real"
+    ]
+   ],
+   "branch": "public",
+   "tag": "documented",
+   "revision": 13
+  },
+  {
+   "id": "p-hearing",
+   "kind": "evidence",
+   "known": 24480,
+   "note": "Someone who heard exercise would not think it real",
+   "says": [
+    "implies",
+    [
+     "and",
+     "heard_ex",
+     "thought_real"
+    ],
+    "unlisted"
+   ],
+   "branch": "public",
+   "tag": "assumed",
+   "revision": 14
+  },
+  {
+   "id": "p-hears-what-played",
+   "kind": "evidence",
+   "known": 24480,
+   "note": "You can only hear what was played",
+   "says": [
+    "and",
+    [
+     "implies",
+     "heard_ex",
+     "rec_exercise"
+    ],
+    [
+     "implies",
+     "heard_not",
+     "rec_not_drill"
+    ]
+   ],
+   "branch": "public",
+   "tag": "assumed",
+   "revision": 15
+  },
+  {
+   "id": "i-statement",
+   "kind": "evidence",
+   "known": 2880,
+   "note": "About 15 January, two days after, investigator receives the written statement",
+   "says": [
+    "implies",
+    "statement_ok",
+    [
+     "and",
+     "heard_not",
+     [
+      "not",
+      "heard_ex"
+     ],
+     "thought_real"
+    ]
+   ],
+   "branch": "investigators",
+   "tag": "documented",
+   "revision": 16
+  },
+  {
+   "id": "i-hearing",
+   "kind": "evidence",
+   "known": 2880,
+   "note": "Someone who heard exercise would not think it real",
+   "says": [
+    "implies",
+    [
+     "and",
+     "heard_ex",
+     "thought_real"
+    ],
+    "unlisted"
+   ],
+   "branch": "investigators",
+   "tag": "assumed",
+   "revision": 17
+  },
+  {
+   "id": "i-hears-what-played",
+   "kind": "evidence",
+   "known": 2880,
+   "note": "You can only hear what was played",
+   "says": [
+    "and",
+    [
+     "implies",
+     "heard_ex",
+     "rec_exercise"
+    ],
+    [
+     "implies",
+     "heard_not",
+     "rec_not_drill"
+    ]
+   ],
+   "branch": "investigators",
+   "tag": "assumed",
+   "revision": 18
+  },
+  {
+   "id": "p-recording",
+   "kind": "evidence",
+   "known": 24480,
+   "note": "30 January, FCC presentation",
+   "says": [
+    "and",
+    "drill",
+    "rec_exercise",
+    "rec_not_drill"
+   ],
+   "branch": "public",
+   "tag": "documented",
+   "revision": 19
+  },
+  {
+   "id": "p-others",
+   "kind": "evidence",
+   "known": 24480,
+   "note": "Other officers heard exercise and knew it was a drill",
+   "says": [
+    "implies",
+    "others_right",
+    "rec_exercise"
+   ],
+   "branch": "public",
+   "tag": "documented",
+   "revision": 20
+  },
+  {
+   "id": "i-others",
+   "kind": "evidence",
+   "known": 17280,
+   "note": "Colleagues’ accounts gathered in the inquiry. Time assumed",
+   "says": [
+    "implies",
+    "others_right",
+    "rec_exercise"
+   ],
+   "branch": "investigators",
+   "tag": "documented",
+   "revision": 21
+  },
+  {
+   "id": "official-account-falls",
+   "kind": "withdraw",
+   "known": 24480,
+   "note": "30 January, reports contradict the first explanation",
+   "target": "trust-official",
+   "branch": "public",
+   "tag": "inferred",
+   "revision": 22
+  },
+  {
+   "id": "p-not-a-slip",
+   "kind": "evidence",
+   "known": 24480,
+   "note": "30 January, FCC and state findings: not an accidental choice",
+   "says": [
+    "not",
+    "slip"
+   ],
+   "branch": "public",
+   "tag": "documented",
+   "revision": 23
+  },
+  {
+   "id": "i-not-a-slip",
+   "kind": "evidence",
+   "known": 24480,
+   "note": "30 January, FCC and state findings: not an accidental choice",
+   "says": [
+    "not",
+    "slip"
+   ],
+   "branch": "investigators",
+   "tag": "documented",
+   "revision": 24
+  },
+  {
+   "id": "p-fcc-final",
+   "kind": "evidence",
+   "known": 125280,
+   "note": "April 2018, FCC final report states the employee believed the threat was real",
+   "says": "thought_real",
+   "branch": "public",
+   "tag": "documented",
+   "revision": 25
+  },
+  {
+   "id": "i-fcc-final",
+   "kind": "evidence",
+   "known": 125280,
+   "note": "April 2018, FCC final report states the employee believed the threat was real",
+   "says": "thought_real",
+   "branch": "investigators",
+   "tag": "documented",
+   "revision": 26
+  }
+ ],
+ "conclusions": [
+  "believed-it-was-real",
+  "wrong-button"
+ ]
+}
