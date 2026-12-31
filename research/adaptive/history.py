@@ -1,9 +1,11 @@
-"""Three ways to keep a support graph whose sources are corrected and whose past must stay readable.
+"""Five ways to keep a support graph whose sources are corrected and whose past must stay readable.
 log       SQLite. Store only the correction. Work out a conclusion when asked, by walking back through what it rests on
 status    SQLite. On each correction, also store every conclusion whose status changed, with the revision it changed at
 lmdb      the same as status, in LMDB, an embedded key-value store that copies pages on write
 bynode    the same table as status, read the other way round: fetch every status the record ever had, on any path, and keep the
           nearest one the pin can see. The list of visible paths is worked out once per pin and reused
+pages     SQLite. Statuses packed into small pages under a tree. A correction copies the pages it touches and saves a new top, so
+          every revision is a complete tree that shares unchanged pages. Forks need no lookup through ancestors
 Every correction is one durable transaction. Reads happen after reopening. Forks inherit their parent up to the fork revision."""
 import sys,os,json,time,sqlite3,struct,random,subprocess,tempfile,statistics as st
 import lmdb
@@ -26,7 +28,7 @@ class Paths:
             path,at=s.p[path]; top=min(top,at)
 class Sql(Paths):
     def __init__(s,f,routes=None,status=False):
-        super().__init__(); s.status=status; s.db=db=sqlite3.connect(f,isolation_level=None); db.executescript('PRAGMA journal_mode=WAL;PRAGMA synchronous=FULL;PRAGMA cache_size=-200000;')
+        super().__init__(); s.status=status; s.db=db=sqlite3.connect(f,isolation_level=None,timeout=60); db.executescript('PRAGMA journal_mode=WAL;PRAGMA synchronous=FULL;PRAGMA cache_size=-200000;')
         if routes:
             db.executescript('CREATE TABLE route(id INTEGER PRIMARY KEY,conc INT);CREATE TABLE input(route INT,src INT,PRIMARY KEY(route,src)) WITHOUT ROWID;CREATE TABLE state(node INT,path INT,rev INT,down INT,PRIMARY KEY(node,path,rev)) WITHOUT ROWID;CREATE TABLE fork(path INTEGER PRIMARY KEY,parent INT,at INT);'); db.execute('BEGIN')
             db.executemany('INSERT INTO route VALUES(?,?)',((i,c) for i,(c,_) in enumerate(routes))); db.executemany('INSERT INTO input VALUES(?,?)',((i,x) for i,(_,xs) in enumerate(routes) for x in xs)); [db.execute(x) for x in('CREATE INDEX by_src ON input(src,route)','CREATE INDEX by_conc ON route(conc,id)','COMMIT')]
@@ -55,6 +57,40 @@ class ByNode(Sql):
             at=see.get(p)
             if at and r<=min(at[1],top) and (best is None or (-at[0],r)>best[0]): best=((-at[0],r),d)
         return best[1] if best else 0
+class Pages(Sql):
+    """Leaf: 512 statuses as bits. Branch: 32 child page numbers. Page 0 means nothing below is withdrawn. Three levels cover 16 million records."""
+    LEAF,FAN,DEPTH=512,32,3
+    def __init__(s,f,routes=None,status=True):
+        super().__init__(f,routes,True); s.new={}; s.top=None
+        if routes: s.db.executescript('CREATE TABLE page(id INTEGER PRIMARY KEY,body BLOB);CREATE TABLE top(path INT,rev INT,page INT,PRIMARY KEY(path,rev)) WITHOUT ROWID;')
+    def tree(s,path,top):
+        if s.top and s.top[0]==(path,top): return s.top[1]
+        r=s.db.execute('SELECT page FROM top WHERE path=? AND rev<=? ORDER BY rev DESC LIMIT 1',(path,top)).fetchone(); return r[0] if r else 0
+    def fork(s,path,parent,at): # the fork starts as a second name for the parent's tree
+        s.begin(); s.db.execute('INSERT INTO fork VALUES(?,?,?)',(path,parent,at)); s.db.execute('INSERT INTO top VALUES(?,?,?)',(path,at,s.tree(parent,at))); s.commit(); s.p[path]=(parent,at)
+    def begin(s): super().begin(); s.next=(s.db.execute('SELECT max(id) FROM page').fetchone()[0] or 0)+1 # another process may have added pages
+    def body(s,p): return s.db.execute('SELECT body FROM page WHERE id=?',(p,)).fetchone()[0]
+    def last(s,node,path,top):
+        p=s.tree(path,top); leaf,bit=divmod(node,s.LEAF)
+        for lvl in range(s.DEPTH-1,-1,-1):
+            if not p: return 0
+            i=leaf//s.FAN**lvl%s.FAN; p=struct.unpack_from('<Q',s.body(p),8*i)[0]
+        return s.body(p)[bit>>3]>>(bit&7)&1 if p else 0
+    def put(s,rows):
+        rows=list(rows); path,rev=rows[0][1:3]; by={}
+        for n,_,_,d in rows: by.setdefault(n//s.LEAF,[]).append((n%s.LEAF,d))
+        out=[]
+        def save(b): p=s.next; s.next+=1; out.append((p,bytes(b))); return p
+        def go(p,lvl,leaves):
+            if lvl<0:
+                b=bytearray(s.body(p)) if p else bytearray(s.LEAF//8)
+                for bit,d in by[leaves[0]]: b[bit>>3]=b[bit>>3]&~(1<<(bit&7))|d<<(bit&7)
+                return save(b)
+            b=bytearray(s.body(p)) if p else bytearray(8*s.FAN); group={}
+            for l in leaves: group.setdefault(l//s.FAN**lvl%s.FAN,[]).append(l)
+            for i,ls in group.items(): struct.pack_into('<Q',b,8*i,go(struct.unpack_from('<Q',b,8*i)[0],lvl-1,ls))
+            return save(b)
+        root=go(s.tree(path,rev-1),s.DEPTH-1,sorted(by)); s.db.executemany('INSERT INTO page VALUES(?,?)',out); s.db.execute('INSERT OR REPLACE INTO top VALUES(?,?,?)',(path,rev,root))
 class Lm(Paths):
     status=True
     def __init__(s,f,routes=None,**_):
@@ -85,8 +121,8 @@ class Lm(Paths):
     def commit(s): s.t.commit(); s.t=s.env.begin()
     def close(s): s.t.abort(); s.env.close()
 def correct(d,src,path,rev,down):
-    """Withdraw or restore one source. Returns how many conclusions changed."""
-    d.begin(); new={src:down}; order=[src]
+    """Withdraw or restore one source. Returns how many conclusions changed. rev may be a function that picks the number once the write lock is held."""
+    d.begin(); rev=rev(d) if callable(rev) else rev; new={src:down}; order=[src]
     if d.status: # inputs always have lower numbers than the conclusion, so settling in number order visits each once
         import heapq; heap=[]; queued=set()
         def push(n):
@@ -112,7 +148,7 @@ def plan(total,hist,forks,hot=0,seed=3):
     step(0,0); step(0,0)
     parent,at=0,rev
     for p in range(1,forks+1):
-        at=g.randrange(max(1,at-5),at+1) if parent else g.randrange(1,at+1); out.append(('fork',p,parent,at)); rev+=1; s=1 if hot else srcs(); down=p%2 if hot else 1; out.append(('set',s,p,rev,down)); parent,at=p,rev # each fork grows from the one before
+        at=hist+2 if hot==2 else g.randrange(max(1,at-5),at+1) if parent else g.randrange(1,at+1); parent=0 if hot==2 else parent; out.append(('fork',p,parent,at)); rev+=1; s=1 if hot else srcs(); down=p%2 if hot else 1; out.append(('set',s,p,rev,down)); parent,at=p,rev # each fork grows from the one before
     return out
 def truth(total,routes,script,node_pins):
     """Replay the script from nothing for each question."""
@@ -128,9 +164,10 @@ def truth(total,routes,script,node_pins):
         for c in sorted(by): down[c]=int(not any(all(not down.get(x,0) for x in xs) for xs in by[c]))
         out.append(down.get(n,0))
     return out
+LAYOUTS={'log':lambda f,r=None:Sql(f,r),'status':lambda f,r=None:Sql(f,r,True),'lmdb':lambda f,r=None:Lm(f,r),'bynode':lambda f,r=None:ByNode(f,r,True),'pages':lambda f,r=None:Pages(f,r)}
 def run(kind,n,hub,hist,forks,check,hot=0):
-    """hot: every fork corrects the same source, and the deep reads ask about what rests on it."""
-    total,routes=graph(n,hub); script=plan(total,hist,forks,hot); mk={'log':lambda f,r=None:Sql(f,r),'status':lambda f,r=None:Sql(f,r,True),'lmdb':lambda f,r=None:Lm(f,r),'bynode':lambda f,r=None:ByNode(f,r,True)}[kind]
+    """hot 1: every fork corrects the same source, and the deep reads ask about what rests on it. hot 2: the same, with all forks side by side off the main line."""
+    total,routes=graph(n,hub); script=plan(total,hist,forks,hot); mk=LAYOUTS[kind]
     with tempfile.TemporaryDirectory(dir='.') as d:
         f=os.path.join(d,'x'); size=lambda:sum(os.path.getsize(os.path.join(d,x)) if x!='x' or kind!='lmdb' else os.stat(os.path.join(d,x)).st_blocks*512 for x in os.listdir(d)); t=time.perf_counter(); D=mk(f,routes); setup=time.perf_counter()-t
         if kind!='lmdb': D.db.execute('PRAGMA wal_checkpoint(TRUNCATE)')
@@ -150,8 +187,8 @@ def run(kind,n,hub,hist,forks,check,hot=0):
         D.close(); return r
 if __name__=='__main__':
     if len(sys.argv)>1: a=sys.argv; print(json.dumps(run(a[1],*map(int,a[2:])))); sys.exit()
-    jobs=[(1000,100,50,8,1),(1000,100,50,40,1,1)]+[(n,500,200,0,0) for n in(10000,100000,1000000)]+[(100000,h,200,0,0) for h in(50,5000,50000)]+[(100000,500,h,0,0) for h in(2000,)]+[(100000,500,200,f,0) for f in(8,64,512)]+[(100000,500,200,512,0,1)]
+    jobs=[(1000,100,50,8,1),(1000,100,50,40,1,1),(1000,100,50,40,1,2)]+[(n,500,200,0,0) for n in(10000,100000,1000000)]+[(100000,h,200,0,0) for h in(50,5000,50000)]+[(100000,500,h,0,0) for h in(2000,)]+[(100000,500,200,f,0) for f in(8,64,512)]+[(100000,500,200,f,0,h) for f,h in((512,1),(2000,1),(5000,2))]
     for j in jobs:
-        for k in('log','status','bynode','lmdb'):
+        for k in('log','status','bynode','lmdb','pages'):
             try: p=subprocess.run([sys.executable,__file__,k,*map(str,j)],capture_output=True,text=True,timeout=240); print(p.stdout.strip() if p.returncode==0 else json.dumps(dict(kind=k,job=j,end=p.stderr[-200:])),flush=True)
             except subprocess.TimeoutExpired: print(json.dumps(dict(kind=k,job=j,end='timeout')),flush=True)
