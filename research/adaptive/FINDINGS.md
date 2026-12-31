@@ -44,7 +44,7 @@ Keeping the order was 2.1 to 3.0 times faster than relearning it. Storing it cos
 
 **Negative results**
 
-- **Revising by size backfired.** Reorganizing when the structure doubled, then remembering the result, gave much smaller diagrams and far slower rebuilds: a session went from under a second to 10 seconds or more. Two of three large workloads never finished. The smallest finished structure can have enormous intermediate steps.
+- **Revising by size backfired.** Reorganizing when the structure doubled, then remembering the result, gave much smaller diagrams and far slower rebuilds: a session went from about a second or less to between 10 and 18 seconds. Two of three large workloads never finished. The smallest finished structure can have enormous intermediate steps.
 - **Testing a new order before adopting it was safe but not worth it.** It was slower than keeping the first learned order on all five workloads, and two large ones timed out.
 - **Learning from arrival order alone failed.** With no first guess, the engine took 10 to 14 seconds per session on the large workload. A store needs a structural guess before experience can help.
 
@@ -83,6 +83,8 @@ LMDB was usually about twice as fast and added three to ten times the space. Its
 | 512, all correcting one source | 3,650 µs | 1,365 µs | 336 µs | 11 µs |
 
 The first three walk back through every ancestor. Fetching the record's own few statuses and keeping the nearest visible one makes the read flat, in the same SQLite table. It has a losing case: when every fork corrects the same source, its slowest 1% of reads rise to about half a millisecond. It also builds a list of visible paths on first use of a deep fork, which these medians hide.
+
+The idea is not new here. `prepareGet` in `src/history.mjs` already numbers the fork tree so a prepared read does not walk ancestors. That works because a record ID appears once on a path. A status can change many times on one path, so this test needed a different index.
 
 All four layouts are checked against a full replay of the script on small stores with forks.
 
