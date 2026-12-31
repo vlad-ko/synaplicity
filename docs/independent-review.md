@@ -7,7 +7,7 @@
 | Synaplicity through PR #40 | [bb053da5882a](https://github.com/vlad-ko/synaplicity/tree/bb053da5882a6367026a09e45448e0cf55d4ea8a) |
 | Unspoken Geometry through PR #42 | [a529d2601c11](https://github.com/vlad-ko/unspoken-geometry/tree/a529d2601c118f8945e4cd071d18323fa5ae2396774c19d49090f7fa119348b5) |
 
-This brief was added after the code freeze. Keep it open when viewing the pinned trees. Use the code at these revisions for findings. The [live investigation](https://unspoken-geometry.vercel.app/) may change.
+Review the revised [documentation](README.md) alongside the pinned code. Keep the guides open in your browser when checking out the earlier revisions below. Those revisions contain the implementation under review, while the guides arrived later. The [live investigation](https://unspoken-geometry.vercel.app/) may change.
 
 ## First pass · Does a developer need this?
 
@@ -21,13 +21,15 @@ The product hypothesis is that a developer can start from any saved state, explo
 
 Write down your initial verdict before continuing.
 
+**Check the first five minutes.** Follow the [project overview](../README.md) and [walkthrough](walkthrough.md) as a new developer. Can you explain why restoring the clock leaves a saved withdrawal in force? Where did you have to guess, follow a stale link or reach for the implementation? Identify the first sentence or missing example that cost you time.
+
 ## Second pass · Try to disprove the design
 
-**Follow a correction.** Select Dee and set aside the station clock. Open the studio update, then return to the earlier report. Restore the clock and repeat. Try the update with the broadcast already set aside. Switch Ben’s alternate timestamp on and off. Predict which routes should survive before inspecting the response. Check that original evidence, saved corrections, hypothetical assumptions and temporary choices remain distinguishable.
+**Follow a correction.** Select Dee and set aside the station clock. Open the studio update, then return to the earlier report. Restore the clock and repeat. Try the update with the broadcast already set aside. Set the clock aside again to reveal Ben’s alternate timestamp, then switch it on and off. Predict which routes should survive before inspecting the response. Check that original evidence, saved corrections, hypothetical assumptions and temporary choices remain distinguishable.
 
 **Audit the boundaries.** Follow [the client tests](https://github.com/vlad-ko/unspoken-geometry/blob/a529d2601c118f8945e4cd071d18323fa5ae2396774c19d49090f7fa119348b5/tests/platform.test.mjs), [history](../src/history.mjs), [query evaluation](../src/query.mjs), [minimum search](../src/minimum.mjs), [backend](../src/backend.mjs) and [SQLite driver](../src/sqlite.mjs). The browser uses four vendored portable modules. Their bytes match history, query, minimum and language at these pins. The native code runs in experiments. The browser rebuilds a fictional case in memory. A URL restores choices. No production durability follows from the demo.
 
-- Find a minimal counterexample involving a late parent write, a sibling reusing an ID, a withdrawn withdrawal or reopening after a failed write. Can a caller accidentally mix different revisions or forget to apply exclusions?
+- Find a minimal counterexample involving a late parent write, a sibling reusing an ID, a reversal of a withdrawal or reopening after a failed write. Can a caller accidentally mix different revisions or forget to apply exclusions?
 - Trace visibility and disclosure separately from raw trusted reads. Could counts, routes or errors disclose information if this were used with restricted records? Identify exactly what the host must enforce.
 - Decide which guarantees survive a different driver. Inspect [backend tests](../tests/backend.test.mjs) and [revision tests](../tests/revisions.test.mjs). Distinguish orderly reopen from crash recovery.
 - Evaluate native ownership of data and execution. What remains in JS? Challenge the 256-key prototype, serialized payloads, allocation limits and rollback behavior in [the adapter](../experiments/native/expand.mjs) and [C++ implementation](../experiments/native/expand.cpp).
@@ -67,7 +69,7 @@ node experiments/native/growth.mjs > ../review-growth.jsonl
 node --expose-gc benchmarks/revisions.mjs 2048
 ```
 
-If execution or repository access is unavailable, label the review source-only and list what you could not inspect. Do not infer a pass. For the full UI, follow the [client README](https://github.com/vlad-ko/unspoken-geometry/blob/a529d2601c118f8945e4cd071d18323fa5ae2396774c19d49090f7fa119348b5/README.md).
+Distinguish what you ran, what you inspected and what you could not access. If you cannot run the code, label your review source-only. If you cannot access a repository, say so before drawing conclusions about its implementation. For the full UI, follow the [client README](https://github.com/vlad-ko/unspoken-geometry/blob/a529d2601c118f8945e4cd071d18323fa5ae2396774c19d49090f7fa119348b5/README.md).
 
 ## Return one page to the founder
 

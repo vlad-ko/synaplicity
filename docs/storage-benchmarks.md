@@ -1,6 +1,20 @@
 # Benchmark the history, then the application
 
-[Storage charter](charter.md) · [Runnable first probe](../benchmarks/history.mjs)
+[All guides](README.md) · [Storage charter](charter.md)
+
+A user clicks a report and sees an alibi disappear. That interaction includes finding a revision, retrieving evidence, evaluating dependencies and drawing the result. A faster lookup may save very little of the time the user actually spends waiting.
+
+Choose the operation you want to measure before comparing numbers.
+
+| Question | Evidence | Unit of work |
+|---|---|---|
+| What does one more alternative cost? | [Shared branch indexes](#shared-branch-indexes) | Fork and first write, then reopen |
+| What happens when the record is far back in history? | [Single-record lookup](#one-raw-record-at-increasing-depth) | One detached record or miss |
+| How does indexed SQLite compare? | [Mixed revisions](#mixed-revision-reads-and-an-independent-sqlite-baseline) | Reads from a fixed in-memory history |
+| Does faster retrieval reach the application? | [Inspector replay](native-expansion.md) | One inspection including result assembly |
+| What if reports keep changing? | [Growing histories](native-growth.md) | A complete run of 128 corrections and their reads |
+
+For the cost of evaluating an unchanged view, use the [comparison benchmark](prepared.md#reproduce-the-benchmark). The sections below follow the storage experiments in the order the questions arose.
 
 ## Research translated into tests
 
@@ -39,15 +53,15 @@ Linux x64, AMD EPYC 9V45, Node 24.24.0, SQLite 3.54.1. Median of three fresh pro
 
 The portable history alone grew by 27.66 MiB at 10,000 × 64. The two paths share implementation, so this is a diagnostic control, not an independent performance competitor. Heap growth is the difference in JS heap used after forced collection before and after forks. It excludes native SQLite memory. File growth is the main file after closing minus the main file after the root commit. Existing free page space can absorb writes. Neither number measures physical bytes written. OS cache was not flushed. No inference, rendering, competing writers, power loss or physical disk guarantees were tested.
 
-### What to fix first
+### Why the original implementation grew
 
-In [history.mjs](../src/history.mjs), a new path builds a Map from the full ancestor chain for ID and reference validation. The persisted parent is shared, but each child retains its own prefix index. [SQLite load](../src/sqlite.mjs) replays the same work. The observed growth is consistent with this design. It does not establish a SQLite limit.
+At the baseline revision, each new path rebuilt a map of ancestor IDs to validate references. The file stored the shared parent once, while every child held another index in memory. Reopening replayed the same work. The first change therefore targeted the in-memory index.
 
-**Next comparison.** Keep the persisted format fixed. Compare current per-path maps with a shared immutable prefix and small per-branch overlays. Pin the exact parent, including forks from old revisions after later appends. A mutable shared map would leak future IDs. Test duplicates, missing references, stale writers, deep chains and reopening. Compare against a simple indexed SQLite parent/delta table with equal durability before claiming an advantage over ordinary SQL.
+We kept the file format fixed. The acceptance criteria were identical results, at least four times less retained JS heap for 10,000 rows and 64 siblings, and no more than a 20% increase in median full-view or reopen time. We also checked stale writes, missing premises and old revisions after a parent advanced.
 
-Proposed engineering gate for this fixture: at least 4× lower retained JS heap for 10,000 × 64, identical answers, and no more than 20% regression in median full-view or reopen time on paired runs. Reject if cheap forks merely defer a large penalty to the first read. Treat this as a local experiment threshold, not a product SLA.
+## Shared branch indexes
 
-## Shared branch indexes • 2026-12-30
+30 December 2026
 
 Each path indexes its own changes and retains a link to the exact parent revision. This removes repeated indexing of shared records. Missing IDs and distant references can now require a lookup at every level of a deeply nested history. Full views still copy visible records. Measure deep chains before extending the result beyond siblings.
 
@@ -60,14 +74,7 @@ Run `node --expose-gc benchmarks/history.mjs 10000 64` on 4501c54 and this chang
 | 10,000 | copied | 29,384,088 | 0.878 / 2.249 | 74.511 | 7.256 / 9.586 | 901,120 |
 | 10,000 | shared | 81,288 | 0.028 / 0.116 | 17.281 | 6.980 / 8.400 | 901,120 |
 
-The local adoption threshold passed at 10,000 rows. Forced-GC deltas are noisy and exclude native memory. Both versions use the same SQLite adapter. This isolates an index change within Synaplicity. A competitive comparison still needs an independently implemented baseline with matching guarantees.
-
-## Planned matrix
-
-- Vary one factor at a time first: prefix size, history depth, sibling count, mutation size and overlap. Then mix hot and cold branches, active writers, abandoned branches and late corrections. Bound each run by a declared resource budget.
-- Compare complete copies as an oracle at small scale, indexed parent/delta storage and the candidate. Require matching visibility, payload, isolation, sync policy and result cardinality. Include head, arbitrary old revision, key history, diff, full snapshot, restore and reclamation. Mark unsupported operations explicitly.
-- Report time to first result, throughput at stated concurrency, p50/p95 and p99 only with adequate samples, bytes per change, read and write amplification, resident memory, recovery and retained space after cleanup. Keep durable writes separate from in-memory speculation.
-- Use captured interactions from Unspoken Geometry and a second domain. Separate storage time, optional support evaluation, transfer and painting. Keep earlier counting, withdrawal and minimum-search experiments in the evaluator suite.
+The change met the local criteria at 10,000 rows. Forced-GC deltas are noisy and exclude native memory. Both versions use the same SQLite adapter. This isolates an index change within Synaplicity. A competitive comparison still needs an independently implemented baseline with matching guarantees.
 
 ## One raw record at increasing depth
 
@@ -108,3 +115,10 @@ The [application replay](native.md#does-the-advantage-reach-an-application) meas
 The [single-call replay](native-expansion.md) measures record preparation and expansion separately from native index lookup. Compare the two-read JSON control before attributing improvements to native execution.
 
 [Interleaved corrections and reads](native-growth.md) reports whole-trace ranges and raw environment data for four readers. Keep the low-read counterexample when evaluating changes.
+
+## Planned matrix
+
+- Vary one factor at a time first: prefix size, history depth, sibling count, mutation size and overlap. Then mix hot and cold branches, active writers, abandoned branches and late corrections. Bound each run by a declared resource budget.
+- Compare complete copies as an oracle at small scale, indexed parent/delta storage and the candidate. Require matching visibility, payload, isolation, sync policy and result cardinality. Include head, arbitrary old revision, key history, diff, full snapshot, restore and reclamation. Mark unsupported operations explicitly.
+- Report time to first result, throughput at stated concurrency, p50/p95 and p99 only with adequate samples, bytes per change, read and write amplification, resident memory, recovery and retained space after cleanup. Keep durable writes separate from in-memory speculation.
+- Use captured interactions from Unspoken Geometry and a second domain. Separate storage time, optional support evaluation, transfer and painting. Keep earlier counting, withdrawal and minimum-search experiments in the evaluator suite.

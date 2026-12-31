@@ -1,6 +1,6 @@
 # Synaplicity storage charter
 
-**Project direction · 30 December 2026**
+[All guides](README.md) · [Roadmap](roadmap.md) · [Benchmark guide](storage-benchmarks.md)
 
 Synaplicity is a versioned storage and retrieval engine for applications that explore alternatives. A developer should be able to save a change against any retained revision, retrieve exactly what was visible there, and compare divergent histories without managing a separate copy of the dataset per possibility.
 
@@ -14,7 +14,7 @@ The caller need not enumerate futures or declare a fixed number of branches. Any
 
 ## Implementation direction
 
-The stable public contract belongs to the engine. Keep persistence interchangeable and maintain a portable implementation for browser clients. Pursue a native execution path and research a dedicated physical format independently. Require equivalent semantics, realistic workloads and recovery evidence before changing defaults. The [native research report](native.md) records the first experiment and adoption criteria.
+The engine defines how a revision behaves across storage drivers. The prototype API can still change. Keep persistence interchangeable and maintain a portable implementation for browser clients. Pursue a native execution path and research a dedicated physical format independently. Require equivalent semantics, realistic workloads and recovery evidence before changing defaults. The [native research report](native.md) describes what a replacement would have to demonstrate.
 
 ## Responsibilities
 
@@ -40,15 +40,20 @@ An optional evaluator may apply supplied rules. Automatic discovery, general mat
 
 A commit revision records storage order. Event time records when something happened. Disclosure time records when evidence became available in the modeled view. Preserve all three distinctions. A correction received today can concern yesterday without rewriting yesterday's saved answer.
 
-## First acceptance trace
+## How to check a storage change
 
-Save a case at R1. Fork A and B from R1. In A record a disputed clock. In B record a second independent time source. Advance the original to R2 with a late correction. Reopen and read R1, R2, A and B in arbitrary order. Verify the exact source IDs, parentage and contents. Compare A with B. Discard an unsaved experiment and verify no head moved. Repeat with a deployment trace and a late incident report without changing storage code.
+Start with the [station investigation](walkthrough.md). Save the original as R1, then follow these steps.
 
-This is a target contract. The [first measurement](storage-benchmarks.md) covers sibling appends, isolation and recovery only. The current model preserves the correction as another record. It cannot yet resolve a generic replacement automatically.
+1. Fork A and B from R1. In A, dispute a clock. In B, add an independent time source.
+2. Advance the original path to R2 with a late correction. Reopen the store and read R1, R2, A and B in arbitrary order.
+3. Check the exact source IDs, parentage and contents. Compare A with B. Discard a temporary experiment and verify that no saved path advanced.
+4. Repeat with a deployment and a late incident report, keeping the storage code unchanged.
+
+The [revision tests](../tests/revisions.test.mjs) check sibling isolation and reversal. The [backend tests](../tests/backend.test.mjs) cover publication failure and reopening. The full exercise above remains a target across domains.
 
 ## Decision rules
 
 1. Fix the storage trace and independent expected answers before selecting an algorithm.
 2. A store change must preserve earlier reads, sibling isolation and recovery. Include one adversarial shape and a cheaper alternative. Count setup and memory alongside steady-state latency.
-3. Keep the portable library and SQLite as the reference until a measured storage limitation warrants another adapter. Try a shared index before changing runtimes. Reconsider the index if lookup, validation or recovery costs erase the gain.
+3. Keep the portable library and SQLite as the reference until a measured storage limitation warrants another adapter. Compare the same representation across runtimes before attributing a gain to one language. Reconsider the index if lookup, validation or recovery costs erase the gain.
 4. A use case earns a place in the storage suite when it introduces a distinct read, mutation or history pattern. A harder compute problem alone does not qualify.

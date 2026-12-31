@@ -1,16 +1,12 @@
 # Reconstruct a rollback
 
-Prefer a visual introduction? [Open the investigation](../README.md#what-if-one-of-them-lied). The incident below uses the same engine from a terminal.
+[All guides](README.md) · [Previous example](walkthrough.md)
 
-We rolled back at 10:05. The trace shows a timeout at 10:03. Seems reasonable.
+At 10:05 the incident commander rolled back a deployment. A trace shows a timeout at 10:03. The trace reached the team at 10:07, two minutes after the decision.
 
-When did we get the trace?
+Could the team have supported the same conclusion at 10:05 if the monitor was unreliable?
 
-At 10:07.
-
-Synaplicity is a small library for keeping the evidence behind a decision. You can go back to the point where somebody had to make the call, set a disputed source aside and see which conclusions still hold up. The original record stays intact.
-
-A perfectly accurate timeline just gave us two minutes of hindsight.
+In the [station case](walkthrough.md), several devices repeated one clock. Here the pager repeats what the monitor reported. We can use the same technique to set the common source aside. This time we also change the cutoff for what the team knew.
 
 ## Try the rollback
 
@@ -30,7 +26,7 @@ Read `firstAt` in each JSON reply. Time runs in minutes from 10:00.
 | Same cutoff, with the probe set aside | `null`. The pager repeated the monitor. |
 | Two minutes later, still without the probe | 7. The independent trace has arrived. |
 
-The last query changes what we can say about the incident. It tells us nothing about whether the person who ordered the rollback read the alert. For that we would need a different record.
+The timeout occurred at minute 3. Independent evidence first became available at minute 7. The incident commander made the decision between those two events. To know whether the commander actually read the alert, we would need an additional record.
 
 ## Why keep the alternatives?
 
@@ -46,7 +42,7 @@ node query.mjs --pretty "IMPACT w1 IN depot ON fast-clock AS OF 45"
 
 [Benjelloun and colleagues](https://doi.org/10.1007/s00778-007-0080-z) showed how a database can represent uncertain alternatives together with the origins of its answers. [Johan de Kleer](https://doi.org/10.1016/0004-3702(86)90080-9) described how to keep track of the sets of assumptions that justify a conclusion.
 
-The part we kept missing in a review was a way to ask, in the same query, “Without that source, how early could we have made this claim?” The answer should come back with the records you can check. The [research notes](research.md) explain the limits of our implementation.
+The rollback combines these ideas in one question. Without that source, how early could we have supported this claim? The answer includes the records a reviewer can check. The [research notes](research.md) explain the limits of our implementation.
 
 ## Use it in an application
 

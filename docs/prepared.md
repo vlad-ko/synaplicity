@@ -1,6 +1,10 @@
 # Compare assumptions on one view
 
-Try the fictional case with Node.js 24 from the repository root.
+[All guides](README.md) · [Walkthrough](walkthrough.md)
+
+Suppose a reader wants to try ten different combinations of reports without changing the case file. Preparing the view once lets every comparison start with the same evidence and the same access policy.
+
+Try three combinations with Node.js 24 from the repository root.
 
 ```sh
 node --input-type=module <<'JS'
@@ -16,6 +20,8 @@ JS
 ```
 
 Expect Dee, then nobody, then Ada, Ben, Cy and Dee. Eli starts without a recorded alibi. That establishes nothing about guilt.
+
+To reverse the question and ask which source combinations would reopen an alibi, use [minimum search](minimum.md).
 
 ## Contract
 
