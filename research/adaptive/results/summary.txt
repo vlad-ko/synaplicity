@@ -1,0 +1,202 @@
+RESTART, all strategies, machine shared with another benchmark. Seconds: total | adapting | answers identical
+8-3-0 fixed     12/12 sessions     8.7    0.0 session 1/7/12: [0.54, 1.19, 0.42] last nodes 1449 revised 0 same save 4.4
+8-3-0 forget    12/12 sessions    11.6    4.8 session 1/7/12: [0.48, 1.25, 1.77] last nodes 2657 revised 0 same save 1.6
+8-3-0 learn     12/12 sessions     5.0    0.6 session 1/7/12: [0.86, 0.4, 0.38] last nodes 2490 revised 0 same save 2.2
+8-3-0 remember  5/12 sessions   157.2    0.9 session 1/7/12: [14.15] last nodes 935 revised 1 same save 2.9
+8-3-0 trial     6/12 sessions     7.0    5.7 session 1/7/12: [5.93] last nodes 1056 revised 0 same save 2.4
+8-3-0 arrival   12/12 sessions   141.7    0.0 session 1/7/12: [10.26, 11.59, 13.51] last nodes 1276 revised 0 same save 2.0
+8-3-1 fixed     12/12 sessions     9.0    0.0 session 1/7/12: [0.37, 0.89, 0.72] last nodes 2260 revised 0 same save 2.5
+8-3-1 forget    12/12 sessions    13.4    4.5 session 1/7/12: [0.63, 2.02, 1.59] last nodes 2474 revised 0 same save 2.2
+8-3-1 learn     12/12 sessions     6.4    0.3 session 1/7/12: [0.63, 0.72, 0.58] last nodes 3622 revised 0 same save 2.3
+8-3-1 remember  0/12 sessions     0.0    0.0 session 1/7/12: [] last nodes None revised 0 same save None
+8-3-1 trial     6/12 sessions    33.4   30.4 session 1/7/12: [30.83] last nodes 829 revised 0 same save 2.3
+8-3-2 fixed     12/12 sessions     9.9    0.0 session 1/7/12: [0.84, 1.06, 0.9] last nodes 5056 revised 0 same save 2.0
+8-3-2 forget    12/12 sessions    13.9    5.6 session 1/7/12: [0.68, 1.53, 1.63] last nodes 3030 revised 0 same save 2.9
+8-3-2 learn     12/12 sessions     5.9    0.6 session 1/7/12: [1.0, 0.47, 0.44] last nodes 4174 revised 0 same save 2.4
+8-3-2 remember  12/12 sessions   177.9    2.1 session 1/7/12: [9.58, 16.12, 17.89] last nodes 873 revised 4 same save 2.4
+8-3-2 trial     12/12 sessions   120.8  116.5 session 1/7/12: [4.44, 15.22, 26.17] last nodes 4174 revised 0 same save 2.6
+4-6-0 fixed     12/12 sessions     0.9    0.0 session 1/7/12: [0.06, 0.09, 0.09] last nodes 897 revised 0 same save 2.2
+4-6-0 forget    12/12 sessions     3.9    2.6 session 1/7/12: [0.17, 0.42, 0.31] last nodes 703 revised 0 same save 2.5
+4-6-0 learn     12/12 sessions     1.1    0.1 session 1/7/12: [0.18, 0.09, 0.09] last nodes 1279 revised 0 same save 2.0
+4-6-0 remember  12/12 sessions     2.0    0.3 session 1/7/12: [0.23, 0.22, 0.15] last nodes 467 revised 3 same save 2.8
+4-6-0 trial     12/12 sessions     1.4    0.4 session 1/7/12: [0.29, 0.21, 0.19] last nodes 1279 revised 1 same save 2.1
+4-6-0 arrival   12/12 sessions     9.3    0.0 session 1/7/12: [0.71, 0.83, 0.92] last nodes 362 revised 0 same save 2.4
+4-6-1 fixed     12/12 sessions     1.1    0.0 session 1/7/12: [0.07, 0.1, 0.11] last nodes 635 revised 0 same save 1.7
+4-6-1 forget    12/12 sessions     2.7    1.9 session 1/7/12: [0.19, 0.26, 0.26] last nodes 373 revised 0 same save 2.1
+4-6-1 learn     12/12 sessions     1.1    0.1 session 1/7/12: [0.17, 0.09, 0.08] last nodes 382 revised 0 same save 2.2
+4-6-1 remember  12/12 sessions     5.8    0.2 session 1/7/12: [0.53, 0.47, 0.45] last nodes 315 revised 1 same save 2.9
+4-6-1 trial     12/12 sessions     1.6    0.5 session 1/7/12: [0.41, 0.24, 0.09] last nodes 382 revised 0 same save 2.2
+
+RESTART, three repeats alone on the machine. Seconds per run
+8-3-0 fixed [5.43, 5.32, 4.65]
+8-3-0 forget [15.62, 13.4, 13.57]
+8-3-0 learn [5.75, 4.81, 5.63]
+8-3-1 fixed [10.14, 9.31, 10.86]
+8-3-1 forget [17.2, 15.5, 18.37]
+8-3-1 learn [7.57, 6.14, 7.14]
+8-3-2 fixed [10.19, 9.24, 10.48]
+8-3-2 forget [14.45, 11.94, 14.85]
+8-3-2 learn [5.57, 4.87, 6.22]
+4-6-0 fixed [1.16, 0.92, 1.27]
+4-6-0 forget [4.24, 2.96, 3.1]
+4-6-0 learn [1.51, 1.15, 1.48]
+4-6-1 fixed [1.37, 1.1, 1.42]
+4-6-1 forget [3.57, 3.66, 4.28]
+4-6-1 learn [1.2, 1.15, 1.36]
+
+EXPLAIN
+{'check': 'all methods agree', 'conclusions': 12}
+{'case': 'aws', 'conclusion': 'dns-broke-dynamodb', 'how': 'list', 'answers': 93800, 'items': 1345252, 'ms': 95057.29}
+{'case': 'aws', 'conclusion': 'dns-broke-dynamodb', 'how': 'dual', 'answers': 29, 'items': 176, 'ms': 20.84}
+{'case': 'aws', 'conclusion': 'dns-broke-dynamodb', 'how': 'diagram', 'nodes': 134, 'records': 46, 'ms': 16.36, 'query_us': 22.0, 'single_points': 0}
+{'case': 'aws', 'conclusion': 'dns-broke-dynamodb', 'how': 'smallest', 'size': 2, 'ms': 18.51, 'search_ms': 0.47}
+{'case': 'aws', 'conclusion': 'dns-broke-dynamodb', 'how': 'top', 'answers': 10, 'sizes': [2, 2, 8, 8, 8, 8, 8, 8, 8, 8], 'ms': 25.02}
+{'case': 'aws', 'conclusion': 'dynamodb-explains-all', 'how': 'list', 'answers': 12357, 'items': 177157, 'ms': 8149.86}
+{'case': 'aws', 'conclusion': 'dynamodb-explains-all', 'how': 'dual', 'answers': 15, 'items': 138, 'ms': 24.47}
+{'case': 'aws', 'conclusion': 'dynamodb-explains-all', 'how': 'diagram', 'nodes': 134, 'records': 46, 'ms': 15.84, 'query_us': 25.9, 'single_points': 5}
+{'case': 'aws', 'conclusion': 'dynamodb-explains-all', 'how': 'smallest', 'size': 1, 'ms': 16.82, 'search_ms': 0.22}
+{'case': 'aws', 'conclusion': 'dynamodb-explains-all', 'how': 'top', 'answers': 10, 'sizes': [1, 1, 1, 1, 1, 8, 8, 8, 8, 8], 'ms': 22.16}
+{'case': 'aws', 'conclusion': 'one-chain-from-dns', 'how': 'list', 'answers': 266, 'items': 2015, 'ms': 285.02}
+{'case': 'aws', 'conclusion': 'one-chain-from-dns', 'how': 'dual', 'answers': 240, 'items': 3456, 'ms': 120.9}
+{'case': 'aws', 'conclusion': 'one-chain-from-dns', 'how': 'diagram', 'nodes': 138, 'records': 46, 'ms': 15.48, 'query_us': 25.7, 'single_points': 5}
+{'case': 'aws', 'conclusion': 'one-chain-from-dns', 'how': 'smallest', 'size': 1, 'ms': 17.11, 'search_ms': 0.24}
+{'case': 'aws', 'conclusion': 'one-chain-from-dns', 'how': 'top', 'answers': 10, 'sizes': [1, 1, 1, 1, 1, 2, 2, 2, 2, 3], 'ms': 126.49}
+{'case': 'aws', 'conclusion': 'leases-block-launches', 'how': 'list', 'answers': 97, 'items': 709, 'ms': 59.04}
+{'case': 'aws', 'conclusion': 'leases-block-launches', 'how': 'dual', 'answers': 8, 'items': 49, 'ms': 17.13}
+{'case': 'aws', 'conclusion': 'leases-block-launches', 'how': 'diagram', 'nodes': 32, 'records': 46, 'ms': 14.94, 'query_us': 25.0, 'single_points': 1}
+{'case': 'aws', 'conclusion': 'leases-block-launches', 'how': 'smallest', 'size': 1, 'ms': 16.8, 'search_ms': 0.08}
+{'case': 'aws', 'conclusion': 'leases-block-launches', 'how': 'top', 'answers': 10, 'sizes': [1, 3, 3, 3, 3, 3, 3, 4, 4, 4], 'ms': 20.37}
+{'case': 'aws', 'conclusion': 'health-checks-cause-errors', 'how': 'list', 'answers': 57, 'items': 277, 'ms': 31.11}
+{'case': 'aws', 'conclusion': 'health-checks-cause-errors', 'how': 'dual', 'answers': 9, 'items': 37, 'ms': 18.68}
+{'case': 'aws', 'conclusion': 'health-checks-cause-errors', 'how': 'diagram', 'nodes': 18, 'records': 46, 'ms': 18.01, 'query_us': 25.7, 'single_points': 0}
+{'case': 'aws', 'conclusion': 'health-checks-cause-errors', 'how': 'smallest', 'size': 2, 'ms': 18.51, 'search_ms': 0.07}
+{'case': 'aws', 'conclusion': 'health-checks-cause-errors', 'how': 'top', 'answers': 10, 'sizes': [2, 2, 3, 5, 5, 5, 5, 5, 5, 5], 'ms': 20.87}
+{'case': 'cloudflare', 'conclusion': 'file-is-the-cause', 'how': 'list', 'answers': 12, 'items': 37, 'ms': 6.43}
+{'case': 'cloudflare', 'conclusion': 'file-is-the-cause', 'how': 'dual', 'answers': 4, 'items': 20, 'ms': 17.34}
+{'case': 'cloudflare', 'conclusion': 'file-is-the-cause', 'how': 'diagram', 'nodes': 16, 'records': 25, 'ms': 18.68, 'query_us': 22.9, 'single_points': 2}
+{'case': 'cloudflare', 'conclusion': 'file-is-the-cause', 'how': 'smallest', 'size': 1, 'ms': 16.65, 'search_ms': 0.09}
+{'case': 'cloudflare', 'conclusion': 'file-is-the-cause', 'how': 'top', 'answers': 10, 'sizes': [1, 1, 2, 3, 3, 3, 4, 4, 4, 4], 'ms': 18.92}
+{'case': 'ands-5', 'conclusion': 'C', 'how': 'list', 'answers': 5, 'items': 10, 'ms': 1.92}
+{'case': 'ands-5', 'conclusion': 'C', 'how': 'dual', 'answers': 32, 'items': 160, 'ms': 16.31}
+{'case': 'ands-5', 'conclusion': 'C', 'how': 'diagram', 'nodes': 11, 'records': 10, 'ms': 14.89, 'query_us': 5.7, 'single_points': 0}
+{'case': 'ands-5', 'conclusion': 'C', 'how': 'smallest', 'size': 2, 'ms': 14.0, 'search_ms': 0.04}
+{'case': 'ands-5', 'conclusion': 'C', 'how': 'top', 'answers': 5, 'sizes': [2, 2, 2, 2, 2], 'ms': 16.85}
+{'case': 'ands-8', 'conclusion': 'C', 'how': 'list', 'answers': 8, 'items': 16, 'ms': 13.59}
+{'case': 'ands-8', 'conclusion': 'C', 'how': 'dual', 'answers': 256, 'items': 2048, 'ms': 19.25}
+{'case': 'ands-8', 'conclusion': 'C', 'how': 'diagram', 'nodes': 17, 'records': 16, 'ms': 16.34, 'query_us': 12.9, 'single_points': 0}
+{'case': 'ands-8', 'conclusion': 'C', 'how': 'smallest', 'size': 2, 'ms': 14.47, 'search_ms': 0.05}
+{'case': 'ands-8', 'conclusion': 'C', 'how': 'top', 'answers': 8, 'sizes': [2, 2, 2, 2, 2, 2, 2, 2], 'ms': 23.06}
+{'case': 'ands-12', 'conclusion': 'C', 'how': 'list', 'answers': 12, 'items': 24, 'ms': 137.91}
+{'case': 'ands-12', 'conclusion': 'C', 'how': 'dual', 'answers': 4096, 'items': 49152, 'ms': 766.84}
+{'case': 'ands-12', 'conclusion': 'C', 'how': 'diagram', 'nodes': 25, 'records': 24, 'ms': 15.85, 'query_us': 23.0, 'single_points': 0}
+{'case': 'ands-12', 'conclusion': 'C', 'how': 'smallest', 'size': 2, 'ms': 16.86, 'search_ms': 0.09}
+{'case': 'ands-12', 'conclusion': 'C', 'how': 'top', 'answers': 10, 'sizes': [2, 2, 2, 2, 2, 2, 2, 2, 2, 2], 'ms': 814.1}
+{'case': 'ands-20', 'conclusion': 'C', 'how': 'list', 'end': 'timeout'}
+{'case': 'ands-20', 'conclusion': 'C', 'how': 'dual', 'end': 'timeout'}
+{'case': 'ands-20', 'conclusion': 'C', 'how': 'diagram', 'nodes': 41, 'records': 40, 'ms': 15.53, 'query_us': 20.9, 'single_points': 0}
+{'case': 'ands-20', 'conclusion': 'C', 'how': 'smallest', 'size': 2, 'ms': 13.87, 'search_ms': 0.11}
+{'case': 'ands-20', 'conclusion': 'C', 'how': 'top', 'end': 'timeout'}
+{'case': 'ands-40', 'conclusion': 'C', 'how': 'list', 'end': 'timeout'}
+{'case': 'ands-40', 'conclusion': 'C', 'how': 'dual', 'end': 'timeout'}
+{'case': 'ands-40', 'conclusion': 'C', 'how': 'diagram', 'nodes': 81, 'records': 80, 'ms': 17.51, 'query_us': 74.6, 'single_points': 0}
+{'case': 'ands-40', 'conclusion': 'C', 'how': 'smallest', 'size': 2, 'ms': 14.28, 'search_ms': 0.18}
+{'case': 'ands-40', 'conclusion': 'C', 'how': 'top', 'end': 'timeout'}
+{'case': 'both-5', 'conclusion': 'C', 'how': 'list', 'answers': 160, 'items': 1120, 'ms': 41.38}
+{'case': 'both-5', 'conclusion': 'C', 'how': 'dual', 'answers': 37, 'items': 170, 'ms': 13.22}
+{'case': 'both-5', 'conclusion': 'C', 'how': 'diagram', 'nodes': 21, 'records': 20, 'ms': 12.72, 'query_us': 10.3, 'single_points': 0}
+{'case': 'both-5', 'conclusion': 'C', 'how': 'smallest', 'size': 7, 'ms': 12.55, 'search_ms': 0.05}
+{'case': 'both-5', 'conclusion': 'C', 'how': 'top', 'answers': 10, 'sizes': [7, 7, 7, 7, 7, 7, 7, 7, 7, 7], 'ms': 14.15}
+{'case': 'both-8', 'conclusion': 'C', 'how': 'list', 'answers': 2048, 'items': 20480, 'ms': 1319.63}
+{'case': 'both-8', 'conclusion': 'C', 'how': 'dual', 'answers': 264, 'items': 2064, 'ms': 24.53}
+{'case': 'both-8', 'conclusion': 'C', 'how': 'diagram', 'nodes': 33, 'records': 32, 'ms': 13.19, 'query_us': 17.5, 'single_points': 0}
+{'case': 'both-8', 'conclusion': 'C', 'how': 'smallest', 'size': 10, 'ms': 14.8, 'search_ms': 0.11}
+{'case': 'both-8', 'conclusion': 'C', 'how': 'top', 'answers': 10, 'sizes': [10, 10, 10, 10, 10, 10, 10, 10, 10, 10], 'ms': 19.81}
+{'case': 'both-12', 'conclusion': 'C', 'how': 'list', 'end': 'timeout'}
+{'case': 'both-12', 'conclusion': 'C', 'how': 'dual', 'answers': 4108, 'items': 49176, 'ms': 1261.39}
+{'case': 'both-12', 'conclusion': 'C', 'how': 'diagram', 'nodes': 49, 'records': 48, 'ms': 12.73, 'query_us': 23.4, 'single_points': 0}
+{'case': 'both-12', 'conclusion': 'C', 'how': 'smallest', 'size': 14, 'ms': 13.79, 'search_ms': 0.15}
+{'case': 'both-12', 'conclusion': 'C', 'how': 'top', 'answers': 10, 'sizes': [14, 14, 14, 14, 14, 14, 14, 14, 14, 14], 'ms': 708.34}
+{'case': 'both-20', 'conclusion': 'C', 'how': 'list', 'end': 'timeout'}
+{'case': 'both-20', 'conclusion': 'C', 'how': 'dual', 'end': 'timeout'}
+{'case': 'both-20', 'conclusion': 'C', 'how': 'diagram', 'nodes': 81, 'records': 80, 'ms': 12.06, 'query_us': 33.9, 'single_points': 0}
+{'case': 'both-20', 'conclusion': 'C', 'how': 'smallest', 'size': 22, 'ms': 12.63, 'search_ms': 0.16}
+{'case': 'both-20', 'conclusion': 'C', 'how': 'top', 'end': 'timeout'}
+{'case': 'both-40', 'conclusion': 'C', 'how': 'list', 'end': 'timeout'}
+{'case': 'both-40', 'conclusion': 'C', 'how': 'dual', 'end': 'timeout'}
+{'case': 'both-40', 'conclusion': 'C', 'how': 'diagram', 'nodes': 161, 'records': 160, 'ms': 17.76, 'query_us': 86.3, 'single_points': 0}
+{'case': 'both-40', 'conclusion': 'C', 'how': 'smallest', 'size': 42, 'ms': 15.33, 'search_ms': 0.35}
+{'case': 'both-40', 'conclusion': 'C', 'how': 'top', 'end': 'timeout'}
+{'case': 'tangled-20', 'conclusion': 'C', 'how': 'list', 'answers': 30, 'items': 60, 'ms': 12.21}
+{'case': 'tangled-20', 'conclusion': 'C', 'how': 'dual', 'answers': 97, 'items': 1166, 'ms': 22.48}
+{'case': 'tangled-20', 'conclusion': 'C', 'how': 'diagram', 'nodes': 217, 'records': 20, 'ms': 12.78, 'query_us': 10.5, 'single_points': 0}
+{'case': 'tangled-20', 'conclusion': 'C', 'how': 'smallest', 'size': 2, 'ms': 12.96, 'search_ms': 0.36}
+{'case': 'tangled-20', 'conclusion': 'C', 'how': 'top', 'answers': 10, 'sizes': [2, 2, 2, 2, 2, 2, 2, 2, 2, 2], 'ms': 21.3}
+{'case': 'tangled-40', 'conclusion': 'C', 'how': 'list', 'answers': 60, 'items': 120, 'ms': 4008.12}
+{'case': 'tangled-40', 'conclusion': 'C', 'how': 'dual', 'end': 'timeout'}
+{'case': 'tangled-40', 'conclusion': 'C', 'how': 'diagram', 'nodes': 931, 'records': 40, 'ms': 75.39, 'query_us': 103.9, 'single_points': 0}
+{'case': 'tangled-40', 'conclusion': 'C', 'how': 'smallest', 'size': 2, 'ms': 76.46, 'search_ms': 1.99}
+{'case': 'tangled-40', 'conclusion': 'C', 'how': 'top', 'answers': 10, 'sizes': [2, 2, 2, 2, 2, 2, 2, 2, 2, 2], 'ms': 13474.68}
+{'case': 'tangled-60', 'conclusion': 'C', 'how': 'list', 'end': 'timeout'}
+{'case': 'tangled-60', 'conclusion': 'C', 'how': 'dual', 'end': 'timeout'}
+{'case': 'tangled-60', 'conclusion': 'C', 'how': 'diagram', 'nodes': 9636, 'records': 60, 'ms': 394.67, 'query_us': 321.5, 'single_points': 0}
+{'case': 'tangled-60', 'conclusion': 'C', 'how': 'smallest', 'size': 2, 'ms': 401.7, 'search_ms': 19.67}
+{'case': 'tangled-60', 'conclusion': 'C', 'how': 'top', 'end': 'timeout'}
+{'case': 'tangled-80', 'conclusion': 'C', 'how': 'list', 'end': 'timeout'}
+{'case': 'tangled-80', 'conclusion': 'C', 'how': 'dual', 'end': 'timeout'}
+{'case': 'tangled-80', 'conclusion': 'C', 'how': 'diagram', 'nodes': 31582, 'records': 80, 'ms': 1996.65, 'query_us': 458.6, 'single_points': 0}
+{'case': 'tangled-80', 'conclusion': 'C', 'how': 'smallest', 'size': 2, 'ms': 2162.21, 'search_ms': 58.38}
+{'case': 'tangled-80', 'conclusion': 'C', 'how': 'top', 'end': 'timeout'}
+
+HISTORY
+{'kind': 'log', 'nodes': 1001, 'hub': 100, 'history': 50, 'forks': 8, 'hot': 0, 'setup_s': 0.01, 'base_mb': 0.1, 'added_mb': 0.0, 'narrow_ms': 0.2, 'wide_ms': [0.2, 0.2], 'wide_changed': 0, 'read_us': [30.2, 138.4], 'deep_fork_read_us': [102.5, 332.3], 'checked': 140}
+{'kind': 'status', 'nodes': 1001, 'hub': 100, 'history': 50, 'forks': 8, 'hot': 0, 'setup_s': 0.01, 'base_mb': 0.1, 'added_mb': 0.01, 'narrow_ms': 0.5, 'wide_ms': [2.8, 2.9], 'wide_changed': 114, 'read_us': [3.2, 9.1], 'deep_fork_read_us': [36.2, 98.7], 'checked': 140}
+{'kind': 'bynode', 'nodes': 1001, 'hub': 100, 'history': 50, 'forks': 8, 'hot': 0, 'setup_s': 0.01, 'base_mb': 0.1, 'added_mb': 0.01, 'narrow_ms': 0.43, 'wide_ms': [3.0, 2.9], 'wide_changed': 114, 'read_us': [3.4, 9.0], 'deep_fork_read_us': [3.8, 18.8], 'checked': 140}
+{'kind': 'lmdb', 'nodes': 1001, 'hub': 100, 'history': 50, 'forks': 8, 'hot': 0, 'setup_s': 0.01, 'base_mb': 0.1, 'added_mb': 0.05, 'narrow_ms': 0.38, 'wide_ms': [3.0, 2.6], 'wide_changed': 114, 'read_us': [3.2, 8.2], 'deep_fork_read_us': [13.3, 51.8], 'checked': 140}
+{'kind': 'log', 'nodes': 1001, 'hub': 100, 'history': 50, 'forks': 40, 'hot': 1, 'setup_s': 0.01, 'base_mb': 0.1, 'added_mb': 0.0, 'narrow_ms': 0.21, 'wide_ms': [0.2, 0.2], 'wide_changed': 0, 'read_us': [32.1, 151.3], 'deep_fork_read_us': [252.1, 918.7], 'checked': 140}
+{'kind': 'status', 'nodes': 1001, 'hub': 100, 'history': 50, 'forks': 40, 'hot': 1, 'setup_s': 0.01, 'base_mb': 0.1, 'added_mb': 0.01, 'narrow_ms': 0.6, 'wide_ms': [2.5, 3.7], 'wide_changed': 114, 'read_us': [2.9, 10.7], 'deep_fork_read_us': [127.0, 284.1], 'checked': 140}
+{'kind': 'bynode', 'nodes': 1001, 'hub': 100, 'history': 50, 'forks': 40, 'hot': 1, 'setup_s': 0.02, 'base_mb': 0.1, 'added_mb': 0.01, 'narrow_ms': 0.46, 'wide_ms': [2.5, 5.1], 'wide_changed': 114, 'read_us': [3.0, 14.5], 'deep_fork_read_us': [12.6, 43.5], 'checked': 140}
+{'kind': 'lmdb', 'nodes': 1001, 'hub': 100, 'history': 50, 'forks': 40, 'hot': 1, 'setup_s': 0.01, 'base_mb': 0.1, 'added_mb': 0.05, 'narrow_ms': 0.26, 'wide_ms': [1.4, 1.5], 'wide_changed': 114, 'read_us': [1.4, 2.5], 'deep_fork_read_us': [26.3, 55.5], 'checked': 140}
+{'kind': 'log', 'nodes': 10001, 'hub': 500, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.04, 'base_mb': 0.7, 'added_mb': 0.0, 'narrow_ms': 0.16, 'wide_ms': [0.2, 0.1], 'wide_changed': 0, 'read_us': [28.4, 111.6], 'deep_fork_read_us': None}
+{'kind': 'status', 'nodes': 10001, 'hub': 500, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.05, 'base_mb': 0.7, 'added_mb': 0.02, 'narrow_ms': 0.55, 'wide_ms': [15.1, 17.3], 'wide_changed': 619, 'read_us': [3.0, 26.4], 'deep_fork_read_us': None}
+{'kind': 'bynode', 'nodes': 10001, 'hub': 500, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.07, 'base_mb': 0.7, 'added_mb': 0.02, 'narrow_ms': 0.53, 'wide_ms': [11.5, 12.9], 'wide_changed': 619, 'read_us': [2.9, 24.6], 'deep_fork_read_us': None}
+{'kind': 'lmdb', 'nodes': 10001, 'hub': 500, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.04, 'base_mb': 0.5, 'added_mb': 0.16, 'narrow_ms': 0.24, 'wide_ms': [6.5, 7.6], 'wide_changed': 619, 'read_us': [1.4, 5.5], 'deep_fork_read_us': None}
+{'kind': 'log', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.48, 'base_mb': 7.9, 'added_mb': 0.0, 'narrow_ms': 0.23, 'wide_ms': [0.2, 0.2], 'wide_changed': 0, 'read_us': [57.0, 170.0], 'deep_fork_read_us': None}
+{'kind': 'status', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.65, 'base_mb': 7.9, 'added_mb': 0.03, 'narrow_ms': 0.57, 'wide_ms': [22.5, 16.3], 'wide_changed': 651, 'read_us': [2.9, 8.0], 'deep_fork_read_us': None}
+{'kind': 'bynode', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.61, 'base_mb': 7.9, 'added_mb': 0.03, 'narrow_ms': 0.44, 'wide_ms': [23.1, 25.3], 'wide_changed': 651, 'read_us': [3.3, 20.3], 'deep_fork_read_us': None}
+{'kind': 'lmdb', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.6, 'base_mb': 4.4, 'added_mb': 0.16, 'narrow_ms': 0.44, 'wide_ms': [14.1, 13.7], 'wide_changed': 651, 'read_us': [3.2, 16.0], 'deep_fork_read_us': None}
+{'kind': 'log', 'nodes': 1000001, 'hub': 500, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 7.44, 'base_mb': 83.1, 'added_mb': 0.0, 'narrow_ms': 0.25, 'wide_ms': [0.2, 0.2], 'wide_changed': 0, 'read_us': [64.6, 232.9], 'deep_fork_read_us': None}
+{'kind': 'status', 'nodes': 1000001, 'hub': 500, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 4.37, 'base_mb': 83.1, 'added_mb': 0.03, 'narrow_ms': 0.5, 'wide_ms': [20.7, 28.6], 'wide_changed': 661, 'read_us': [4.8, 15.4], 'deep_fork_read_us': None}
+{'kind': 'bynode', 'nodes': 1000001, 'hub': 500, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 7.13, 'base_mb': 83.1, 'added_mb': 0.03, 'narrow_ms': 0.39, 'wide_ms': [17.5, 19.0], 'wide_changed': 661, 'read_us': [3.0, 10.8], 'deep_fork_read_us': None}
+{'kind': 'lmdb', 'nodes': 1000001, 'hub': 500, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 7.77, 'base_mb': 45.7, 'added_mb': 0.15, 'narrow_ms': 0.36, 'wide_ms': [14.1, 13.3], 'wide_changed': 661, 'read_us': [1.9, 5.9], 'deep_fork_read_us': None}
+{'kind': 'log', 'nodes': 100001, 'hub': 50, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.64, 'base_mb': 8.0, 'added_mb': 0.0, 'narrow_ms': 0.27, 'wide_ms': [0.2, 0.2], 'wide_changed': 0, 'read_us': [27.8, 105.4], 'deep_fork_read_us': None}
+{'kind': 'status', 'nodes': 100001, 'hub': 50, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.36, 'base_mb': 8.0, 'added_mb': 0.01, 'narrow_ms': 0.41, 'wide_ms': [2.6, 2.5], 'wide_changed': 68, 'read_us': [8.1, 84.9], 'deep_fork_read_us': None}
+{'kind': 'bynode', 'nodes': 100001, 'hub': 50, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.51, 'base_mb': 8.0, 'added_mb': 0.01, 'narrow_ms': 0.52, 'wide_ms': [1.8, 2.1], 'wide_changed': 68, 'read_us': [2.9, 11.7], 'deep_fork_read_us': None}
+{'kind': 'lmdb', 'nodes': 100001, 'hub': 50, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.48, 'base_mb': 4.4, 'added_mb': 0.1, 'narrow_ms': 0.41, 'wide_ms': [35.7, 2.9], 'wide_changed': 68, 'read_us': [4.8, 45.2], 'deep_fork_read_us': None}
+{'kind': 'log', 'nodes': 100001, 'hub': 5000, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.48, 'base_mb': 7.7, 'added_mb': 0.0, 'narrow_ms': 0.27, 'wide_ms': [0.2, 0.2], 'wide_changed': 0, 'read_us': [58.8, 306.7], 'deep_fork_read_us': None}
+{'kind': 'status', 'nodes': 100001, 'hub': 5000, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.66, 'base_mb': 7.7, 'added_mb': 0.19, 'narrow_ms': 0.46, 'wide_ms': [227.3, 230.8], 'wide_changed': 6388, 'read_us': [4.1, 13.9], 'deep_fork_read_us': None}
+{'kind': 'bynode', 'nodes': 100001, 'hub': 5000, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.68, 'base_mb': 7.7, 'added_mb': 0.19, 'narrow_ms': 0.48, 'wide_ms': [146.0, 179.0], 'wide_changed': 6388, 'read_us': [3.0, 12.6], 'deep_fork_read_us': None}
+{'kind': 'lmdb', 'nodes': 100001, 'hub': 5000, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.48, 'base_mb': 4.3, 'added_mb': 0.7, 'narrow_ms': 0.41, 'wide_ms': [81.1, 89.7], 'wide_changed': 6388, 'read_us': [2.0, 7.8], 'deep_fork_read_us': None}
+{'kind': 'log', 'nodes': 100001, 'hub': 50000, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.5, 'base_mb': 5.8, 'added_mb': 0.0, 'narrow_ms': 0.37, 'wide_ms': [0.3, 0.3], 'wide_changed': 0, 'read_us': [48.7, 208.6], 'deep_fork_read_us': None}
+{'kind': 'status', 'nodes': 100001, 'hub': 50000, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.48, 'base_mb': 5.8, 'added_mb': 1.59, 'narrow_ms': 0.45, 'wide_ms': [1130.0, 1654.5], 'wide_changed': 54994, 'read_us': [5.0, 38.3], 'deep_fork_read_us': None}
+{'kind': 'bynode', 'nodes': 100001, 'hub': 50000, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.3, 'base_mb': 5.8, 'added_mb': 1.59, 'narrow_ms': 0.42, 'wide_ms': [997.0, 1504.3], 'wide_changed': 54994, 'read_us': [14.5, 73.0], 'deep_fork_read_us': None}
+{'kind': 'lmdb', 'nodes': 100001, 'hub': 50000, 'history': 200, 'forks': 0, 'hot': 0, 'setup_s': 0.49, 'base_mb': 3.3, 'added_mb': 5.45, 'narrow_ms': 0.34, 'wide_ms': [732.6, 825.0], 'wide_changed': 54994, 'read_us': [2.9, 35.2], 'deep_fork_read_us': None}
+{'kind': 'log', 'nodes': 100001, 'hub': 500, 'history': 2000, 'forks': 0, 'hot': 0, 'setup_s': 0.68, 'base_mb': 7.9, 'added_mb': 0.03, 'narrow_ms': 0.14, 'wide_ms': [0.1, 0.1], 'wide_changed': 0, 'read_us': [33.5, 143.8], 'deep_fork_read_us': None}
+{'kind': 'status', 'nodes': 100001, 'hub': 500, 'history': 2000, 'forks': 0, 'hot': 0, 'setup_s': 0.35, 'base_mb': 7.9, 'added_mb': 0.12, 'narrow_ms': 0.38, 'wide_ms': [14.2, 15.2], 'wide_changed': 629, 'read_us': [4.0, 12.8], 'deep_fork_read_us': None}
+{'kind': 'bynode', 'nodes': 100001, 'hub': 500, 'history': 2000, 'forks': 0, 'hot': 0, 'setup_s': 0.73, 'base_mb': 7.9, 'added_mb': 0.12, 'narrow_ms': 0.37, 'wide_ms': [14.8, 15.3], 'wide_changed': 629, 'read_us': [3.0, 13.0], 'deep_fork_read_us': None}
+{'kind': 'lmdb', 'nodes': 100001, 'hub': 500, 'history': 2000, 'forks': 0, 'hot': 0, 'setup_s': 0.53, 'base_mb': 4.4, 'added_mb': 0.9, 'narrow_ms': 0.21, 'wide_ms': [13.5, 16.2], 'wide_changed': 629, 'read_us': [3.2, 14.3], 'deep_fork_read_us': None}
+{'kind': 'log', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 8, 'hot': 0, 'setup_s': 0.62, 'base_mb': 7.9, 'added_mb': 0.0, 'narrow_ms': 0.25, 'wide_ms': [0.3, 0.2], 'wide_changed': 0, 'read_us': [58.2, 198.4], 'deep_fork_read_us': [177.2, 492.0]}
+{'kind': 'status', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 8, 'hot': 0, 'setup_s': 0.48, 'base_mb': 7.9, 'added_mb': 0.03, 'narrow_ms': 0.56, 'wide_ms': [25.5, 27.0], 'wide_changed': 651, 'read_us': [5.6, 55.0], 'deep_fork_read_us': [62.0, 161.4]}
+{'kind': 'bynode', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 8, 'hot': 0, 'setup_s': 0.66, 'base_mb': 7.9, 'added_mb': 0.03, 'narrow_ms': 0.45, 'wide_ms': [15.6, 15.7], 'wide_changed': 651, 'read_us': [3.3, 15.3], 'deep_fork_read_us': [2.8, 12.9]}
+{'kind': 'lmdb', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 8, 'hot': 0, 'setup_s': 0.5, 'base_mb': 4.4, 'added_mb': 0.16, 'narrow_ms': 0.38, 'wide_ms': [8.5, 9.9], 'wide_changed': 651, 'read_us': [1.5, 3.5], 'deep_fork_read_us': [6.9, 30.3]}
+{'kind': 'log', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 64, 'hot': 0, 'setup_s': 0.76, 'base_mb': 7.9, 'added_mb': 0.0, 'narrow_ms': 0.26, 'wide_ms': [0.3, 0.2], 'wide_changed': 0, 'read_us': [58.3, 230.6], 'deep_fork_read_us': [696.9, 2016.8]}
+{'kind': 'status', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 64, 'hot': 0, 'setup_s': 0.4, 'base_mb': 7.9, 'added_mb': 0.03, 'narrow_ms': 0.56, 'wide_ms': [17.4, 16.3], 'wide_changed': 651, 'read_us': [3.6, 13.4], 'deep_fork_read_us': [199.9, 384.8]}
+{'kind': 'bynode', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 64, 'hot': 0, 'setup_s': 0.68, 'base_mb': 7.9, 'added_mb': 0.03, 'narrow_ms': 0.45, 'wide_ms': [14.6, 14.7], 'wide_changed': 651, 'read_us': [6.0, 48.3], 'deep_fork_read_us': [6.6, 49.4]}
+{'kind': 'lmdb', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 64, 'hot': 0, 'setup_s': 0.41, 'base_mb': 4.4, 'added_mb': 0.16, 'narrow_ms': 0.38, 'wide_ms': [8.4, 8.1], 'wide_changed': 651, 'read_us': [1.8, 4.4], 'deep_fork_read_us': [44.2, 103.0]}
+{'kind': 'log', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 512, 'hot': 0, 'setup_s': 0.41, 'base_mb': 7.9, 'added_mb': 0.02, 'narrow_ms': 0.21, 'wide_ms': [0.2, 0.2], 'wide_changed': 0, 'read_us': [34.8, 159.8], 'deep_fork_read_us': [4072.0, 12568.5]}
+{'kind': 'status', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 512, 'hot': 0, 'setup_s': 0.4, 'base_mb': 7.9, 'added_mb': 0.07, 'narrow_ms': 4.4, 'wide_ms': [13.9, 15.7], 'wide_changed': 651, 'read_us': [3.0, 7.3], 'deep_fork_read_us': [1453.7, 2607.9]}
+{'kind': 'bynode', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 512, 'hot': 0, 'setup_s': 0.4, 'base_mb': 7.9, 'added_mb': 0.07, 'narrow_ms': 0.52, 'wide_ms': [14.8, 15.5], 'wide_changed': 651, 'read_us': [5.3, 43.5], 'deep_fork_read_us': [5.1, 48.0]}
+{'kind': 'lmdb', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 512, 'hot': 0, 'setup_s': 0.39, 'base_mb': 4.4, 'added_mb': 0.17, 'narrow_ms': 2.09, 'wide_ms': [7.5, 8.3], 'wide_changed': 651, 'read_us': [2.6, 9.9], 'deep_fork_read_us': [711.3, 1046.9]}
+{'kind': 'log', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 512, 'hot': 1, 'setup_s': 0.44, 'base_mb': 7.9, 'added_mb': 0.02, 'narrow_ms': 0.23, 'wide_ms': [0.4, 0.4], 'wide_changed': 0, 'read_us': [35.3, 153.8], 'deep_fork_read_us': [3650.5, 12432.3]}
+{'kind': 'status', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 512, 'hot': 1, 'setup_s': 0.5, 'base_mb': 7.9, 'added_mb': 0.06, 'narrow_ms': 2.93, 'wide_ms': [16.0, 17.4], 'wide_changed': 651, 'read_us': [2.9, 8.4], 'deep_fork_read_us': [1365.3, 2858.2]}
+{'kind': 'bynode', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 512, 'hot': 1, 'setup_s': 0.45, 'base_mb': 7.9, 'added_mb': 0.06, 'narrow_ms': 0.59, 'wide_ms': [15.1, 17.2], 'wide_changed': 651, 'read_us': [5.2, 45.5], 'deep_fork_read_us': [11.4, 524.3]}
+{'kind': 'lmdb', 'nodes': 100001, 'hub': 500, 'history': 200, 'forks': 512, 'hot': 1, 'setup_s': 0.43, 'base_mb': 4.4, 'added_mb': 0.16, 'narrow_ms': 1.48, 'wide_ms': [7.9, 9.0], 'wide_changed': 651, 'read_us': [1.4, 6.0], 'deep_fork_read_us': [336.0, 877.0]}
