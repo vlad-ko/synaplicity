@@ -61,11 +61,13 @@ class Pages(Sql):
     """Leaf: 512 statuses as bits. Branch: 32 child page numbers. Page 0 means nothing below is withdrawn. Three levels cover 16 million records."""
     LEAF,FAN,DEPTH=512,32,3
     def __init__(s,f,routes=None,status=True):
-        super().__init__(f,routes,True); s.new={}; s.top=None
+        super().__init__(f,routes,True)
         if routes: s.db.executescript('CREATE TABLE page(id INTEGER PRIMARY KEY,body BLOB);CREATE TABLE top(path INT,rev INT,page INT,PRIMARY KEY(path,rev)) WITHOUT ROWID;')
     def tree(s,path,top):
-        if s.top and s.top[0]==(path,top): return s.top[1]
-        r=s.db.execute('SELECT page FROM top WHERE path=? AND rev<=? ORDER BY rev DESC LIMIT 1',(path,top)).fetchone(); return r[0] if r else 0
+        for p,t in s.chain(path,top): # one step, unless the pin is earlier than the path's own start
+            r=s.db.execute('SELECT page FROM top WHERE path=? AND rev<=? ORDER BY rev DESC LIMIT 1',(p,t)).fetchone()
+            if r: return r[0]
+        return 0
     def fork(s,path,parent,at): # the fork starts as a second name for the parent's tree
         s.begin(); s.db.execute('INSERT INTO fork VALUES(?,?,?)',(path,parent,at)); s.db.execute('INSERT INTO top VALUES(?,?,?)',(path,at,s.tree(parent,at))); s.commit(); s.p[path]=(parent,at)
     def begin(s): super().begin(); s.next=(s.db.execute('SELECT max(id) FROM page').fetchone()[0] or 0)+1 # another process may have added pages
@@ -183,7 +185,7 @@ def run(kind,n,hub,hist,forks,check,hot=0):
             for a in q: t=time.perf_counter(); ask(D,*a); o.append((time.perf_counter()-t)*1e6)
             return round(st.median(o),1),round(sorted(o)[int(.99*len(o))],1)
         r=dict(kind=kind,nodes=total,hub=hub,history=hist,forks=forks,hot=hot,setup_s=round(setup,2),base_mb=round(base/1e6,1),added_mb=round(grown/1e6,2),narrow_ms=round(st.median(narrow),2),wide_ms=[round(x,1) for x in wide],wide_changed=max(changed),read_us=times(main),deep_fork_read_us=times(deep) if forks else None)
-        if check: q=main[:60]+(deep[:60] if forks else []); q+=[(c,0,hist+1) for c,xs in routes if 0 in xs][:20]; assert [ask(D,*a) for a in q]==truth(total,routes,script,q),'wrong answer'; r['checked']=len(q)
+        if check: old=[x for x in script if x[0]=='set' and x[2]]; q=main[:60]+(deep[:60]+[(pick(),*g.choice(old)[2:4]) for _ in range(200)] if forks else []); q+=[(c,0,hist+1) for c,xs in routes if 0 in xs][:20]; assert [ask(D,*a) for a in q]==truth(total,routes,script,q),'wrong answer'; r['checked']=len(q)
         D.close(); return r
 if __name__=='__main__':
     if len(sys.argv)>1: a=sys.argv; print(json.dumps(run(a[1],*map(int,a[2:])))); sys.exit()

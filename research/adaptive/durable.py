@@ -11,17 +11,17 @@ def newest(d,kind):
     return d.db.execute('SELECT max(rev) FROM '+('top' if kind=='pages' else 'state')).fetchone()[0] or 0
 def questions(g,total,pins,k=40): return [(1+g.randrange((total-1)//CASE)*CASE+EV+g.randrange(CASE-EV),*g.choice(pins)) for _ in range(k)]
 def crash(kind,kills=40):
-    total,routes=graph(N,HUB); script=plan(total,4000,0); script=[x if i%25 else ('set',0,0,x[3],None) for i,x in enumerate(script)]; state={}; fixed=[]
+    total,routes=graph(N,HUB); script=plan(total,30000,0); script=[x if i%25 else ('set',0,0,x[3],None) for i,x in enumerate(script)]; state={}; fixed=[]
     for _,s,p,r,_ in script: d=1-state.get(s,0); state[s]=d; fixed.append(('set',s,p,r,d)) # one wide correction in 25, so many kills land inside a large write
-    g=random.Random(2); lost=torn=0; inside=0
+    g=random.Random(2); lost=torn=inside=busy=0
     with tempfile.TemporaryDirectory(dir='.') as t:
         f=os.path.join(t,'x'); D=LAYOUTS[kind](f,routes); D.close(); json.dump(fixed,open(os.path.join(t,'script'),'w')); have=0
         for k in range(kills):
             p=subprocess.Popen([sys.executable,__file__,'apply',kind,f,os.path.join(t,'script'),str(have)],stdout=subprocess.PIPE); p.stdout.readline(); time.sleep(g.uniform(.005,.12)); p.send_signal(signal.SIGKILL)
             said=[int(x) for x in p.communicate()[0].split(b'\n')[:-1] if x]; acked=max(said,default=have)
-            D=LAYOUTS[kind](f); real=newest(D,kind); lost+=real<acked; inside+=real>acked; have=real; qs=questions(g,total,[(0,r) for r in range(max(1,real-3),real+1)])+[(c,0,max(1,real)) for c,xs in routes if 0 in xs][:20]
+            D=LAYOUTS[kind](f); real=newest(D,kind); lost+=real<acked; inside+=real>acked; busy+=real<len(fixed); have=real; qs=questions(g,total,[(0,r) for r in range(max(1,real-3),real+1)])+[(c,0,max(1,real)) for c,xs in routes if 0 in xs][:20]
             torn+=[ask(D,*q) for q in qs]!=truth(total,routes,fixed[:real],qs); D.close()
-    return dict(test='crash',kind=kind,kills=kills,corrections=have,lost=lost,wrong_after_reopen=torn,committed_but_not_yet_reported=inside)
+    return dict(test='crash',kind=kind,kills=kills,killed_while_working=busy,corrections=have,lost=lost,wrong_after_reopen=torn,committed_but_not_yet_reported=inside)
 def take(d):
     if hasattr(d,'env'): v=struct.unpack('>I',d.t.get(b'next',db=d.R))[0]; d.t.put(b'next',struct.pack('>I',v+1),db=d.R); return v
     v=d.db.execute('SELECT v FROM counter').fetchone()[0]; d.db.execute('UPDATE counter SET v=v+1'); return v

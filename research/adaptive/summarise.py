@@ -18,3 +18,7 @@ print('\nEXPLAIN')
 for r in rows('explain'): print({k:v for k,v in r.items() if k not in('first','example')})
 print('\nHISTORY')
 for r in rows('history'): print({k:v for k,v in r.items()})
+
+for name in('inplace','pins','engine','durable'):
+    print('\n'+name.upper())
+    for r in rows(name): print({k:v for k,v in r.items() if k not in('answers','prefix')})
