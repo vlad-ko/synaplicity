@@ -108,6 +108,23 @@ class Careful(Solver):
                 core=set(s.e.sol.get_core() or ()); l=s.cores.setdefault((c,k,side),[]); l.insert(0,([i for i,x in enumerate(s.sw[:len(on)]) if x in core],ep)); del l[4:]
         if a is None: s.free+=1
         return word(out[True],out[False])
+class Brisk(Careful):
+    """Careful with a limit on how long it looks through remembered worlds. Added after the first scoring showed a slow tail, and scored on new streams.
+    It keeps fewer worlds, moves useful ones to the front, and stops after TRIES that cannot answer."""
+    KEEP,TRIES=8,2
+    def ask(s,c,sup,v=None):
+        if not(v is None or v==s.log.version): return super().ask(c,sup,v)
+        found={}; tries=0; front=[]
+        for p in list(s.pool):
+            if tries>=s.TRIES: break
+            x=s.value(p,c,sup) if s.fits(p) else None
+            if x is None or x in found: tries+=1; continue
+            found[x]=p; front.append(p)
+            if len(found)==2: break
+        if front: s.pool=front+[p for p in s.pool if not any(p is q for q in front)]
+        if len(found)==2: s.free+=1; return 'possible'
+        pool,s.pool=s.pool,front # the parent looks only at worlds already known to help
+        r=super().ask(c,sup,v); new=[p for p in s.pool if not any(p is q for q in pool)]; s.pool=(new+pool)[:s.KEEP]; return r
 class TooWide(Exception): pass
 class Summary:
     """Bucket elimination that can be updated. Each unknown has one piece: the records and messages it is the first to be forgotten from.
@@ -297,4 +314,4 @@ class Selector(Always):
         s.tick(d)
         if s.sum is None and s.spent>=s.look: s.consider()
         return r
-METHODS=dict(solver=Solver,careful=Careful,summary=Always,selector=Selector)
+METHODS=dict(solver=Solver,careful=Careful,brisk=Brisk,summary=Always,selector=Selector)

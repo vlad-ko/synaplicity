@@ -1,6 +1,7 @@
 """Score every method on the held-out streams, end to end. BUDGET: 30 seconds and 1 GB per stream, setup included. Three runs each, in fresh processes.
 A run over budget is a failure and is charged the full 30 seconds. It is never counted as an answer.
 python3 run.py results/held.jsonl      all held-out streams
+python3 run.py results/fresh.jsonl fresh   second round, new seeds, for the tail fix
 python3 run.py results/train.jsonl train   the training cases, for comparison"""
 import sys,os,json,time,hashlib,subprocess,tempfile,random,sqlite3,statistics as st
 import streams,methods as M
@@ -52,10 +53,10 @@ def call(*a):
 if __name__=='__main__':
     if sys.argv[1]=='child': child(sys.argv[2],sys.argv[3])
     if sys.argv[1]=='reopen': reopen(*sys.argv[2:5])
-    specs=streams.held() if len(sys.argv)<3 else [(k,z,0,m,3000) for k,z in streams.TRAIN for m in streams.MIX]
+    which=sys.argv[2] if len(sys.argv)>2 else 'held'; specs=dict(held=streams.held,fresh=streams.fresh,train=lambda:[(k,z,0,m,3000) for k,z in streams.TRAIN for m in streams.MIX])[which](); HOWS=dict(held=('solver','careful','summary','selector'),fresh=('solver','careful','brisk')).get(which,tuple(M.METHODS))
     with open(sys.argv[1],'w') as out,tempfile.TemporaryDirectory() as d:
         for n,spec in enumerate(specs):
-            f=os.path.join(d,'s'); s=streams.build(spec); json.dump(s,open(f,'w')); rows=[]; hows=list(M.METHODS)
+            f=os.path.join(d,'s'); s=streams.build(spec); json.dump(s,open(f,'w')); rows=[]; hows=list(HOWS)
             for rep in range(REPEAT):
                 for how in hows[rep:]+hows[:rep]: # rotate the order, so no method always goes first
                     db=os.path.join(d,'db'+how); a=['child',f,how]+([db] if rep==0 else []); os.path.exists(db) and rep==0 and os.remove(db); rows.append(dict(stream=s['name'],mix=spec[3],events=len(s['events']),unknowns=len(s['unknowns']),records=len(s['start']),how=how,rep=rep,**call(*a)))

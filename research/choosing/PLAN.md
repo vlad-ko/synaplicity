@@ -40,3 +40,9 @@ This is applied to `careful` against `solver`, then to `selector` against the wi
 **My prediction, from training:** `careful` passes easily. `selector` beats `solver` and loses to `careful`.
 
 Exact counts and explanations are measured separately in `other.py`, against methods that return the same thing.
+
+# Second round, frozen before it ran
+
+The first round is final and stands as scored. `careful` failed test 4: its slowest 1% was acceptable on 86% of streams and needed 90%. It rechecked up to 24 remembered worlds and then searched anyway.
+
+`brisk` limits that: 8 worlds, and 2 that fail to help. Both numbers were tuned on training streams only. It is scored on 90 streams with seeds that no earlier step used (`fresh` in `streams.py`), under the same budget and the same four tests against `solver`. If it fails, the plain solver stays the default.

@@ -97,6 +97,9 @@ def held():
     """Every held-out stream: each case under each mix, with fresh seeds, plus four long steady streams that give a summary time to pay back."""
     out=[(k,z,1000+17*i+j,m,3000) for i,(k,z) in enumerate(HELD) for j,m in enumerate(MIX)]
     return out+[(k,z,3000+i,'steady',30000) for i,(k,z) in enumerate([('shared',4000),('grid',1600),('checks',300),('linked',(24,2))])]
+def fresh():
+    """Second round, seeds never used before. Scores the fix for the slow tail that the first round exposed."""
+    return [(k,z,9000+17*i+j,m,3000) for i,(k,z) in enumerate(HELD) for j,m in enumerate(MIX)]
 def build(spec):
     k,z,seed,m,n=spec; g=random.Random(seed); mix={a:b if a in('close','focus') else b*g.uniform(.6,1.5) for a,b in dict(dict(fix=40,ask=45,new=1,past=8,add=3,rule=1),**MIX[m]).items()}; mix['focus']=g.choice((1,2,4))
     s=make(k,z,seed,n,mix); s['mix']=m; return s
