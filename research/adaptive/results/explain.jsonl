@@ -1,0 +1,101 @@
+{"check": "all methods agree", "conclusions": 12}
+{"case": "aws", "conclusion": "dns-broke-dynamodb", "how": "list", "answers": 93800, "items": 1345252, "ms": 95057.29}
+{"case": "aws", "conclusion": "dns-broke-dynamodb", "how": "dual", "answers": 29, "items": 176, "ms": 20.84}
+{"case": "aws", "conclusion": "dns-broke-dynamodb", "how": "diagram", "nodes": 134, "records": 46, "ms": 16.36, "query_us": 22.0, "single_points": 0}
+{"case": "aws", "conclusion": "dns-broke-dynamodb", "how": "smallest", "size": 2, "example": ["dns-identified", "dns-restored"], "ms": 18.51, "search_ms": 0.47}
+{"case": "aws", "conclusion": "dns-broke-dynamodb", "how": "top", "answers": 10, "sizes": [2, 2, 8, 8, 8, 8, 8, 8, 8, 8], "ms": 25.02, "first": [["dns-identified", "why-dynamodb"], ["dns-identified", "dns-restored"], ["dep-connect1", "dns-identified", "dynamodb-errors", "lambda1-errors", "lease-origin", "redshift-recovers", "signin-recovers", "sts1-errors"]]}
+{"case": "aws", "conclusion": "dynamodb-explains-all", "how": "list", "answers": 12357, "items": 177157, "ms": 8149.86}
+{"case": "aws", "conclusion": "dynamodb-explains-all", "how": "dual", "answers": 15, "items": 138, "ms": 24.47}
+{"case": "aws", "conclusion": "dynamodb-explains-all", "how": "diagram", "nodes": 134, "records": 46, "ms": 15.84, "query_us": 25.9, "single_points": 5}
+{"case": "aws", "conclusion": "dynamodb-explains-all", "how": "smallest", "size": 1, "example": ["connect-recovers"], "ms": 16.82, "search_ms": 0.22}
+{"case": "aws", "conclusion": "dynamodb-explains-all", "how": "top", "answers": 10, "sizes": [1, 1, 1, 1, 1, 8, 8, 8, 8, 8], "ms": 22.16, "first": [["signin-recovers"], ["sts-recovers"], ["redshift-recovers"]]}
+{"case": "aws", "conclusion": "one-chain-from-dns", "how": "list", "answers": 266, "items": 2015, "ms": 285.02}
+{"case": "aws", "conclusion": "one-chain-from-dns", "how": "dual", "answers": 240, "items": 3456, "ms": 120.9}
+{"case": "aws", "conclusion": "one-chain-from-dns", "how": "diagram", "nodes": 138, "records": 46, "ms": 15.48, "query_us": 25.7, "single_points": 5}
+{"case": "aws", "conclusion": "one-chain-from-dns", "how": "smallest", "size": 1, "example": ["connect-recovers-again"], "ms": 17.11, "search_ms": 0.24}
+{"case": "aws", "conclusion": "one-chain-from-dns", "how": "top", "answers": 10, "sizes": [1, 1, 1, 1, 1, 2, 2, 2, 2, 3], "ms": 126.49, "first": [["report-chain"], ["nlb-recovers"], ["sts-recovers-again"]]}
+{"case": "aws", "conclusion": "leases-block-launches", "how": "list", "answers": 97, "items": 709, "ms": 59.04}
+{"case": "aws", "conclusion": "leases-block-launches", "how": "dual", "answers": 8, "items": 49, "ms": 17.13}
+{"case": "aws", "conclusion": "leases-block-launches", "how": "diagram", "nodes": 32, "records": 46, "ms": 14.94, "query_us": 25.0, "single_points": 1}
+{"case": "aws", "conclusion": "leases-block-launches", "how": "smallest", "size": 1, "example": ["overload-recognised"], "ms": 16.8, "search_ms": 0.08}
+{"case": "aws", "conclusion": "leases-block-launches", "how": "top", "answers": 10, "sizes": [1, 3, 3, 3, 3, 3, 3, 4, 4, 4], "ms": 20.37, "first": [["overload-recognised"], ["launch-errors", "overload-needs-loss", "report-chain"], ["launches-succeed", "overload-needs-loss", "report-chain"]]}
+{"case": "aws", "conclusion": "health-checks-cause-errors", "how": "list", "answers": 57, "items": 277, "ms": 31.11}
+{"case": "aws", "conclusion": "health-checks-cause-errors", "how": "dual", "answers": 9, "items": 37, "ms": 18.68}
+{"case": "aws", "conclusion": "health-checks-cause-errors", "how": "diagram", "nodes": 18, "records": 46, "ms": 18.01, "query_us": 25.7, "single_points": 0}
+{"case": "aws", "conclusion": "health-checks-cause-errors", "how": "smallest", "size": 2, "example": ["flapping-detected", "nlb-recovers"], "ms": 18.51, "search_ms": 0.07}
+{"case": "aws", "conclusion": "health-checks-cause-errors", "how": "top", "answers": 10, "sizes": [2, 2, 3, 5, 5, 5, 5, 5, 5, 5], "ms": 20.87, "first": [["flapping-detected", "nlb-recovers"], ["flapping-detected", "why-nlb"], ["nlb-errors", "nlb-recovers", "why-nlb"]]}
+{"case": "cloudflare", "conclusion": "file-is-the-cause", "how": "list", "answers": 12, "items": 37, "ms": 6.43}
+{"case": "cloudflare", "conclusion": "file-is-the-cause", "how": "dual", "answers": 4, "items": 20, "ms": 17.34}
+{"case": "cloudflare", "conclusion": "file-is-the-cause", "how": "diagram", "nodes": 16, "records": 25, "ms": 18.68, "query_us": 22.9, "single_points": 2}
+{"case": "cloudflare", "conclusion": "file-is-the-cause", "how": "smallest", "size": 1, "example": ["good-file-deployed"], "ms": 16.65, "search_ms": 0.09}
+{"case": "cloudflare", "conclusion": "file-is-the-cause", "how": "top", "answers": 10, "sizes": [1, 1, 2, 3, 3, 3, 4, 4, 4, 4], "ms": 18.92, "first": [["good-file-deployed"], ["old-file-test"], ["file-identified", "why-fault"]]}
+{"case": "ands-5", "conclusion": "C", "how": "list", "answers": 5, "items": 10, "ms": 1.92}
+{"case": "ands-5", "conclusion": "C", "how": "dual", "answers": 32, "items": 160, "ms": 16.31}
+{"case": "ands-5", "conclusion": "C", "how": "diagram", "nodes": 11, "records": 10, "ms": 14.89, "query_us": 5.7, "single_points": 0}
+{"case": "ands-5", "conclusion": "C", "how": "smallest", "size": 2, "example": ["a0", "b0"], "ms": 14.0, "search_ms": 0.04}
+{"case": "ands-5", "conclusion": "C", "how": "top", "answers": 5, "sizes": [2, 2, 2, 2, 2], "ms": 16.85, "first": [["a0", "b0"], ["a1", "b1"], ["a2", "b2"]]}
+{"case": "ands-8", "conclusion": "C", "how": "list", "answers": 8, "items": 16, "ms": 13.59}
+{"case": "ands-8", "conclusion": "C", "how": "dual", "answers": 256, "items": 2048, "ms": 19.25}
+{"case": "ands-8", "conclusion": "C", "how": "diagram", "nodes": 17, "records": 16, "ms": 16.34, "query_us": 12.9, "single_points": 0}
+{"case": "ands-8", "conclusion": "C", "how": "smallest", "size": 2, "example": ["a0", "b0"], "ms": 14.47, "search_ms": 0.05}
+{"case": "ands-8", "conclusion": "C", "how": "top", "answers": 8, "sizes": [2, 2, 2, 2, 2, 2, 2, 2], "ms": 23.06, "first": [["a2", "b2"], ["a5", "b5"], ["a6", "b6"]]}
+{"case": "ands-12", "conclusion": "C", "how": "list", "answers": 12, "items": 24, "ms": 137.91}
+{"case": "ands-12", "conclusion": "C", "how": "dual", "answers": 4096, "items": 49152, "ms": 766.84}
+{"case": "ands-12", "conclusion": "C", "how": "diagram", "nodes": 25, "records": 24, "ms": 15.85, "query_us": 23.0, "single_points": 0}
+{"case": "ands-12", "conclusion": "C", "how": "smallest", "size": 2, "example": ["a0", "b0"], "ms": 16.86, "search_ms": 0.09}
+{"case": "ands-12", "conclusion": "C", "how": "top", "answers": 10, "sizes": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "ms": 814.1, "first": [["a1", "b1"], ["a11", "b11"], ["a5", "b5"]]}
+{"case": "ands-20", "conclusion": "C", "how": "list", "end": "timeout"}
+{"case": "ands-20", "conclusion": "C", "how": "dual", "end": "timeout"}
+{"case": "ands-20", "conclusion": "C", "how": "diagram", "nodes": 41, "records": 40, "ms": 15.53, "query_us": 20.9, "single_points": 0}
+{"case": "ands-20", "conclusion": "C", "how": "smallest", "size": 2, "example": ["a0", "b0"], "ms": 13.87, "search_ms": 0.11}
+{"case": "ands-20", "conclusion": "C", "how": "top", "end": "timeout"}
+{"case": "ands-40", "conclusion": "C", "how": "list", "end": "timeout"}
+{"case": "ands-40", "conclusion": "C", "how": "dual", "end": "timeout"}
+{"case": "ands-40", "conclusion": "C", "how": "diagram", "nodes": 81, "records": 80, "ms": 17.51, "query_us": 74.6, "single_points": 0}
+{"case": "ands-40", "conclusion": "C", "how": "smallest", "size": 2, "example": ["a0", "b0"], "ms": 14.28, "search_ms": 0.18}
+{"case": "ands-40", "conclusion": "C", "how": "top", "end": "timeout"}
+{"case": "both-5", "conclusion": "C", "how": "list", "answers": 160, "items": 1120, "ms": 41.38}
+{"case": "both-5", "conclusion": "C", "how": "dual", "answers": 37, "items": 170, "ms": 13.22}
+{"case": "both-5", "conclusion": "C", "how": "diagram", "nodes": 21, "records": 20, "ms": 12.72, "query_us": 10.3, "single_points": 0}
+{"case": "both-5", "conclusion": "C", "how": "smallest", "size": 7, "example": ["a0", "b0", "c0", "c1", "c2", "c3", "c4"], "ms": 12.55, "search_ms": 0.05}
+{"case": "both-5", "conclusion": "C", "how": "top", "answers": 10, "sizes": [7, 7, 7, 7, 7, 7, 7, 7, 7, 7], "ms": 14.15, "first": [["a2", "b2", "d0", "d1", "d2", "d3", "d4"], ["a2", "b2", "c2", "d0", "d1", "d3", "d4"], ["a2", "b2", "c3", "d0", "d1", "d2", "d4"]]}
+{"case": "both-8", "conclusion": "C", "how": "list", "answers": 2048, "items": 20480, "ms": 1319.63}
+{"case": "both-8", "conclusion": "C", "how": "dual", "answers": 264, "items": 2064, "ms": 24.53}
+{"case": "both-8", "conclusion": "C", "how": "diagram", "nodes": 33, "records": 32, "ms": 13.19, "query_us": 17.5, "single_points": 0}
+{"case": "both-8", "conclusion": "C", "how": "smallest", "size": 10, "example": ["a0", "b0", "c0", "c1", "c2", "c3", "c4", "c5"], "ms": 14.8, "search_ms": 0.11}
+{"case": "both-8", "conclusion": "C", "how": "top", "answers": 10, "sizes": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10], "ms": 19.81, "first": [["a4", "b4", "c1", "d0", "d2", "d3", "d4", "d5", "d6", "d7"], ["a4", "b4", "c1", "c3", "d0", "d2", "d4", "d5", "d6", "d7"], ["a4", "b4", "c1", "c2", "c3", "d0", "d4", "d5", "d6", "d7"]]}
+{"case": "both-12", "conclusion": "C", "how": "list", "end": "timeout"}
+{"case": "both-12", "conclusion": "C", "how": "dual", "answers": 4108, "items": 49176, "ms": 1261.39}
+{"case": "both-12", "conclusion": "C", "how": "diagram", "nodes": 49, "records": 48, "ms": 12.73, "query_us": 23.4, "single_points": 0}
+{"case": "both-12", "conclusion": "C", "how": "smallest", "size": 14, "example": ["a0", "b0", "c0", "c1", "c10", "c11", "c2", "c3"], "ms": 13.79, "search_ms": 0.15}
+{"case": "both-12", "conclusion": "C", "how": "top", "answers": 10, "sizes": [14, 14, 14, 14, 14, 14, 14, 14, 14, 14], "ms": 708.34, "first": [["a11", "b11", "d0", "d1", "d10", "d11", "d2", "d3", "d4", "d5", "d6", "d7", "d8", "d9"], ["a11", "b11", "c1", "d0", "d10", "d11", "d2", "d3", "d4", "d5", "d6", "d7", "d8", "d9"], ["a11", "b11", "c8", "d0", "d1", "d10", "d11", "d2", "d3", "d4", "d5", "d6", "d7", "d9"]]}
+{"case": "both-20", "conclusion": "C", "how": "list", "end": "timeout"}
+{"case": "both-20", "conclusion": "C", "how": "dual", "end": "timeout"}
+{"case": "both-20", "conclusion": "C", "how": "diagram", "nodes": 81, "records": 80, "ms": 12.06, "query_us": 33.9, "single_points": 0}
+{"case": "both-20", "conclusion": "C", "how": "smallest", "size": 22, "example": ["a0", "b0", "c0", "c1", "c10", "c11", "c12", "c13"], "ms": 12.63, "search_ms": 0.16}
+{"case": "both-20", "conclusion": "C", "how": "top", "end": "timeout"}
+{"case": "both-40", "conclusion": "C", "how": "list", "end": "timeout"}
+{"case": "both-40", "conclusion": "C", "how": "dual", "end": "timeout"}
+{"case": "both-40", "conclusion": "C", "how": "diagram", "nodes": 161, "records": 160, "ms": 17.76, "query_us": 86.3, "single_points": 0}
+{"case": "both-40", "conclusion": "C", "how": "smallest", "size": 42, "example": ["a0", "b0", "c0", "c1", "c10", "c11", "c12", "c13"], "ms": 15.33, "search_ms": 0.35}
+{"case": "both-40", "conclusion": "C", "how": "top", "end": "timeout"}
+{"case": "tangled-20", "conclusion": "C", "how": "list", "answers": 30, "items": 60, "ms": 12.21}
+{"case": "tangled-20", "conclusion": "C", "how": "dual", "answers": 97, "items": 1166, "ms": 22.48}
+{"case": "tangled-20", "conclusion": "C", "how": "diagram", "nodes": 217, "records": 20, "ms": 12.78, "query_us": 10.5, "single_points": 0}
+{"case": "tangled-20", "conclusion": "C", "how": "smallest", "size": 2, "example": ["a0", "a1"], "ms": 12.96, "search_ms": 0.36}
+{"case": "tangled-20", "conclusion": "C", "how": "top", "answers": 10, "sizes": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "ms": 21.3, "first": [["a0", "a13"], ["a0", "a8"], ["a18", "a6"]]}
+{"case": "tangled-40", "conclusion": "C", "how": "list", "answers": 60, "items": 120, "ms": 4008.12}
+{"case": "tangled-40", "conclusion": "C", "how": "dual", "end": "timeout"}
+{"case": "tangled-40", "conclusion": "C", "how": "diagram", "nodes": 931, "records": 40, "ms": 75.39, "query_us": 103.9, "single_points": 0}
+{"case": "tangled-40", "conclusion": "C", "how": "smallest", "size": 2, "example": ["a0", "a37"], "ms": 76.46, "search_ms": 1.99}
+{"case": "tangled-40", "conclusion": "C", "how": "top", "answers": 10, "sizes": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "ms": 13474.68, "first": [["a11", "a24"], ["a11", "a21"], ["a21", "a30"]]}
+{"case": "tangled-60", "conclusion": "C", "how": "list", "end": "timeout"}
+{"case": "tangled-60", "conclusion": "C", "how": "dual", "end": "timeout"}
+{"case": "tangled-60", "conclusion": "C", "how": "diagram", "nodes": 9636, "records": 60, "ms": 394.67, "query_us": 321.5, "single_points": 0}
+{"case": "tangled-60", "conclusion": "C", "how": "smallest", "size": 2, "example": ["a0", "a15"], "ms": 401.7, "search_ms": 19.67}
+{"case": "tangled-60", "conclusion": "C", "how": "top", "end": "timeout"}
+{"case": "tangled-80", "conclusion": "C", "how": "list", "end": "timeout"}
+{"case": "tangled-80", "conclusion": "C", "how": "dual", "end": "timeout"}
+{"case": "tangled-80", "conclusion": "C", "how": "diagram", "nodes": 31582, "records": 80, "ms": 1996.65, "query_us": 458.6, "single_points": 0}
+{"case": "tangled-80", "conclusion": "C", "how": "smallest", "size": 2, "example": ["a0", "a19"], "ms": 2162.21, "search_ms": 58.38}
+{"case": "tangled-80", "conclusion": "C", "how": "top", "end": "timeout"}
