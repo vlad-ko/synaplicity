@@ -34,8 +34,10 @@
 
 After that: rule changes in place, a real workload, power loss, and moving the summary into the JavaScript engine.
 
-## Decisions for the maintainer
+## Maintainer decisions · 31 December 2026
 
-1. **Public incidents.** `CONTRIBUTING.md` asks for invented records. #44 encodes three published postmortems. Allow them as an exception, or keep them elsewhere?
-2. **Merge order.** #44, then #48. #47 stands alone.
-3. **Direction.** Move native engine work from disk format to the in-memory layer?
+Published incident replays can stay under `research/` with [source and assumption checks](../CONTRIBUTING.md#replaying-a-published-incident). Keep routine fixtures fictional. The shared-origin study, public replays and adaptive experiments landed in [#47](https://github.com/vlad-ko/synaplicity/pull/47), [#44](https://github.com/vlad-ko/synaplicity/pull/44) and [#48](https://github.com/vlad-ko/synaplicity/pull/48).
+
+The next priority is incremental execution in memory. [Issue #50](https://github.com/vlad-ko/synaplicity/issues/50) tracks the selector experiment and the [roadmap](../docs/roadmap.md#choosing-how-to-answer-a-query) defines the comparisons. Physical storage remains open. Keep SQLite as the durable reference while measuring which costs actually come from persistence.
+
+**Follow-up control.** The original prepared-reader comparison changed both the number of corrections and the depth of the history. With 2,020 withdrawals in both layouts, [separate phase timings](https://github.com/vlad-ko/synaplicity/issues/46#issuecomment-8261033472) put most of the read time in evaluating claims and producing rows. That narrows the next profiling question. It leaves the separate deep-fork point lookup result intact.
