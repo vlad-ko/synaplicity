@@ -2,13 +2,15 @@
 
 **How can a data store adapt its connections through experience while preserving the original evidence?**
 
-A sentence you heard yesterday can take on a different meaning after a conversation today. The words are exactly as you remember them. What changed is how they connect to everything else you know.
+Five devices agree on the time. How many clocks did they check?
 
-Synaplicity is research into **digital neuroplasticity**. Our ambition is to build a memory engine where connections between records can form, strengthen or weaken as new evidence arrives. A developer should be able to return to any point in that history, change one assumption and follow a different path without losing the original.
+A single bad clock can give five witnesses the same wrong answer. When a decision depends on those reports, two questions matter. **What still holds if the clock was wrong? What could we have known when we acted?**
+
+Synaplicity is research into **digital neuroplasticity**. We want to build a memory engine that lets applications revise the connections between records, explore competing explanations and return to the evidence behind any earlier decision. As experience changes how the engine organizes that evidence for retrieval, the same historical question should still give the same answer.
 
 *Ridiculously fast. Intimately familiar.*
 
-## What if one of them lied?
+## What if the station clock was wrong?
 
 A courier is killed at 21:10. Five people have keys to the vault. Four have alibis. Can you reopen three of those alibis by questioning a single source?
 
@@ -22,8 +24,6 @@ The gate, lift, ticket machine, locker and café camera all use the station cloc
 Dee also appeared in a live interview. That gives her a second way to establish where she was. Now read the studio update. Would the same correction have mattered if you still trusted the station clock?
 
 </details>
-
-This investigation explores one part of that vision. What happens when a connection you relied on no longer holds?
 
 In the current prototype, the app supplies the reports and the links between them. Synaplicity preserves each version and checks which alibis still have support. The investigator decides whether to trust the clock and what to do next.
 
@@ -58,7 +58,9 @@ For the smaller browser example, run `python3 -m http.server 8000 --bind 127.0.0
 
 ## When would I use this?
 
-Consider an outage review. A timeout occurred before a rollback, but the trace reached the team afterward. An ordinary timeline can put both events in order. To review the decision fairly, you also need to know which reports had arrived and whether they shared a source. [Replay that incident](docs/start.md) or [compare the approach with your existing database](docs/use-cases.md).
+The station clock has a counterpart in incident response. A monitor, a pager and an AI summary can all repeat one observation. A team rolls back a deployment. Two minutes later, an independent trace arrives. It supports the diagnosis, but it arrived too late to inform the rollback.
+
+[Replay the rollback](docs/start.md) to see what survives when you set the monitor aside. Then [compare the approach with your existing database](docs/use-cases.md).
 
 ## Documentation
 

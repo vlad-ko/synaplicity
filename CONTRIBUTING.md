@@ -8,6 +8,15 @@ Start with a claim that could lose a reason. Describe the smallest change that w
 
 Use invented records. Keep case files, personal notes and credentials out of commits and issues. For a new rule, give its inputs, time units, scope and version. Include an earlier view and one incompatible set of assumptions. Reproduce the answer after replay. A result that still needs a person to interpret it can say so.
 
+## Reviewing a decision replay
+
+- Show the exact revision available at the decision and the first revision containing its outcome. Try giving both the same timestamp. If the order is unknown, say so.
+- Label what the record says, what the author inferred and what the example assumes. Mark estimated disclosure times separately. Remove each decisive assumption and report whether the conclusion survives.
+- Include a copied report and a separate source. Show what happens if the shared origin is withdrawn and later restored. Distinct IDs alone cannot establish independence.
+- If the example flags an issue, include both a false alarm and a genuine event that waiting for more evidence could miss. Keep the decision rule in the application.
+
+See [Reconstruct a rollback](docs/start.md) for an example.
+
 ## What belongs in a storage change
 
 Read the [charter](docs/charter.md). Name the read or mutation that changes, give an independent expected history and show how to reproduce it after reopening. For performance work, include the [workload](docs/storage-benchmarks.md), a simple alternative, a case that can lose, setup costs and a rejection criterion. Keep computation, visualization and storage timings separate. Record any proposed change of scope in the charter.

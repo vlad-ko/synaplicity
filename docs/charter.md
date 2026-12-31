@@ -8,6 +8,14 @@ Synaplicity is a versioned storage and retrieval engine for applications that ex
 
 This page governs the product scope. The [benchmark plan](storage-benchmarks.md) defines the evidence for architecture decisions. Older proposals and demonstrations remain useful history. To change direction, update this page and record the new workload, evidence and trade-off in the same review.
 
+## What a decision review must preserve
+
+A reviewer should be able to ask which conclusions still have support after a correction and which records were available when someone acted. Those questions can have different answers. The [rollback example](start.md) shows why.
+
+The application records source relationships and pins the revision, time cutoff, permitted view and rule versions used for the decision. A replay should preserve those boundaries. A later correction can change the current answer while leaving the earlier one reproducible. If two reports share a source, a reviewer needs the path to that source. Missing links leave independence unknown.
+
+An index can make a frequently followed path cheaper to retrieve. Following it a thousand times adds no evidence. Test any adaptive representation against the same pinned reads before and after reorganization.
+
 ## What “infinite possibilities” means
 
 The caller need not enumerate futures or declare a fixed number of branches. Any retained revision can acquire more descendants. A branch is a named head pointing into shared history. Space is spent on the changes actually recorded, necessary metadata and justified indexes. An application can also describe alternatives with constraints and query a bounded slice without saving every combination. Resources, retention and the cost of results are finite. A billion combinations described by one rule are not a billion stored versions.
