@@ -1,0 +1,13 @@
+1 {'verdict': 'necessary', 'worlds': 5, 'supporting': 5}
+2 on day 3: [{'db_slow': False, 'deploy_before_errors': True}, {'deploy_bad': True, 'deploy_before_errors': True}, {'deploy_before_errors': True, 'oncall_ok': True}, {'deploy_before_errors': True, 'probe_ok': True}, {'deploy_before_errors': True, 'rollback_helped': True}, {'db_lock': False, 'deploy_before_errors': True, 'noisy_neighbor': False}]
+3 9 breakers; smallest: ['ci-record', 'probe-check', 'probe-db', 'runbook-pool', 'spike-ruled-out', 'trace-pool']
+4 2 support sets, at most 1 fully independent: ['ci-record + probe-check + probe-db + runbook-pool + spike-ruled-out + support-tickets + trace-pool + tracer-check', 'ci-record + probe-check + probe-db + runbook-pool + spike-ruled-out + synthetic-alert + synthetic-check + trace-pool + tracer-check']
+4b checkout-was-down: ['support-tickets', 'synthetic-alert + synthetic-check'] independent: 2
+5 hour 5 -> 72 {'eliminated': 5, 'reappeared': 10, 'kept': 0, 'verdicts': {'deploy-caused-it': ('necessary', 'possible'), 'rollback-justified': ('necessary', 'possible')}}
+5 hour 80 -> 96 {'eliminated': 23, 'reappeared': 0, 'kept': 5, 'verdicts': {'deploy-caused-it': ('possible', 'necessary'), 'rollback-justified': ('possible', 'necessary')}}
+6 {3: {'verdict': 'necessary', 'worlds': 8, 'supporting': 8}, 72: {'verdict': 'possible', 'worlds': 10, 'supporting': 5}, 80: {'verdict': 'possible', 'worlds': 28, 'supporting': 10}, 96: {'verdict': 'necessary', 'worlds': 5, 'supporting': 5}}
+7 {'checkout-was-down': 'all', 'database-caused-it': 'some', 'deploy-caused-it': 'some', 'rollback-justified': 'some'}
+8 differ on ['a-cause', 'a-lock-log', 'b-ci', 'b-no-flag', 'b-oncall-ok'] | explained by ['a-lock-log + b-ci + b-oncall-ok']
+8 reverse ['a-lock-log + b-oncall-ok']
+9 at hour 80 {'deploy_bad': [20, 8], 'deploy_before_errors': [14, 14], 'cache_cold': [0, 28], 'db_slow': [8, 20], 'oncall_ok': [4, 24]} over triggers [2, 1]
+10 [('decision', 'necessary'), (3, 'necessary'), (5, 'necessary'), (72, 'possible'), (80, 'possible'), (90, 'possible'), (96, 'necessary')]

@@ -1,0 +1,590 @@
+{
+ "name": "cloudflare",
+ "title": "Cloudflare, 18 November 2025",
+ "start": "11:00 UTC",
+ "sources": [
+  "https://blog.cloudflare.com/18-november-2025-outage/"
+ ],
+ "unknowns": [
+  "proxy_err",
+  "ddos",
+  "proxy_fault",
+  "kv_fault",
+  "unlisted",
+  "kv_err",
+  "access_err",
+  "turnstile_err",
+  "login_err",
+  "status_down",
+  "status_attacked",
+  "status_chance",
+  "on_off",
+  "attack_waves",
+  "mixed_config",
+  "on_off_other",
+  "bad_file",
+  "other_module",
+  "db_change",
+  "file_other"
+ ],
+ "introduced": {
+  "proxy_err": 28,
+  "ddos": 28,
+  "proxy_fault": 28,
+  "kv_fault": 28,
+  "unlisted": 28,
+  "kv_err": 28,
+  "access_err": 28,
+  "turnstile_err": 28,
+  "login_err": 28,
+  "status_down": 40,
+  "status_attacked": 40,
+  "status_chance": 40,
+  "on_off": 40,
+  "attack_waves": 40,
+  "mixed_config": 40,
+  "on_off_other": 40,
+  "bad_file": 157,
+  "other_module": 157,
+  "db_change": 157,
+  "file_other": 157
+ },
+ "about": {
+  "proxy_err": "core proxy returning errors",
+  "ddos": "large attack under way",
+  "proxy_fault": "fault in the core proxy",
+  "kv_fault": "Workers KV has its own fault",
+  "unlisted": "some other cause",
+  "kv_err": "Workers KV failing",
+  "access_err": "Access failing",
+  "turnstile_err": "Turnstile failing",
+  "login_err": "dashboard login failing",
+  "status_down": "external status page down",
+  "status_attacked": "status page attacked",
+  "status_chance": "status page failed by chance",
+  "on_off": "errors come and go",
+  "attack_waves": "attack arrives in waves",
+  "mixed_config": "good and bad configuration alternate",
+  "on_off_other": "errors vary for another reason",
+  "bad_file": "bot management file broke the proxy",
+  "other_module": "another proxy module at fault",
+  "db_change": "database permission change altered the file",
+  "file_other": "file is bad for another reason"
+ },
+ "branches": {
+  "main": null
+ },
+ "log": [
+  {
+   "id": "why-proxy",
+   "kind": "evidence",
+   "known": 28,
+   "note": "Candidate causes. The early theory that KV broke customer traffic is kept separately",
+   "says": [
+    "iff",
+    "proxy_err",
+    [
+     "or",
+     "ddos",
+     "proxy_fault",
+     "unlisted"
+    ]
+   ],
+   "tag": "assumed",
+   "time": "estimated",
+   "revision": 1,
+   "branch": "main"
+  },
+  {
+   "id": "http-errors",
+   "kind": "evidence",
+   "known": 28,
+   "note": "11:28, first errors on customer traffic",
+   "says": [
+    "or",
+    "proxy_err",
+    "kv_fault"
+   ],
+   "tag": "documented",
+   "time": "sourced",
+   "revision": 2,
+   "branch": "main"
+  },
+  {
+   "id": "dep-kv",
+   "kind": "evidence",
+   "known": 28,
+   "note": "KV sits behind the core proxy",
+   "says": [
+    "implies",
+    "kv_err",
+    [
+     "or",
+     "proxy_err",
+     "kv_fault"
+    ]
+   ],
+   "tag": "assumed",
+   "time": "estimated",
+   "revision": 3,
+   "branch": "main"
+  },
+  {
+   "id": "dep-access",
+   "kind": "evidence",
+   "known": 28,
+   "note": "Documented dependency",
+   "says": [
+    "implies",
+    "access_err",
+    [
+     "or",
+     "proxy_err",
+     "kv_err"
+    ]
+   ],
+   "tag": "assumed",
+   "time": "estimated",
+   "revision": 4,
+   "branch": "main"
+  },
+  {
+   "id": "dep-turnstile",
+   "kind": "evidence",
+   "known": 28,
+   "note": "Documented dependency",
+   "says": [
+    "implies",
+    "turnstile_err",
+    "proxy_err"
+   ],
+   "tag": "assumed",
+   "time": "estimated",
+   "revision": 5,
+   "branch": "main"
+  },
+  {
+   "id": "dep-login",
+   "kind": "evidence",
+   "known": 28,
+   "note": "Documented dependency",
+   "says": [
+    "implies",
+    "login_err",
+    [
+     "or",
+     "turnstile_err",
+     "kv_err"
+    ]
+   ],
+   "tag": "assumed",
+   "time": "estimated",
+   "revision": 6,
+   "branch": "main"
+  },
+  {
+   "id": "login-failing",
+   "kind": "evidence",
+   "known": 30,
+   "note": "Dashboard logins fail from 11:30",
+   "says": "login_err",
+   "tag": "documented",
+   "time": "sourced",
+   "revision": 7,
+   "branch": "main"
+  },
+  {
+   "id": "kv-errors",
+   "kind": "evidence",
+   "known": 35,
+   "note": "KV seen as degraded when the incident call opens",
+   "says": "kv_err",
+   "tag": "documented",
+   "time": "sourced",
+   "revision": 8,
+   "branch": "main"
+  },
+  {
+   "id": "access-errors",
+   "kind": "evidence",
+   "known": 35,
+   "note": "Widespread authentication failures",
+   "says": "access_err",
+   "tag": "documented",
+   "time": "sourced",
+   "revision": 9,
+   "branch": "main"
+  },
+  {
+   "id": "q-kv",
+   "kind": "rule",
+   "known": 32,
+   "note": "The first working theory",
+   "when": [
+    "kv_fault"
+   ],
+   "for": "kv-is-the-cause",
+   "tag": "assumed",
+   "time": "estimated",
+   "revision": 10,
+   "branch": "main"
+  },
+  {
+   "id": "q-attack",
+   "kind": "rule",
+   "known": 35,
+   "note": "The second working theory",
+   "when": [
+    "ddos"
+   ],
+   "for": "attack-is-the-cause",
+   "tag": "assumed",
+   "time": "estimated",
+   "revision": 11,
+   "branch": "main"
+  },
+  {
+   "id": "q-proxy",
+   "kind": "rule",
+   "known": 35,
+   "note": "Question asked of the store",
+   "when": [
+    "proxy_err",
+    "!kv_fault"
+   ],
+   "for": "proxy-is-the-common-cause",
+   "tag": "assumed",
+   "time": "estimated",
+   "revision": 12,
+   "branch": "main"
+  },
+  {
+   "id": "repair-kv",
+   "kind": "decision",
+   "known": 35,
+   "note": "11:32 to 13:05, traffic changes and account limits aimed at KV",
+   "tag": "documented",
+   "time": "sourced",
+   "basis": "kv-is-the-cause",
+   "revision": 13,
+   "branch": "main"
+  },
+  {
+   "id": "status-page",
+   "kind": "evidence",
+   "known": 40,
+   "note": "The post places this in the early investigation without a time. 11:40 is assumed",
+   "says": "status_down",
+   "tag": "documented",
+   "time": "estimated",
+   "revision": 14,
+   "branch": "main"
+  },
+  {
+   "id": "why-status",
+   "kind": "evidence",
+   "known": 40,
+   "note": "Candidate causes",
+   "says": [
+    "implies",
+    "status_down",
+    [
+     "or",
+     "status_attacked",
+     "status_chance"
+    ]
+   ],
+   "tag": "assumed",
+   "time": "estimated",
+   "revision": 15,
+   "branch": "main"
+  },
+  {
+   "id": "same-attacker",
+   "kind": "evidence",
+   "known": 40,
+   "note": "An attack on the status page would be the same attack",
+   "says": [
+    "implies",
+    "status_attacked",
+    "ddos"
+   ],
+   "tag": "assumed",
+   "time": "estimated",
+   "revision": 16,
+   "branch": "main"
+  },
+  {
+   "id": "fluctuation",
+   "kind": "evidence",
+   "known": 40,
+   "note": "The post places this in the early investigation without a time. 11:40 is assumed",
+   "says": "on_off",
+   "tag": "documented",
+   "time": "estimated",
+   "revision": 17,
+   "branch": "main"
+  },
+  {
+   "id": "why-fluctuation",
+   "kind": "evidence",
+   "known": 40,
+   "note": "Candidate explanations",
+   "says": [
+    "implies",
+    "on_off",
+    [
+     "or",
+     [
+      "and",
+      "ddos",
+      "attack_waves"
+     ],
+     [
+      "and",
+      "proxy_fault",
+      "mixed_config"
+     ],
+     "on_off_other"
+    ]
+   ],
+   "tag": "assumed",
+   "time": "estimated",
+   "revision": 18,
+   "branch": "main"
+  },
+  {
+   "id": "turnstile-errors",
+   "kind": "evidence",
+   "known": 60,
+   "note": "Turnstile fails to load. Time assumed",
+   "says": "turnstile_err",
+   "tag": "documented",
+   "time": "estimated",
+   "revision": 19,
+   "branch": "main"
+  },
+  {
+   "id": "bypass",
+   "kind": "decision",
+   "known": 125,
+   "note": "13:05, bypass deployed",
+   "tag": "documented",
+   "time": "sourced",
+   "basis": "proxy-is-the-common-cause",
+   "revision": 20,
+   "branch": "main"
+  },
+  {
+   "id": "bypass-works",
+   "kind": "evidence",
+   "known": 125,
+   "note": "13:05, KV and Access recover when routed around the core proxy. The source gives one time for both, so placing the result second is assumed",
+   "says": [
+    "and",
+    [
+     "not",
+     "kv_fault"
+    ],
+    "proxy_err"
+   ],
+   "learned_from": "bypass",
+   "tag": "inferred",
+   "time": "sourced",
+   "revision": 21,
+   "branch": "main"
+  },
+  {
+   "id": "why-fault",
+   "kind": "evidence",
+   "known": 157,
+   "note": "Candidate causes",
+   "says": [
+    "implies",
+    "proxy_fault",
+    [
+     "or",
+     "bad_file",
+     "other_module"
+    ]
+   ],
+   "tag": "assumed",
+   "time": "estimated",
+   "revision": 22,
+   "branch": "main"
+  },
+  {
+   "id": "file-breaks-proxy",
+   "kind": "evidence",
+   "known": 157,
+   "note": "A bad file is a proxy fault",
+   "says": [
+    "implies",
+    "bad_file",
+    "proxy_fault"
+   ],
+   "tag": "assumed",
+   "time": "estimated",
+   "revision": 23,
+   "branch": "main"
+  },
+  {
+   "id": "why-file",
+   "kind": "evidence",
+   "known": 157,
+   "note": "Candidate causes",
+   "says": [
+    "implies",
+    "bad_file",
+    [
+     "or",
+     "db_change",
+     "file_other"
+    ]
+   ],
+   "tag": "assumed",
+   "time": "estimated",
+   "revision": 24,
+   "branch": "main"
+  },
+  {
+   "id": "file-identified",
+   "kind": "evidence",
+   "known": 157,
+   "note": "13:37, team confident the file is the trigger",
+   "says": "bad_file",
+   "tag": "documented",
+   "time": "sourced",
+   "revision": 25,
+   "branch": "main"
+  },
+  {
+   "id": "q-file",
+   "kind": "rule",
+   "known": 157,
+   "note": "Question asked of the store",
+   "when": [
+    "bad_file",
+    "!ddos",
+    "!other_module",
+    "!unlisted"
+   ],
+   "for": "file-is-the-cause",
+   "tag": "assumed",
+   "time": "estimated",
+   "revision": 26,
+   "branch": "main"
+  },
+  {
+   "id": "roll-back-file",
+   "kind": "decision",
+   "known": 157,
+   "note": "13:37, rollback begins",
+   "tag": "documented",
+   "time": "sourced",
+   "basis": "file-is-the-cause",
+   "revision": 27,
+   "branch": "main"
+  },
+  {
+   "id": "old-file-test",
+   "kind": "evidence",
+   "known": 204,
+   "note": "14:24, a test with the old file succeeds",
+   "says": [
+    "not",
+    "other_module"
+   ],
+   "learned_from": "roll-back-file",
+   "tag": "inferred",
+   "time": "sourced",
+   "revision": 28,
+   "branch": "main"
+  },
+  {
+   "id": "good-file-deployed",
+   "kind": "evidence",
+   "known": 210,
+   "note": "14:30, most traffic recovers with a correct file",
+   "says": [
+    "and",
+    [
+     "not",
+     "ddos"
+    ],
+    [
+     "not",
+     "unlisted"
+    ]
+   ],
+   "tag": "inferred",
+   "time": "sourced",
+   "revision": 29,
+   "branch": "main"
+  },
+  {
+   "id": "report-cause",
+   "kind": "evidence",
+   "known": 1000,
+   "note": "Published post, same day",
+   "says": [
+    "and",
+    "db_change",
+    [
+     "not",
+     "file_other"
+    ],
+    [
+     "not",
+     "ddos"
+    ]
+   ],
+   "tag": "documented",
+   "time": "estimated",
+   "revision": 30,
+   "branch": "main"
+  },
+  {
+   "id": "report-status",
+   "kind": "evidence",
+   "known": 1000,
+   "note": "Published post: the status page was a coincidence",
+   "says": [
+    "and",
+    "status_chance",
+    [
+     "not",
+     "status_attacked"
+    ]
+   ],
+   "tag": "documented",
+   "time": "estimated",
+   "revision": 31,
+   "branch": "main"
+  },
+  {
+   "id": "report-waves",
+   "kind": "evidence",
+   "known": 1000,
+   "note": "Published post: files alternated during a gradual rollout",
+   "says": [
+    "and",
+    "mixed_config",
+    [
+     "not",
+     "on_off_other"
+    ]
+   ],
+   "tag": "documented",
+   "time": "estimated",
+   "revision": 32,
+   "branch": "main"
+  }
+ ],
+ "conclusions": [
+  "attack-is-the-cause",
+  "file-is-the-cause",
+  "kv-is-the-cause",
+  "proxy-is-the-common-cause"
+ ]
+}

@@ -1,0 +1,381 @@
+{
+ "unknowns": [
+  "deploy_bad",
+  "db_lock",
+  "cache_stampede",
+  "network_loss",
+  "flag_change",
+  "cert_expired",
+  "noisy_neighbor",
+  "traffic_spike",
+  "db_slow",
+  "cache_cold",
+  "pool_exhausted",
+  "checkout_down",
+  "rollback_helped",
+  "clock_ok",
+  "probe_ok",
+  "tracer_ok",
+  "oncall_ok",
+  "synthetic_ok",
+  "deploy_before_errors",
+  "errors_before_rollback"
+ ],
+ "branches": {
+  "main": null,
+  "agent-a": [
+   "main",
+   26
+  ],
+  "agent-b": [
+   "main",
+   26
+  ]
+ },
+ "log": [
+  {
+   "id": "runbook-db",
+   "kind": "evidence",
+   "known": 0,
+   "occurred": null,
+   "says": [
+    "iff",
+    "db_slow",
+    [
+     "or",
+     "db_lock",
+     "noisy_neighbor"
+    ]
+   ]
+  },
+  {
+   "id": "runbook-cache",
+   "kind": "evidence",
+   "known": 0,
+   "occurred": null,
+   "says": [
+    "iff",
+    "cache_cold",
+    [
+     "or",
+     "cache_stampede",
+     "flag_change"
+    ]
+   ]
+  },
+  {
+   "id": "runbook-pool",
+   "kind": "evidence",
+   "known": 0,
+   "occurred": null,
+   "says": [
+    "implies",
+    "pool_exhausted",
+    [
+     "or",
+     "db_slow",
+     "traffic_spike",
+     "deploy_bad"
+    ]
+   ]
+  },
+  {
+   "id": "runbook-checkout",
+   "kind": "evidence",
+   "known": 0,
+   "occurred": null,
+   "says": [
+    "implies",
+    "checkout_down",
+    [
+     "or",
+     "pool_exhausted",
+     "network_loss",
+     "cert_expired",
+     [
+      "and",
+      "cache_cold",
+      "traffic_spike"
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "single-trigger",
+   "kind": "evidence",
+   "known": 0,
+   "occurred": null,
+   "says": [
+    "one",
+    "deploy_bad",
+    "db_lock",
+    "cache_stampede",
+    "network_loss",
+    "flag_change",
+    "cert_expired",
+    "noisy_neighbor",
+    "traffic_spike"
+   ]
+  },
+  {
+   "id": "synthetic-alert",
+   "kind": "evidence",
+   "known": 1,
+   "occurred": 0,
+   "says": [
+    "implies",
+    "synthetic_ok",
+    "checkout_down"
+   ]
+  },
+  {
+   "id": "support-tickets",
+   "kind": "evidence",
+   "known": 1,
+   "occurred": 0,
+   "says": "checkout_down"
+  },
+  {
+   "id": "synthetic-check",
+   "kind": "evidence",
+   "known": 1,
+   "occurred": 0,
+   "says": "synthetic_ok"
+  },
+  {
+   "id": "trace-pool",
+   "kind": "evidence",
+   "known": 2,
+   "occurred": 0,
+   "says": [
+    "implies",
+    "tracer_ok",
+    "pool_exhausted"
+   ]
+  },
+  {
+   "id": "tracer-check",
+   "kind": "evidence",
+   "known": 2,
+   "occurred": 1,
+   "says": "tracer_ok"
+  },
+  {
+   "id": "trace-order",
+   "kind": "evidence",
+   "known": 2,
+   "occurred": 0,
+   "says": [
+    "implies",
+    [
+     "and",
+     "clock_ok",
+     "tracer_ok"
+    ],
+    "deploy_before_errors"
+   ]
+  },
+  {
+   "id": "clock-assumed",
+   "kind": "evidence",
+   "known": 2,
+   "occurred": 0,
+   "says": "clock_ok"
+  },
+  {
+   "id": "probe-db",
+   "kind": "evidence",
+   "known": 2,
+   "occurred": 1,
+   "says": [
+    "implies",
+    "probe_ok",
+    [
+     "not",
+     "db_slow"
+    ]
+   ]
+  },
+  {
+   "id": "probe-check",
+   "kind": "evidence",
+   "known": 2,
+   "occurred": 1,
+   "says": "probe_ok"
+  },
+  {
+   "id": "r-down-a",
+   "kind": "rule",
+   "known": 2,
+   "for": "checkout-was-down",
+   "when": [
+    "checkout_down",
+    "@synthetic-alert"
+   ]
+  },
+  {
+   "id": "r-down-b",
+   "kind": "rule",
+   "known": 2,
+   "for": "checkout-was-down",
+   "when": [
+    "checkout_down",
+    "@support-tickets"
+   ]
+  },
+  {
+   "id": "r-cause-a",
+   "kind": "rule",
+   "known": 2,
+   "for": "deploy-caused-it",
+   "when": [
+    "deploy_bad",
+    "deploy_before_errors",
+    "pool_exhausted"
+   ]
+  },
+  {
+   "id": "spike-ruled-out",
+   "kind": "evidence",
+   "known": 3,
+   "occurred": 0,
+   "says": [
+    "not",
+    "traffic_spike"
+   ]
+  },
+  {
+   "id": "r-roll",
+   "kind": "rule",
+   "known": 3,
+   "for": "rollback-justified",
+   "when": [
+    "=checkout-was-down",
+    "=deploy-caused-it"
+   ]
+  },
+  {
+   "id": "rollback",
+   "kind": "decision",
+   "known": 3,
+   "basis": "rollback-justified"
+  },
+  {
+   "id": "oncall-note",
+   "kind": "evidence",
+   "known": 5,
+   "occurred": 4,
+   "says": [
+    "implies",
+    "oncall_ok",
+    [
+     "and",
+     "rollback_helped",
+     "errors_before_rollback"
+    ]
+   ]
+  },
+  {
+   "id": "rollback-effect",
+   "kind": "evidence",
+   "known": 5,
+   "occurred": 4,
+   "says": [
+    "implies",
+    "rollback_helped",
+    [
+     "or",
+     "deploy_bad",
+     "flag_change"
+    ]
+   ]
+  },
+  {
+   "id": "clock-retracted",
+   "kind": "withdraw",
+   "known": 72,
+   "target": "clock-assumed"
+  },
+  {
+   "id": "clock-audit",
+   "kind": "evidence",
+   "known": 72,
+   "occurred": -6,
+   "says": [
+    "not",
+    "clock_ok"
+   ]
+  },
+  {
+   "id": "order-retracted",
+   "kind": "withdraw",
+   "known": 72,
+   "target": "trace-order"
+  },
+  {
+   "id": "probe-retracted",
+   "kind": "withdraw",
+   "known": 80,
+   "target": "probe-check"
+  },
+  {
+   "id": "ci-record",
+   "kind": "evidence",
+   "known": 90,
+   "occurred": -1,
+   "says": "deploy_before_errors"
+  },
+  {
+   "id": "probe-restored",
+   "kind": "withdraw",
+   "known": 96,
+   "target": "probe-retracted"
+  },
+  {
+   "id": "a-lock-log",
+   "kind": "evidence",
+   "known": 100,
+   "occurred": 0,
+   "says": "db_lock",
+   "branch": "agent-a"
+  },
+  {
+   "id": "a-cause",
+   "kind": "rule",
+   "known": 100,
+   "for": "database-caused-it",
+   "when": [
+    "db_lock",
+    "db_slow"
+   ],
+   "branch": "agent-a"
+  },
+  {
+   "id": "b-oncall-ok",
+   "kind": "evidence",
+   "known": 100,
+   "occurred": 4,
+   "says": "oncall_ok",
+   "branch": "agent-b"
+  },
+  {
+   "id": "b-no-flag",
+   "kind": "evidence",
+   "known": 101,
+   "occurred": 0,
+   "says": [
+    "not",
+    "flag_change"
+   ],
+   "branch": "agent-b"
+  },
+  {
+   "id": "b-ci",
+   "kind": "evidence",
+   "known": 102,
+   "occurred": -1,
+   "says": "deploy_before_errors",
+   "branch": "agent-b"
+  }
+ ]
+}

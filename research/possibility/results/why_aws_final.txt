@@ -1,0 +1,7 @@
+python3 measure.py why aws - -   (whole AWS case, run by hand because it exceeds the sweep limit)
+["conclusion", breakers, support sets, ms]
+["dns-broke-dynamodb", 93800, 29, 87931.65]
+["dynamodb-explains-all", 12357, 15, 9704.02]
+["health-checks-cause-errors", 57, 9, 38.51]
+["leases-block-launches", 97, 8, 51.34]
+["one-chain-from-dns", 266, 240, 213.05]
