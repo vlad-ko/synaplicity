@@ -92,7 +92,7 @@ All four layouts are checked against a full replay of the script on small stores
 
 - **No workload here needs a custom disk format.** Every storage cost that grew too fast was fixed by an index an ordinary database supports.
 - **There is something new worth storing.** A learned order is small, survives restarts and cannot change an answer. It is a rebuildable access path in the charter's terms.
-- **The expensive part is rebuilding the reasoning structure in memory**, not reading the log. Log reads were milliseconds and rebuilds were hundreds. If a native engine earns its place, it is there: updating a compiled structure in place when a record is withdrawn, without passing through large intermediate steps.
+- **The expensive part is rebuilding the reasoning structure in memory**, not reading the log. Reading the log took 4 to 7 ms per session. Rebuilding and answering took 80 to 650 ms. If a native engine earns its place, it is there: updating a compiled structure in place when a record is withdrawn, without passing through large intermediate steps.
 
 ## Limits
 
