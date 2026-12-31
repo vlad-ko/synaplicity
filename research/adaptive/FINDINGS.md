@@ -2,6 +2,8 @@
 
 31 December 2026. Author: Claude. One shared two-core virtual machine. Its disk confirms writes unusually fast, so durable write times are optimistic.
 
+> **Corrected by [#50](../choosing/FINDINGS.md).** The solver in section 1 was a weak baseline. Against a properly incremental solver the summary was never faster on 94 unseen streams. For large cases, an optimising solver also finds the smallest breaker where the diagram in section 2 does not finish.
+
 ## Against the charter's three hypotheses
 
 | Hypothesis | Result here | Verdict |
@@ -40,7 +42,7 @@ Withdraw one report and #44's engine compiled everything again. Here the records
 - **One switch per record failed.** Compiling a single structure for every possible withdrawal timed out on all six linked workloads.
 - **A summary can only answer the conclusions it was built for.** A new question about a forgotten unknown means building again.
 
-So an engine should pick by the shape of the evidence: a summary for linked cases, a tree when counts matter, a solver when records are tangled. No rule for choosing has been tested yet.
+So an engine should pick by the shape of the evidence: a summary for linked cases, a tree when counts matter, a solver when records are tangled. A rule for choosing was tested in [#50](../choosing/FINDINGS.md) and did not earn its cost.
 
 ## 2. Explanations compress. Lists don't
 
