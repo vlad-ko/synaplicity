@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Synaplicity in your research, please cite this repository and identify the commit you tested."
+title: Synaplicity
+type: software
+authors:
+  - family-names: Kobilansky
+    given-names: Vlad Jai
+  - name: Synaplicity contributors
+repository-code: "https://github.com/vlad-ko/synaplicity"
+license: Apache-2.0
