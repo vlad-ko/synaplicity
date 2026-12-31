@@ -1,8 +1,12 @@
 # Asking what would change
 
+[All guides](README.md) · [Statement reference](#statement-reference) · [Reading a result](#reading-a-result) · [Host contract](host.md)
+
 The briefing quotes a digest. The digest quotes a witness. If the witness withdraws the statement, how many independent accounts do we have left?
 
 Use Node.js 24 at the repository root. The examples run on local, fictional data and need no dependencies. The query language borrows a few SQL clauses. Version 1 reads one snapshot at a time.
+
+The examples start with [a witness and a camera](witness.md). The [incident example](start.md) focuses on when evidence arrived. If you already know the question and want to run it repeatedly, see [prepared comparisons](prepared.md).
 
 ## Follow the evidence
 

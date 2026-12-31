@@ -2,6 +2,10 @@
 
 **Architecture decision, 30 December 2026.** Keep revision behavior independent of the storage driver. Develop a native index alongside the portable implementation. Keep SQLite as the durable reference while investigating a physical format. The first native result justifies testing the next layer. It says little about durable storage.
 
+[All guides](README.md) · [Storage measurements](storage-benchmarks.md)
+
+The investigation below follows one question through three stages. First we timed integer lookups. Then we returned evidence to the [application](native-expansion.md). Finally we measured what happens [between corrections](native-growth.md). Each stage includes work the previous one left out.
+
 ## What shipped
 
 The [backend](../src/backend.mjs) owns replay, validation, stale-parent checks and cache invalidation. Callers can use the same append, load and close operations with a volatile driver or [SQLite](../src/sqlite.mjs). Existing SQLite files and callers require no migration.

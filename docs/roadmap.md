@@ -1,33 +1,42 @@
 # Synaplicity roadmap
 
-The [Synaplicity storage charter](https://github.com/vlad-ko/synaplicity/blob/a8fb6c31adea4a681b6d3c1bfee8b6f9b0eec7b4/docs/charter.md) sets the storage priority. The case below is a developer demonstration of optional evaluation.
+[All guides](README.md) · [Storage charter](charter.md)
 
-## Developer experience · From a case to a new application
+We want developers to be able to revisit a decision, change one assumption and keep the original evidence available. Each step below asks what still gets in their way.
 
-[What if one of them lied?](../README.md#what-if-one-of-them-lied) is the flagship developer example. The first slice has five people, five station reports and one independent broadcast. It uses the existing evidence reader.
+## Where we are
 
-1. **Explore.** Let a fresh reader set aside one source, identify which alibis reopen and trace the surviving route. Check that restoring the source returns the original answers.
-2. **Remix.** Watch a developer replace the clock with a source from another domain. Record setup time, the first confusing call and every edit required outside the fixture. Aim for a first successful change in minutes.
-3. **Compare.** Extend the case to multiple assumptions, a late correction and a hypothetical clock offset. Preserve the original view. Require agreement with a simple independent answer key before optimizing.
-4. **Measure.** Capture a real sequence of interactions. Compare full response latency, client calls and memory against a simple reference. Evaluate the [space engine experiment](https://github.com/vlad-ko/synaplicity/pull/28) as an optional optimization. Keep a recoverable source history even if an index is discarded.
+The portable engine can branch from a saved revision, compare histories, record source withdrawals and reopen a local SQLite file. [Unspoken Geometry](https://github.com/vlad-ko/unspoken-geometry) uses the portable modules to explore a fictional investigation. The browser reconstructs its case from code. It does not run the native experiments or require a database server.
 
-The tracks below supply the evidence model, developer interface and a second domain. A shared service depends on demonstrated need.
+The first storage measurements exposed a cost we could remove. Every new branch rebuilt an index of the records it inherited. Branches [now share the earlier index](storage-benchmarks.md#shared-branch-indexes). That made wide histories cheaper while leaving a different problem for deep ones. Repeated reads of distant records can still cross many branches.
 
-The reader and local SQLite history work today. The [open epics](https://github.com/vlad-ko/synaplicity/issues?q=is%3Aissue+label%3Aepic) track the work below. Each task includes a way to check the result.
+## What would justify the next investment?
 
-## Storage priority · Share the prefix
+### Can a developer reuse the model?
 
-The [charter](charter.md) sets the project direction. The [first storage probe](storage-benchmarks.md) found a validation index rebuilt per path. Compare shared prefix indexes before adding another backend. Then measure selective historical reads, late corrections and branch diffs. Keep the existing research tracks below as clients and correctness checks for that work.
+Ask a developer to replace the station clock with an incident monitor. Record how long it takes to reproduce a late correction, the first confusing call and any changes needed outside the case data. Compare with a small SQL implementation that preserves earlier answers and permissions. If the simpler approach works as well, identify the specific behavior worth keeping in Synaplicity.
 
-## 1. Which explanations still fit?
+### When does a prepared index pay for itself?
 
-[Epic #12](https://github.com/vlad-ko/synaplicity/issues/12) includes [the first implementation](readings.md) of [competing readings](https://github.com/vlad-ko/synaplicity/issues/24). Preserve each explanation and its citations on one history. Compare against an [independent answer key](https://github.com/vlad-ko/synaplicity/issues/15) before adding [incompatible choices](https://github.com/vlad-ko/synaplicity/issues/16) and [late corrections](https://github.com/vlad-ko/synaplicity/issues/17).
+The [growing history experiment](native-growth.md) compares repeated reads between corrections. The relative cost changes with the workload. Repeat it with an incremental JavaScript index using the same encoding as C++, then vary branch depth, distinct keys and record sizes. Include the cost of preparing and updating the index.
 
-## 2. Can a person rerun what an agent did?
+### What would justify a new storage format?
+
+Keep SQLite as the durable reference. A candidate must preserve saved revisions and isolation after reopening. Test interrupted writes, recovery time, migration and total memory before considering a new default. A fast in-memory lookup answers only part of that question. The [native report](native.md#promotion-criteria) describes the remaining work.
+
+## Related investigations
+
+The following issues track additional use cases. Each should expose a specific gap in the current implementation.
+
+### 1. Which explanations still fit?
+
+[Epic #12](https://github.com/vlad-ko/synaplicity/issues/12) includes [the first implementation](readings.md) of [competing readings](https://github.com/vlad-ko/synaplicity/issues/24). Preserve each explanation and its citations on one history. Compare against an [independent answer key](https://github.com/vlad-ko/synaplicity/issues/15) before extending support for [incompatible choices](https://github.com/vlad-ko/synaplicity/issues/16) and [late corrections to interpretations](https://github.com/vlad-ko/synaplicity/issues/17).
+
+### 2. Can a person rerun what an agent did?
 
 [Epic #13](https://github.com/vlad-ko/synaplicity/issues/13) starts with [portable query examples](https://github.com/vlad-ko/synaplicity/issues/18). Use those to [retain a finding after telemetry expires](https://github.com/vlad-ko/synaplicity/issues/19) and [review suggested evidence](https://github.com/vlad-ko/synaplicity/issues/20). An agent must operate within the same permitted view as its host.
 
-## 3. Does a shared service earn its keep?
+### 3. Does a shared service earn its keep?
 
 [Epic #14](https://github.com/vlad-ko/synaplicity/issues/14) starts with [a four-role incident replay](https://github.com/vlad-ko/synaplicity/issues/21). Compare [handoff quality and time](https://github.com/vlad-ko/synaplicity/issues/22) with the team’s usual tools. [Benchmark storage](https://github.com/vlad-ko/synaplicity/issues/23) against that workload before choosing an adapter. See the [architecture discussion](store-architecture.md).
 

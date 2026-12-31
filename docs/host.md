@@ -1,5 +1,7 @@
 # Supplying a view
 
+[All guides](README.md) · [Query reference](queries.md) · [Local history](history.md)
+
 ## One API for people and agents
 
 The API is still in development. Our goal is an AI-native layer where an agent can give a reviewer the precise question it asked, together with the revision and evidence needed to check the answer.
@@ -47,6 +49,12 @@ Each row has an ID, integer disclosure `known`, optional integer `occurred`, a k
 | reading | Attribute a human interpretation to its author. Cite the records it uses. A changed premise flags the reading for review. |
 | claim | Collect alternatives as they arrive. A record's `data.supports` names the earlier question it can support. `data.about` attaches context only. |
 
+### Apply corrections consistently
+
+An omitted ID can represent a temporary experiment or a saved withdrawal. Keep those inputs separate in the application so that undoing a temporary choice cannot reinstate a withdrawn report. For public data the [walkthrough](walkthrough.md) shows how to combine them. For restricted data, first establish the authorized view and the policy for notices that readers cannot see. Passing the raw withdrawal list to an untrusted caller can reveal hidden IDs.
+
+### Version the rules
+
 Use pure rules selected by the host. Give each version a distinct name. Prohibit hidden reads inside a rule. An unknown rule requires review. The engine does not parse statements for evidence.
 
 Declare `data.requires` for records whose wording reveals a source that is not a premise. If the source is hidden or unavailable, suppress the dependent record. In the camera case the question about vehicle identity mentions the interview. It must disappear with an access restriction on that interview, although withholding the interview in a permitted scenario leaves the question visible. These are deliberately different operations. Missing references are conservatively suppressed, so validate completeness at ingestion.
@@ -57,7 +65,7 @@ Build the permitted graph once per request. Evaluate inputs in append order and 
 
 For a fixed number of selected fields, work and temporary space scale with visible records and references, plus the scan of the supplied snapshot, rule costs and output size. REVIEW still builds the index. Projections trim the reply. Neither projection nor a small WHERE result guarantees a small working set.
 
-Before changing memory layout, measure larger real workloads with permitted data. Try an index keyed by revision, access scope and cutoff if rebuilding dominates. If serialized results dominate, measure transport compression separately. Recheck the original answers after every optimization. The [local history adapter](history.md) persists revision batches in SQLite. A read still materializes the selected path.
+Before changing memory layout, measure larger real workloads with permitted data. Try an index keyed by revision, access scope and cutoff if rebuilding dominates. If serialized results dominate, measure transport compression separately. Recheck the original answers after every optimization. The [local history adapter](history.md) persists revision batches in SQLite. A filtered query still materializes the selected path. Trusted hosts can retrieve one unfiltered record with [get](history.md#read-one-stored-record).
 
 ## Comparing disclosure times
 
