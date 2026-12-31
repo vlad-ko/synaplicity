@@ -2,6 +2,8 @@
 
 [Project overview](../README.md) · [Independent review](independent-review.md)
 
+Our aim is to make exploring alternative histories as familiar as reading one record. The [storage charter](charter.md) lays out the research thesis and the evidence that would change our design.
+
 Start with [one case, three versions](walkthrough.md). It takes a single investigation from a temporary question to a saved correction. The rest of the documentation follows the decisions a developer makes when moving from that example to an application.
 
 ## 1. Does the model fit?

@@ -1,16 +1,24 @@
 # Synaplicity
 
-**Five devices agree on the time. They all checked the same clock.**
+**An open-source storage engine for information that keeps changing.**
 
-We’re building Synaplicity so an application can expose that shared dependency **before someone acts on it**. Trace a conclusion back to its sources, set one aside and see which parts of the story still hold.
-
-Imagine a missile warning appears on three screens. All three reports trace back to a single message from a training exercise. The time to surface that detail is while someone is reviewing the warning. A correction can retract the warning. It can’t undo the panic.
-
-The prototype follows the links an application records. If all three reports omit their origin, the gap remains. Deciding whether to issue a warning belongs to the people responsible for it.
-
-Our research into **digital neuroplasticity** starts with a practical goal. As new evidence arrives, applications should be able to revise connections, explore competing explanations and still recover exactly what was known when a decision was made. The engine should get faster at following familiar paths without giving a claim more weight each time someone repeats it.
+We want developers to explore a million ways a story could unfold as easily as they query a single record today. Change an assumption, follow the consequences across competing explanations and return to the exact evidence behind an earlier decision.
 
 *Ridiculously fast. Intimately familiar.*
+
+## Why build it?
+
+**Five devices agree on the time. They all checked the same clock.**
+
+Imagine a missile warning appears on three screens. All three reports trace back to one message from a training exercise. A correction can retract the warning. It can’t undo the panic.
+
+We want an application to expose that shared source **before someone acts**. Waiting for another report can also delay a genuine warning. A reviewer needs to see where each report came from, which ones repeat each other and what evidence is still missing.
+
+## Our research thesis
+
+We call this research **digital neuroplasticity**. We think a store designed around evolving relationships can make it practical to ask what holds across many alternatives at once. Histories could share the evidence they have in common. A correction could update only the conclusions that depend on it. The engine could learn faster ways to retrieve familiar connections without giving a claim more weight each time someone repeats it.
+
+The prototype preserves revisions and follows links the application supplies. It cannot uncover an origin nobody recorded. People and the applications they build decide which evidence to trust and when to act.
 
 ## Put the clock to the test
 
@@ -64,6 +72,15 @@ The station clock has a counterpart in incident response. A monitor, a pager and
 
 [Replay the rollback](docs/start.md) to see what survives when you set the monitor aside. Then [compare the approach with your existing database](docs/use-cases.md).
 
+## Help us test the thesis
+
+Bring a case where a correction reaches further than you expected, or one where an ordinary database already does the job well. Both help us decide what deserves a place in the engine.
+
+- **Developers** can [replace the station clock with a source from another domain](docs/walkthrough.md). Show us the application code you still had to write.
+- **Researchers** can [challenge the storage design](docs/charter.md) with a workload where sharing breaks down, an index becomes expensive to maintain or explanations outgrow the results they describe.
+
+Start with [invented records and a reproducible example](CONTRIBUTING.md).
+
 ## Documentation
 
 | If you want to… | Start here |
@@ -75,3 +92,7 @@ The station clock has a counterpart in incident response. A monitor, a pager and
 | Review or contribute | [Independent review brief](docs/independent-review.md) · [Contributing](CONTRIBUTING.md) |
 
 [Browse all guides by task](docs/README.md)
+
+## License and credit
+
+Synaplicity is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for project attribution and [third-party notices](THIRD_PARTY_NOTICES.md) for shared code. If you publish research using Synaplicity, please [cite the project](CITATION.cff) and include the revision you tested.

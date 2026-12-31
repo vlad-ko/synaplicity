@@ -52,3 +52,9 @@ The [FreeBSD 11.0 Handbook, section 17.2](https://docs-archive.freebsd.org/doc/1
 ## Before opening a draft
 
 Run each documented example from the stated revision. Compare the output with the page. Check relative links in the rendered Markdown. Cite the section of a paper that informed the design and give a case where the idea would fail. Keep domain rules in the example. Another application must be able to omit it.
+
+## Licensing and research credit
+
+Submit work you have the right to contribute under the [Apache License 2.0](LICENSE). Identify any third-party material, its source and its license so reviewers can check compatibility and preserve the required notices. Keep the [project attribution](NOTICE) and applicable [shared-code notices](THIRD_PARTY_NOTICES.md) with redistributions.
+
+For a research result, include the exact revision, workload and comparison. [Citation metadata](CITATION.cff) is available for publications.

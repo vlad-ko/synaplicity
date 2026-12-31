@@ -8,6 +8,20 @@ Synaplicity is a versioned storage and retrieval engine for applications that ex
 
 This page governs the product scope. The [benchmark plan](storage-benchmarks.md) defines the evidence for architecture decisions. Older proposals and demonstrations remain useful history. To change direction, update this page and record the new workload, evidence and trade-off in the same review.
 
+## Research thesis
+
+We are investigating whether a store organized around evolving relationships can answer questions across alternative histories cheaply enough for everyday applications. We call the broader ambition **digital neuroplasticity**. Applications can revise the relationships they record. The engine can experiment with how it stores and retrieves them. An optimization must preserve the answers for a given revision, view and set of rules.
+
+A false alarm gives us a concrete reason to care. Several apparently separate reports can share a single error. The same storage problem appears when investigators dispute a timeline or two agents draw different conclusions from a common observation. The engine should preserve enough information to inspect each account, including the evidence that survives a correction.
+
+| Hypothesis | Experiment | What would weaken the case |
+|---|---|---|
+| Sharing common history makes alternatives affordable. | Vary divergence and depth. Measure total space, writes and historical reads after reopening. | Index upkeep or slow reads consume the savings. |
+| A correction can be processed in proportion to what depends on it. | Hold the affected records fixed while growing the store. Then withdraw a widely shared source. | An indexed conventional store matches the cost with simpler implementation. |
+| Experience can improve retrieval. | Change the workload, retain the learned organization across restarts and compare with a good fixed order. | Learning, persisting and rebuilding the index cost more than they save. |
+
+Measure developer effort alongside performance. An application that has to reconstruct dependencies, revisions and corrections from scratch has gained little from a faster read. Preserve counterexamples even when they send us back to a simpler design.
+
 ## What a decision review must preserve
 
 A reviewer should be able to ask which conclusions still have support after a correction and which records were available when someone acted. Those questions can have different answers. The [rollback example](start.md) shows why.
