@@ -46,3 +46,10 @@ C2 is the one that matters most.
 ## Comparison
 
 Against: random checks among things the model is sure about, checking what lies structurally nearest to the answer, and the learned links from #65 alone. Every result is compared with simulated worlds whose hidden cause the engine never sees. Code is frozen before the recorded seeds.
+
+## Added at the freeze, after practice seeds 1 and 5
+
+- Random worlds come in two sizes: 8 rules with 3 or 4 seen, and 24 rules with 6 to 8 seen. C1, C2, C4, C5 and C7 are judged at both. A claim holds only if it holds at both.
+- In practice, the first check was about 1.2 times as good as chance in the small worlds and 3.5 times in the large ones. **I expect C2 to fail as written**, and the reason is useful: with two or three things to look at, there is little to choose.
+- C7 already failed in practice. Sometimes Challenge says there is nothing to look at, and a check would have helped, because more rules had slipped than its smallest sets needed.
+- C4 and C5 are as first stated. Recorded seeds: 3001, 3002, 3003.
