@@ -1,0 +1,2 @@
+{'questions': 70, 'evidence_selections': 355, 'withdrawals': 23} disagreements 0
+0 unused switches: must 2.34 ms
