@@ -1,0 +1,5 @@
+grappling: 2^53 worlds become 14 rows in 0.06 s. Switching evidence then takes 0.3 microseconds. 8 selections, all match
+service: 2^30 worlds become 6 rows in 0.93 s. Switching evidence then takes 0.2 microseconds. 4 selections, all match
+warning: 2^22 worlds become 10 rows in 0.33 s. Switching evidence then takes 0.1 microseconds. 8 selections, all match
+warning: 2^52 worlds. Stopped. Leaving the evidence open makes the pieces too wide
+conversation: 2^601 worlds become 7 rows in 0.05 s. Switching evidence then takes 0.1 microseconds. 4 selections, all match
