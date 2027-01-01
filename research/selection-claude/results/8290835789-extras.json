@@ -1,0 +1,35 @@
+{
+ "records": 1000000,
+ "records_that_could_ever_matter": 80116,
+ "selector_matches_scan": true,
+ "S4 following only the target": {
+  "wrong": 15,
+  "of": 100
+ },
+ "S5 the general engine on the selected records": {
+  "differs": 0,
+  "ms_per_question": 0.31
+ },
+ "the proof alone gives the same answer": "86 of 86",
+ "S6 a year is missing": {
+  "answer withheld": 249,
+  "withheld, though it was right": 143,
+  "answered": 251,
+  "wrong_answers_given": 0,
+  "wrong_if_we_had_not_noticed": 106
+ },
+ "S7 two stores": {
+  "answers_differ": 0,
+  "records_examined_differ": 0
+ },
+ "small cases against every assignment": {
+  "questions": 2400,
+  "wrong": 0,
+  "mix": {
+   "open": 1792,
+   "must": 214,
+   "conflict": 155,
+   "ruled out": 239
+  }
+ }
+}
