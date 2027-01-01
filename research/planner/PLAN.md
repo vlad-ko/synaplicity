@@ -26,3 +26,12 @@ The planner reads the shared form, estimates each cost and picks one. It never s
 
 - All tuning uses cases I generate. The code, limits and runner are frozen and their SHA posted before I ask for the fixtures.
 - Any wrong answer is reported and investigated before anything else.
+
+## Added at the freeze, before seeing any fixture
+
+Building strong versions changed my expectations.
+
+- With a good SAT solver, **combine and forget won one of 90 practice cases**. It stays in the comparison, and the planner does not choose it. It is for other kinds of question, such as counts, chances and prices.
+- So the planner chooses between listing and solving. On practice cases, solving alone was already close to the best overall. I now expect P1 to hold and P2 to be close to a tie.
+
+Two parts count as failures if they happen: any wrong answer, and any hidden case the planner leaves unanswered.
