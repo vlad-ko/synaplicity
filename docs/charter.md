@@ -27,6 +27,10 @@ A reasoning query must be able to return a machine-readable conclusion, the meth
 
 When combining results, preserve shared dependencies. If the inputs justify only bounds, return bounds or explain why composition is unavailable. The [result example](results.md) describes the agreed direction. The schema and implementation remain experimental.
 
+### Progressive answers
+
+Separate the work needed to reach a conclusion from the amount of evidence returned. Support compact answers with references for authorized expansion and continuation. Preserve the original scope and recheck current access. Show when a search is partial. If a question remains open, identify useful dimensions to investigate when the model permits it. Keep suggestions separate from evidence.
+
 ## Event store independence
 
 An application must be able to use Synaplicity without installing a particular event store or adopting its schema, query language, ordering model or deployment topology. Keep raw events where they live. A local history must also work without an external service.

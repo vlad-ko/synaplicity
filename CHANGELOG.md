@@ -4,6 +4,10 @@ We want someone revisiting a decision to see what was known at the time. We owe 
 
 This log records changes in direction, including corrections. It is not a release list. The [charter](docs/charter.md) defines the current contract. The [research map](research/README.md) keeps the problems in view. The [roadmap](docs/roadmap.md) says what to test next.
 
+## 2027-01-01 · Let the caller choose how far to explore
+
+**Decision.** Support progressive results and scoped references. Distinguish a settled answer, more search and a suggestion to collect new evidence. [The prototype](https://github.com/vlad-ko/synaplicity/tree/e6cf25fcfa98f168a56da973fd7fcabf9e5079cb/research/paths) tests depth and preserves a ranking failure. The public interface remains open.
+
 ## 2027-01-01 · What must cross a service boundary?
 
 **Research.** [#75](https://github.com/vlad-ko/synaplicity/pull/75) tested exact downstream evaluation against self-contained summaries. Pairwise information can miss a three-way dependency. References reduced repeat transmission on larger fixtures and added setup and access costs. Preserve the option to use bounds offline. The experiment establishes no default transport.

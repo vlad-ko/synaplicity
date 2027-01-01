@@ -60,3 +60,9 @@ This tests the mathematics only. The [finite follow-up](https://github.com/vlad-
 Even knowing all pairwise overlaps may leave the joint answer open. In [the three-input trial](https://github.com/vlad-ko/synaplicity/tree/5781311ea786353585504782b80b83e3fe16dd24/research/relay), each service had a 50% chance of availability and each pair had 25%. All three together could have 0% or 25%. An action requiring 12.5% would depend on which joint model applies.
 
 If a bound already settles the decision, a consumer can use it locally. Otherwise a retained reference can let a trusted resolver evaluate the original expressions together. Recheck current access to every dependency before returning the result. A missing reference says the computation is unavailable. It says nothing about the truth of the claim. Disclose only what a consumer may keep, because revocation cannot recall past answers. These are design recommendations from a local prototype.
+
+## What if the deciding record is 1,000 links away?
+
+Return a concise conclusion if evidence settles the question. If more computation could help, supply a continuation. If a new observation is needed, offer a small set of paths with their dimension, what each outcome would settle, estimated cost and an authorized reference. Let callers request more detail. Preserve search limits so a client can distinguish exhausted options from an exhausted budget.
+
+The [depth experiment](https://github.com/vlad-ko/synaplicity/tree/e6cf25fcfa98f168a56da973fd7fcabf9e5079cb/research/paths) found two useful paths to a delivery question. A device receipt would settle it either way. An easier check of server acceptance could rule it out. The first ranking wasted the second slot on a redundant pair. Keep jointly useful checks when neither alone can settle the question. The ranking and schema remain experimental.
