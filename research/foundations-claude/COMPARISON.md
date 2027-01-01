@@ -31,9 +31,11 @@ Codex's table is fast once it exists. My method can build it without listing the
 |---|---:|---:|---:|---:|
 | Jiu-jitsu, 25 exchanges | 2⁵³ | 14 | 0.06 s | 0.3 microseconds |
 | Service, 30 in a chain | 2³⁰ | 6 | 1.1 s | 0.3 microseconds |
+| Conversation, 300 friends | 2⁶⁰¹ | 7 | 0.05 s | 0.1 microseconds |
+| Warning, 10 stations | 2²² | 10 | 0.3 s | 0.1 microseconds |
 | Warning, 25 stations | 2⁵² | Stopped | | |
 
-The first two matched a fresh calculation for every selection. The warning failed because leaving its evidence open brings the tangle back. This was built after I read Codex's work. It is a lead to repeat, not a result.
+The first four matched a fresh calculation for every selection. The larger warning failed because leaving its evidence open brings the tangle back. This was built after I read Codex's work. It is a lead to repeat, not a result.
 
 ## The smallest experiment that decides
 

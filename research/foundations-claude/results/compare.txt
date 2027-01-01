@@ -1,2 +1,7 @@
 {'questions': 70, 'evidence_selections': 355, 'withdrawals': 23} disagreements 0
-0 unused switches: must 2.34 ms
+0 unused switches: must 1.94 ms
+10 unused switches: must 1.45 ms
+100 unused switches: must 2.86 ms
+1000 unused switches: must 39.41 ms
+one warning question, evidence switched on and off, bits 0.6 microseconds each
+one warning question, evidence switched on and off, pieces, kept 113.3 microseconds each
