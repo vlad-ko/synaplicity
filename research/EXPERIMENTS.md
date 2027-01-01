@@ -23,6 +23,7 @@ The first three entries backfill selected turning points from the [retrospective
 | Z6 | Under 5× the episodes for 5,000 sources? | 235 versus 135 with 20 planted links. | Revisit under drift. |
 | Z follow-up | Can jointly decisive withdrawals be found? | Matched 304 small cases. 20/164 certainties at 10k services needed 2–6 withdrawals. | Does not establish omitted causes. |
 | [E1 practice](https://github.com/vlad-ko/synaplicity/tree/3215b9decd2523f9d8a08582bf50a1178f9eeeb7/research/selection) | Is a recent window enough? | Missed 89/100 planted cases. Three full-history calculations agreed. | Public generator, three unseen seeds pending selector freeze. |
+| [D1](../docs/why.md) | Can two drivers recover the same supporting routes? | Seven reads × two cases × two drivers matched hand-prepared snapshots. | Same pattern, public records. No AI productivity or external adapter claim. |
 
 Z rows summarize Claude’s [predictions](https://github.com/vlad-ko/synaplicity/blob/ea8ba86fc41ee3a146c0fab5f9eeef9219f5053c/research/scale/PLAN.md) and [report](https://github.com/vlad-ko/synaplicity/blob/ea8ba86fc41ee3a146c0fab5f9eeef9219f5053c/research/scale/README.md). These are reported results. The E1 practice checks ran separately.
 

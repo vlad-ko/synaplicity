@@ -21,6 +21,14 @@ The target is an embeddable engine with a language-independent contract. Today J
 
 These are design commitments. The [implementation table](#semantics-and-implementation-status) describes the smaller working surface. The [decision history](../CHANGELOG.md) records changes of direction. Changing a benchmark winner alone does not change the contract.
 
+## Event store independence
+
+An application must be able to use Synaplicity without installing a particular event store or adopting its schema, query language, ordering model or deployment topology. Keep raw events where they live. A local history must also work without an external service.
+
+Distinguish the upstream source of evidence from the storage of Synaplicity revisions. An adapter can map source identities, event times, disclosure times, corrections and visibility into a common representation. If a source cannot reproduce a past view, retain the required authorized evidence or report that replay is unavailable. A missing partition must never silently turn into evidence of absence.
+
+Test adapters against the same pinned model, visible evidence and question. Compare verdicts, source identities, fork isolation and historical answers after reopening. Allow indexes and pushdown when they preserve these results. Report unsupported guarantees and retrieval costs. This is a design requirement. The [working example](why.md) checks two history drivers. External evidence selection and completeness remain research questions.
+
 ## Research thesis
 
 We are investigating whether a store organized around evolving relationships can answer questions across alternative histories cheaply enough for everyday applications. We call the broader ambition **digital neuroplasticity**. Applications can revise the relationships they record. The engine can experiment with how it stores and retrieves them. An optimization must preserve the answers for a given revision, view and set of rules.

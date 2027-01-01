@@ -14,6 +14,10 @@ Imagine a missile warning appears on three screens. All three reports trace back
 
 We want an application to expose that shared source **before someone acts**. Waiting for another report can also delay a genuine warning. A reviewer needs to see where each report came from, which ones repeat each other and what evidence is still missing.
 
+### Could I build this with AI?
+
+Yes. A small function can check a supplied set of reports. When a correction arrives, can you reproduce the original decision, test a different explanation on a fork and show exactly which sources still support each answer? [Run the comparison](docs/why.md) on a checkout outage and a station clock.
+
 ## Our research thesis
 
 We call this research **digital neuroplasticity**. We think a store designed around evolving relationships can make it practical to ask what holds across many alternatives at once. Histories could share the evidence they have in common. A correction could update only the conclusions that depend on it. The engine could learn faster ways to retrieve familiar connections without giving a claim more weight each time someone repeats it.

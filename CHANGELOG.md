@@ -4,6 +4,12 @@ We want someone revisiting a decision to see what was known at the time. We owe 
 
 This log records changes in direction, including corrections. It is not a release list. The [charter](docs/charter.md) defines the current contract. The [research map](research/README.md) keeps the problems in view. The [roadmap](docs/roadmap.md) says what to test next.
 
+## 2027-01-01 · Keep the event store interchangeable
+
+**Decision.** [Event store independence](docs/charter.md#event-store-independence) applies to the upstream evidence source as well as the choice of history driver. Preserving a past answer may require retaining evidence outside the upstream store. That has a storage and access-control cost.
+
+**Demonstration.** [Could I build this with AI?](docs/why.md) shows where a direct function suffices and what replay adds. Developer effort remains unmeasured.
+
 ## 2027-01-01 · When two corrections interact
 
 **Research.** [#67](https://github.com/vlad-ko/synaplicity/pull/67) counted billions of combinations for disjoint corrections. Adding separate effects failed on just two overlapping choices. The [experiment register](research/EXPERIMENTS.md) preserves the failed assumption and the narrower repair. The raw test processed 1.168 billion readings. The trillion-scale trial generated summaries only.
