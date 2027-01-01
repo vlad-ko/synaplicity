@@ -4,6 +4,12 @@ We want someone revisiting a decision to see what was known at the time. We owe 
 
 This log records changes in direction, including corrections. It is not a release list. The [charter](docs/charter.md) defines the current contract. The [research map](research/README.md) keeps the problems in view. The [roadmap](docs/roadmap.md) says what to test next.
 
+## 2027-01-01 · The planner passed. Should we use it?
+
+**Research update.** [#66](https://github.com/vlad-ko/synaplicity/pull/66) saved 25 ms across 80 small questions. The broader comparison tied on total time, though the planner stayed close to the fastest method more often. [The recorded run](research/2027-01-01.md#the-blind-planner-test) explains why both observations matter.
+
+**Recommendation pending review.** Pause planner tuning for Boolean questions. Keep a strong solver and small exhaustive examples as controls. Investigate which missing assumptions could overturn a conclusion and what observation could distinguish the alternatives. No engine default changed.
+
 ## 2027-01-01 · What can the engine reuse?
 
 **Decision.** Pursue an embeddable engine with a language-independent contract. Keep JavaScript as the portable reference and SQLite as the durable comparison. The implementation language, solver, planner and disk format remain open. We want applications to describe a problem once and let the engine do the reusable work of exploring alternatives.

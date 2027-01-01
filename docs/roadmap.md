@@ -14,9 +14,15 @@ The first storage measurements exposed a cost we could remove. Every new branch 
 
 ## Choosing how to answer a query
 
-Two studies asked different questions. [The first selector](https://github.com/vlad-ko/synaplicity/pull/52) failed against a solver that remembered its reasons. The [new planner](https://github.com/vlad-ko/synaplicity/blob/483fd24e546b672801274d4f4b8c62c1a03fc3a4/research/planner/PLAN.md) chooses between listing possibilities and solving after removing irrelevant work. Combining pieces remains a competing method. A [corrected baseline](../research/2027-01-01.md#4-which-performance-claims-still-hold) changed the comparison.
+Two studies asked different questions. [The first selector](https://github.com/vlad-ko/synaplicity/pull/52) failed against a solver that remembered its reasons. The [new planner](https://github.com/vlad-ko/synaplicity/blob/483fd24e546b672801274d4f4b8c62c1a03fc3a4/research/planner/PLAN.md) chooses between listing possibilities and solving after removing irrelevant work. Combining pieces served as a control. A [corrected baseline](../research/2027-01-01.md#4-which-performance-claims-still-hold) changed the comparison.
 
-The planner was frozen before the [release of the held-out cases](https://github.com/vlad-ko/synaplicity/issues/62#issuecomment-8283786616). The [protocol](https://github.com/vlad-ko/synaplicity/issues/62#issuecomment-8282992868) requires correct, complete answers and at least 72 of 80 timed questions within 1.5× of the fastest correct method. Twenty further checks exercise changes and replay. Compare total cost with the best fixed strategy as a separate decision. The release of fixtures is not a score.
+The [blind test](../research/2027-01-01.md#the-blind-planner-test) passed. The planner saved 25 ms over the best fixed method on 80 small questions. It tied the solver on total time in a broader trial. We recommend pausing work on Boolean planning while retaining the evidence about individual response times. Keep simplification, bounded listing and a strong solver available for comparison. The cutoff of 15 came after scoring and remains unvalidated.
+
+**Proposed next experiment.** When a conclusion holds in every modeled world, test a declared set of possible omissions. Can three displays share a feed? Can two readers share a convention? Keep the original evidence and observer permissions fixed. Return a counterexample in a separate branch, the assumptions it changes and a check that could distinguish the explanations. Report ties, exhausted budgets and cases where no available observation distinguishes them. A failed search rules out only the candidates actually checked.
+
+Freeze the candidate set and cost measure before scoring. Include independent sources, hidden common context and causes outside the candidate set. Measure false alarms as well as overturned errors, and verify the original answer survives replay. Compare learned suggestions against a fixed list at equal search cost.
+
+**If we reopen planning**
 
 - Freeze the selection rule before the evaluation. Reserve unseen streams with changing questions, corrections, restorations, new rules and both sparse and tangled dependencies.
 - Check current and historical answers against independent replay after reopening. Include a small exhaustive case and a workload where the selector loses.
