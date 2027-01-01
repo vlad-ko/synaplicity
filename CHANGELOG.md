@@ -4,6 +4,10 @@ We want someone revisiting a decision to see what was known at the time. We owe 
 
 This log records changes in direction, including corrections. It is not a release list. The [charter](docs/charter.md) defines the current contract. The [research map](research/README.md) keeps the problems in view. The [roadmap](docs/roadmap.md) says what to test next.
 
+## 2027-01-01 · When two corrections interact
+
+**Research.** [#67](https://github.com/vlad-ko/synaplicity/pull/67) counted billions of combinations for disjoint corrections. Adding separate effects failed on just two overlapping choices. The [experiment register](research/EXPERIMENTS.md) preserves the failed assumption and the narrower repair. The raw test processed 1.168 billion readings. The trillion-scale trial generated summaries only.
+
 ## 2027-01-01 · The planner passed. Should we use it?
 
 **Research update.** [#66](https://github.com/vlad-ko/synaplicity/pull/66) saved 25 ms across 80 small questions. The broader comparison tied on total time, though the planner stayed close to the fastest method more often. [The recorded run](research/2027-01-01.md#the-blind-planner-test) explains why both observations matter.

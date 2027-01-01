@@ -1,5 +1,7 @@
 # What changes when one thing changes?
 
+Record each research trial in the [experiment register](EXPERIMENTS.md), including failed assumptions, stopped runs and follow-ups that use a different question. Keep original measurements accessible.
+
 **Make exploring the consequences of a change as familiar as looking up a record by ID.** We want a developer to ask what still holds, what becomes possible and what remains unknown. A reviewer should be able to follow each answer back to the evidence available at the time.
 
 Imagine three screens carrying the same warning. Discovering that all three copied one message changes how much independent evidence we have. It changes nothing about the event itself. That distinction matters most while someone still has time to question a conclusion.

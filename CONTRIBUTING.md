@@ -1,5 +1,7 @@
 # Contributing to Synaplicity
 
+Record each research trial in the [experiment register](research/EXPERIMENTS.md), including failed assumptions, stopped runs and follow-ups that use a different question. Keep original measurements accessible.
+
 Make the first example easy to run and easy to change. A developer should be able to replace the data without editing the engine. [Case 01](examples/platform/case.mjs) is the first showcase. Keep suspects, alibis and other domain rules in the example.
 
 For a query change, show a familiar request, its structured equivalent when supported, and one invalid input. Distinguish a temporary assumption from a saved correction. Check the original answer after each comparison. For a speed claim, report the workload, baseline, latency distribution and storage settings. Measure the whole interaction as well as the individual call.

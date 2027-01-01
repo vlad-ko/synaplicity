@@ -1,5 +1,7 @@
 # Working on Synaplicity
 
+Record each research trial in the [experiment register](research/EXPERIMENTS.md), including failed assumptions, stopped runs and follow-ups that use a different question. Keep original measurements accessible.
+
 Read [the storage charter](docs/charter.md) and [the benchmark plan](docs/storage-benchmarks.md) before proposing changes to the engine.
 
 - Identify the storage or retrieval operation the change improves. Preserve stable historical reads, branch isolation and source references.
