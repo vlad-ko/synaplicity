@@ -103,9 +103,10 @@ function evaluate(row, previous, rules) {
     return state('needs-review');
   }
   // Every input is required. One that fails settles the answer, even if another is open.
-  if (inputs.every(s => ['supported','unknown'].includes(s.status)) &&
-      inputs.some(s => s.status === 'unknown')) return state('unknown');
-  if (via.length !== inputs.length) return state('unsupported');
+  if (via.length !== inputs.length) {
+    const failed = inputs.some(s => s.status !== 'supported' && s.status !== 'unknown');
+    return state(failed ? 'unsupported' : 'unknown');
+  }
   if (!row.rule) return state('supported',via,row.value);
   const apply = rules.get(row.rule);
   if (typeof apply !== 'function') return state('needs-review');
@@ -125,11 +126,12 @@ function difference(before, after, touched) {
   if (after.status === 'needs-review' || before.status === 'needs-review') return 'review';
   if (was && !is) return 'lost';
   if (!was) return before.status === after.status && before.value === after.value ? 'unchanged' : 'changed';
+  if (before.via.length === after.via.length && before.via.every((id,i) => id === after.via[i]))
+    return before.value === after.value ? 'unchanged' : 'changed';
   const earlier = new Set(before.via);
   const kept = after.via.filter(id => earlier.has(id)).length;
   if (kept < before.via.length) return kept < after.via.length ? 'changed' : 'fewer-routes';
-  if (kept < after.via.length) return 'more-routes';
-  return before.value === after.value ? 'unchanged' : 'changed';
+  return 'more-routes';
 }
 
 // In this append-only model, only terminal claims can acquire new links.
