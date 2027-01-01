@@ -55,6 +55,17 @@ Use the verb that describes the operation. “Set aside” preserves the record.
 
 The [FreeBSD 11.0 Handbook, section 17.2](https://docs-archive.freebsd.org/doc/11.0-RELEASE/usr/local/share/doc/freebsd/en_US.ISO8859-1/books/handbook/disks-adding.html) works through one device by name. Follow one record in the same way. See also chapter 14 of the [archived Documentation Project Primer](https://archive.freebsd.org/old-docs/en_US.ISO8859-1/books/fdp-primer/book.pdf).
 
+## Recording a research decision
+
+When a finding changes a recommendation, add a dated entry to the [decision history](CHANGELOG.md) in the same review. For a longer investigation, link a dated retrospective under [research](research/README.md). Use the date of the decision. Give the tested revision and distinguish proposed work, merged behavior and released versions.
+
+- **Decision and scope.** What changed for a developer? Who still has to decide? Mark a proposal as open until it is accepted.
+- **Evidence.** Link the frozen criteria, inputs, implementation, commands, raw results and strongest fair comparison. Identify any results seen before the test. Keep held-out inputs private until the agreed freeze.
+- **Correction.** Keep the earlier result in context. Link forward from the earlier page and back from the correction. Explain which conclusions survive. Label follow-up tuning separately.
+- **Transfer and next test.** Name a second domain, the counterexample, the next owner or open invitation and what evidence would reopen the decision.
+
+Update the charter for changes to the contract, the roadmap for priorities and the README for user-visible behavior. A routine patch does not need a retrospective.
+
 ## Before opening a draft
 
 Run each documented example from the stated revision. Compare the output with the page. Check relative links in the rendered Markdown. Cite the section of a paper that informed the design and give a case where the idea would fail. Keep domain rules in the example. Another application must be able to omit it.

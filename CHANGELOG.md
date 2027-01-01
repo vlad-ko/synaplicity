@@ -1,0 +1,35 @@
+# Synaplicity decision history
+
+We want someone revisiting a decision to see what was known at the time. We owe our own decisions the same treatment.
+
+This log records changes in direction, including corrections. It is not a release list. The [charter](docs/charter.md) defines the current contract. The [research map](research/README.md) keeps the problems in view. The [roadmap](docs/roadmap.md) says what to test next.
+
+## 2027-01-01 · What can the engine reuse?
+
+**Decision.** Pursue an embeddable engine with a language-independent contract. Keep JavaScript as the portable reference and SQLite as the durable comparison. The implementation language, solver, planner and disk format remain open. We want applications to describe a problem once and let the engine do the reusable work of exploring alternatives.
+
+**Correction.** A stronger solver reversed a headline speed comparison on all six rerun streams. Stop using the old 8–45× advantage to justify an execution strategy. The [retrospective](research/2027-01-01.md) records both comparisons, their limits and what remains promising for counts and costs.
+
+**Research.** Two studies found relationships between sources that shared errors. Both could be fooled by missing context. Explore those links separately from established evidence. The promotion policy is still open. The planner and the learned-link studies are separate experiments.
+
+[Full retrospective and open decisions](research/2027-01-01.md) · [Mathematical foundations](https://github.com/vlad-ko/synaplicity/issues/62)
+
+## 2026-12-31 · What did the reviewer know?
+
+**Decision.** Preserve the exact revision at the decision boundary. Three of six modeled decisions accidentally included their own outcomes when we used timestamps alone. The corrected replay changed those judgments from established to possible. Public incident reconstructions can stay under research with sources, assumptions and estimated disclosure times labeled. Routine examples remain fictional.
+
+**Open source.** The repository carries [Apache-2.0](LICENSE), the project [NOTICE](NOTICE), [third-party notices](THIRD_PARTY_NOTICES.md) and [citation metadata](CITATION.cff). Preserve attribution when sharing code and cite the tested revision when publishing results.
+
+**Engineering.** Prioritize incremental evaluation and separate it from storage, retrieval and output costs. The deep-fork test exposed expensive ancestry walks. A different SQLite layout handled that workload. A custom file format remains a question to test when a concrete workload warrants it.
+
+[Replay correction](research/possibility/FINDINGS.md) · [Historical handoff](research/HANDOFF.md) · [Maintainer decisions](https://github.com/vlad-ko/synaplicity/pull/51)
+
+## 2026-12-26 to 2026-12-30 · From dialogue to a store
+
+Two people can read “Okay” differently. A later disclosure can change a reading without changing the original words. We separated the visual experiment from the store so another application could preserve its own observations, interpretations and alternative histories. The station clock gave developers a small case they could inspect.
+
+[Unspoken Geometry journal](https://github.com/vlad-ko/unspoken-geometry/blob/main/docs/journal.md) · [Competing readings](docs/readings.md) · [First architecture review](docs/independent-review.md)
+
+## Adding an entry
+
+Use the [retrospective checklist](CONTRIBUTING.md#recording-a-research-decision). Add an entry when a result changes a recommendation, a decision changes scope or a correction changes how a reader should interpret earlier work. Keep the original evidence and link the correction in both directions.

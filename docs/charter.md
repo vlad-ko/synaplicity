@@ -8,6 +8,19 @@ Synaplicity is a versioned storage and retrieval engine for applications that ex
 
 This page governs the product scope. The [benchmark plan](storage-benchmarks.md) defines the evidence for architecture decisions. Older proposals and demonstrations remain useful history. To change direction, update this page and record the new workload, evidence and trade-off in the same review.
 
+## Architectural commitments
+
+The target is an embeddable engine with a language-independent contract. Today JavaScript is the portable reference. A client should be able to supply observations, constraints, permitted views and a versioned model without rebuilding the machinery for comparing alternatives. The engine must expose where its answer depends on that model.
+
+| Preserve across implementations | Leave open to evidence |
+|---|---|
+| Reproducible history, isolated forks, source identity and explicit corrections | File format, storage adapter, indexes and recovery strategy |
+| The same question under the same model and visibility must retain its meaning | Runtime, language bindings, solver and choice of execution plan |
+| Changes to evidence, interventions and changes to an observer’s knowledge must be distinguishable | Query syntax, how models are compiled and when to ask an external simulator |
+| A hypothesis can be explored without rewriting the evidence | Link discovery, decay, caching and the proposed [review process](../research/2027-01-01.md#5-what-should-adapt) |
+
+These are design commitments. The [implementation table](#semantics-and-implementation-status) describes the smaller working surface. The [decision history](../CHANGELOG.md) records changes of direction. Changing a benchmark winner alone does not change the contract.
+
 ## Research thesis
 
 We are investigating whether a store organized around evolving relationships can answer questions across alternative histories cheaply enough for everyday applications. We call the broader ambition **digital neuroplasticity**. Applications can revise the relationships they record. The engine can experiment with how it stores and retrieves them. An optimization must preserve the answers for a given revision, view and set of rules.
@@ -38,7 +51,7 @@ The caller need not enumerate futures or declare a fixed number of branches. Any
 
 ## Implementation direction
 
-The engine defines how a revision behaves across storage drivers. The prototype API can still change. Keep persistence interchangeable and maintain a portable implementation for browser clients. Prioritize native execution in memory. When evidence changes, reuse work that remains valid and preserve the ability to read earlier revisions. Keep SQLite as the durable reference. Continue physical storage research as a separate line of inquiry, especially where profiling isolates persistent reads, writes or recovery as a bottleneck. The [next experiment](roadmap.md#choosing-how-to-answer-a-query) tests when a choice of execution methods earns its cost. Require equivalent semantics, realistic workloads and recovery evidence before changing defaults. The [native research report](native.md) describes what a replacement would have to demonstrate.
+The engine defines how a revision behaves across storage drivers. The prototype API can still change. Keep persistence interchangeable and maintain a portable implementation for browser clients. Investigate incremental execution in memory. Compare native and portable implementations on the same task before choosing a runtime. When evidence changes, reuse work that remains valid and preserve the ability to read earlier revisions. Keep SQLite as the durable reference. Continue physical storage research as a separate line of inquiry, especially where profiling isolates persistent reads, writes or recovery as a bottleneck. The [next experiment](roadmap.md#choosing-how-to-answer-a-query) tests when a choice of execution methods earns its cost. Require equivalent semantics, realistic workloads and recovery evidence before changing defaults. The [native research report](native.md) describes what a replacement would have to demonstrate.
 
 ## Responsibilities
 
@@ -49,7 +62,7 @@ The engine defines how a revision behaves across storage drivers. The prototype 
 | Application and intelligence | Decide what to record, derive relationships, propose assumptions, judge credibility and interpret significance. The host authenticates the caller and supplies access policy. |
 | Unspoken Geometry | Let people explore, inspect and reproduce a result. A visual experiment supplies a workload. Its rendering speed cannot establish storage performance. |
 
-An optional evaluator may apply supplied rules. Automatic discovery, general mathematical optimization and simulation are separate workloads. Treat a slow application as a reason to trace the request before changing storage.
+An optional evaluator may apply supplied rules. We are testing whether the engine can share the work of exploring alternatives, calculating uncertainty and challenging a conclusion across domains. Measure discovery, optimization and simulation separately from persistence. Keep expertise about the domain in the model. A solver timeout, missing rule, contradictory inputs and several live possibilities need different explanations.
 
 ## Semantics and implementation status
 

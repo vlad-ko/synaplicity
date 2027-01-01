@@ -20,6 +20,8 @@ We call this research **digital neuroplasticity**. We think a store designed aro
 
 The prototype preserves revisions and follows links the application supplies. It cannot uncover an origin nobody recorded. People and the applications they build decide which evidence to trust and when to act.
 
+We’re working toward an embeddable engine that developers can use from different languages. The current prototype runs in JavaScript. The [decision history](CHANGELOG.md) explains why we kept the storage layer interchangeable and which performance claims changed under stronger tests.
+
 The [research map](research/README.md) connects a public warning, a slow service, a conversation and a two-centimeter shift in a grappler’s position. Each tests a different part of the same ambition.
 
 ## Put the clock to the test
@@ -90,6 +92,7 @@ Start with [invented records and a reproducible example](CONTRIBUTING.md).
 | Build a first example | [One case, three versions](docs/walkthrough.md) |
 | Integrate a reader or save data | [Host contract](docs/host.md) · [History and SQLite](docs/history.md) · [Query reference](docs/queries.md) |
 | Understand the architecture | [Storage charter](docs/charter.md) · [Roadmap](docs/roadmap.md) |
+| Catch up on the research | [Decision history](CHANGELOG.md) · [January retrospective](research/2027-01-01.md) |
 | Evaluate performance | [Benchmark guide](docs/storage-benchmarks.md) · [Native experiments](docs/native.md) |
 | Review or contribute | [Independent review brief](docs/independent-review.md) · [Contributing](CONTRIBUTING.md) |
 

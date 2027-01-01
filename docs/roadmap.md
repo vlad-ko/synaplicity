@@ -14,9 +14,9 @@ The first storage measurements exposed a cost we could remove. Every new branch 
 
 ## Choosing how to answer a query
 
-The next experiment starts with a correction to a report. A summary may answer a familiar question cheaply. A new question can depend on information the summary discarded. Rebuilding it could cost more than giving the whole task to an incremental solver.
+Two studies asked different questions. [The first selector](https://github.com/vlad-ko/synaplicity/pull/52) failed against a solver that remembered its reasons. The [new planner](https://github.com/vlad-ko/synaplicity/blob/483fd24e546b672801274d4f4b8c62c1a03fc3a4/research/planner/PLAN.md) chooses between listing possibilities and solving after removing irrelevant work. Combining pieces remains a competing method. A [corrected baseline](../research/2027-01-01.md#4-which-performance-claims-still-hold) changed the comparison.
 
-Test a selector against always using the solver for verdicts. Use a shared tree for counts where appropriate. Compare counts, minimal explanations and historical reads separately against methods that return the same result. A timeout must remain visible, even when a fallback succeeds.
+The planner was frozen before the [release of the held-out cases](https://github.com/vlad-ko/synaplicity/issues/62#issuecomment-8283786616). The [protocol](https://github.com/vlad-ko/synaplicity/issues/62#issuecomment-8282992868) requires correct, complete answers and at least 72 of 80 timed questions within 1.5× of the fastest correct method. Twenty further checks exercise changes and replay. Compare total cost with the best fixed strategy as a separate decision. The release of fixtures is not a score.
 
 - Freeze the selection rule before the evaluation. Reserve unseen streams with changing questions, corrections, restorations, new rules and both sparse and tangled dependencies.
 - Check current and historical answers against independent replay after reopening. Include a small exhaustive case and a workload where the selector loses.
@@ -24,6 +24,12 @@ Test a selector against always using the solver for verdicts. Use a shared tree 
 - Keep the simpler default if switching fails to improve complete workloads within the same resource budget. Record which workloads justify another trial.
 
 [Compare the research and counterexamples](https://github.com/vlad-ko/synaplicity/issues/46). A faster in-memory path leaves the physical storage question open.
+
+## Which relationship deserves investigation?
+
+Keep the [established answer and proposed link](../research/2027-01-01.md#5-what-should-adapt) side by side. Test whether matching observations within comparable conditions can retain sensitivity when inspected repeatedly. Use fresh cases with weak links, changing partners, delayed outcomes and common causes hidden from the learner. Report false alarms, missed links and time to detection. Verify the original revision, a sibling and a reopened history after each proposed change.
+
+Then ask which additional observation would distinguish the alternatives. Compare warning provenance with two readers who picked the same line. If no permitted observation separates the explanations, preserve that uncertainty. The policy for promoting a link remains open.
 
 ## What would justify the next investment?
 

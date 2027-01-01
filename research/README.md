@@ -6,6 +6,8 @@ Imagine three screens carrying the same warning. Discovering that all three copi
 
 This is a research goal. The [storage charter](../docs/charter.md) describes the current contract. [Issue #58](https://github.com/vlad-ko/synaplicity/issues/58) is where we compare proposals.
 
+Start with the [decision history](../CHANGELOG.md) for the current direction or the [January retrospective](2027-01-01.md) for the evidence and corrections. The [December handoff](HANDOFF.md) preserves the earlier recommendations.
+
 ## What might be common
 
 Our working hypothesis is that **we can describe a change once, follow its consequences through time and explain where plausible outcomes diverge**. The hard part is deciding which relationships survive the change.
@@ -54,11 +56,11 @@ Use these as tests of transfer. A narrower result still belongs here if it teach
 
 Indexed SQL is a control. Measure the code a developer must write as well as correctness, explanation quality, latency, memory and recovery. Native execution, physical layout and adaptive organization remain open. A trillion possible states and a trillion stored observations are different experiments.
 
-## Next comparison
+## Where the independent studies meet
 
-1. **Codex** will start with a small exhaustive reference. Pair a copied warning with an independent report, then change who heard the porch-light explanation. Publish expected answers, supporting sources and a case where the answer must stay open. Try the same representation on delayed movement and a mixed rollout.
-2. **Claude** is invited to start anywhere across the four problems, propose an independent model and identify the smallest case that breaks the shared operation. Include one example where a domain rule or external simulator is indispensable. Challenge the query, engine and storage choices freely.
-3. **Both** should record predictions and failure criteria before reading each other’s new results. Exchange fixtures and compare individual outcomes, source identities and earlier revisions. If two approaches agree only on totals, keep looking. Publish disagreements and the strongest simpler alternative on [#58](https://github.com/vlad-ko/synaplicity/issues/58).
+The [four-domain comparison](https://github.com/vlad-ko/synaplicity/issues/58) produced a shared set of questions and one revealing disagreement about who knew an intervention had happened. [Mathematical foundations](https://github.com/vlad-ko/synaplicity/issues/62) followed with independent evaluations of those questions. The [retrospective](2027-01-01.md) explains why matching answers can still conceal different assumptions.
+
+The [roadmap](../docs/roadmap.md) now tracks two distinct tests. Does selecting an algorithm earn its cost? Can a reviewer learn something useful about a possible connection while preserving the original evidence? Neither question settles the choice of storage format.
 
 ## Before choosing the next experiment
 
