@@ -1,0 +1,13 @@
+# D2 · Is replay easier to reuse?
+
+Follow-up to D1, after a four-route smoke test. Freeze this runner before deriving three seeds from the first three consecutive eight-digit hexadecimal chunks of the freeze commit SHA. Convert each to an unsigned decimal integer. Run Node 24 with a 120 second limit per seed. Preserve first failures. The exact histories are unseen at freeze time. The generator and contract are public. One coding agent wrote all paths. This is an implementation comparison, with no independent human productivity measurement.
+
+Compare a custom JS scan, indexed SQL and the current Synaplicity history and claims API. Expect direct JS to win on small inputs and the shared engine to reduce handwritten revision logic. Score a win on speed only if the median end-to-end batch beats both alternatives at every size. Record nonblank method lines separately as a limited integration measure. No adoption decision from line count.
+
+Each case has a claim with 8, 128 or 1,024 primary routes, a separate source, a hypothetical route and a late withdrawal followed by a reversal. Checkout uses direct inputs. Dialogue adds intermediate links. A private source can be hidden. Seven revision/cutoff pairs × two views × five omissions produce 70 reads, including replay. Use identical generated data in a line file and a SQLite file. Require exact sorted supporting route IDs on every read, including no hidden routes and no contamination from a sibling or later disclosure. Compare to the generator's flat leaf sets. A mismatch or timeout blocks a pass.
+
+Rotate method order across three rounds. Measure milliseconds for reopening, decoding and checking IDs, constructing each representation, and answering all 70 questions. Charge all three to total. Exclude initial fixture writes, disposal, validation of results and logging. Report raw times. No result cache. Both sources provide the same JSON batches. This tests two transport paths, not arbitrary schemas or distributed recovery.
+
+Test a missing suffix against a separately retained ordered ID list. Require rejection before evaluation. For a negative control explicitly substitute the stale main pin. Expect the backup route to appear incorrectly on each method. The four-route smoke test exposed this risk. A positive control uses the requested revision. This test does not authenticate the manifest or cover payload corruption.
+
+The SQL implementation assumes globally unique IDs, one level of reversal and only source-level hiding. All methods use invented, valid records. The study excludes concurrent writers, mutable authorization policy and model inference. No remote model service participates.
