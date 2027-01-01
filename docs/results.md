@@ -66,3 +66,11 @@ If a bound already settles the decision, a consumer can use it locally. Otherwis
 Return a concise conclusion if evidence settles the question. If more computation could help, supply a continuation. If a new observation is needed, offer a small set of paths with their dimension, what each outcome would settle, estimated cost and an authorized reference. Let callers request more detail. Preserve search limits so a client can distinguish exhausted options from an exhausted budget.
 
 The [depth experiment](https://github.com/vlad-ko/synaplicity/tree/e6cf25fcfa98f168a56da973fd7fcabf9e5079cb/research/paths) found two useful paths to a delivery question. A device receipt would settle it either way. An easier check of server acceptance could rule it out. The first ranking wasted the second slot on a redundant pair. Keep jointly useful checks when neither alone can settle the question. The ranking and schema remain experimental.
+
+## A suggestion changes with the budget
+
+In [Which Friday?](https://github.com/vlad-ko/unspoken-geometry/pull/44), ask whether two saved dates match. With one check, search for the later date in either calendar. A negative result settles the question in one of four equally weighted pairs. With two checks, read the entries separately. Together they settle every pair.
+
+For a compact result, give the first permitted check, its cost, the remaining budget and the coverage of the whole plan under stated weights. Link to the alternative branches and the evidence revision. After a check, recompute from the surviving possibilities. The coverage fraction measures how often the plan settles the question. It says nothing about which answer will win.
+
+A caller can run out of checks while a decisive observation remains available. Keep this separate from an indeterminate question. [R8](https://github.com/vlad-ko/synaplicity/tree/67f09cbbba2f9ac1cd989a3df6036b5fbf87a349/research/next-check) assumes truthful accessible observations and small explicit worlds.

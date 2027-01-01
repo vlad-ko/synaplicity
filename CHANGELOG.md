@@ -4,6 +4,12 @@ We want someone revisiting a decision to see what was known at the time. We owe 
 
 This log records changes in direction, including corrections. It is not a release list. The [charter](docs/charter.md) defines the current contract. The [research map](research/README.md) keeps the problems in view. The [roadmap](docs/roadmap.md) says what to test next.
 
+## 2027-01-01 · Ask how many checks the caller can afford
+
+Keep budget-aware suggestions experimental. In [Which Friday?](https://github.com/vlad-ko/unspoken-geometry/pull/44), the best first question changes with the budget. A single calendar entry settles nothing, yet two entries always settle the dates. A fixed pair works as well as an adaptive policy there.
+
+In [R8](https://github.com/vlad-ko/synaplicity/tree/67f09cbbba2f9ac1cd989a3df6036b5fbf87a349/research/next-check), letting the second check depend on earlier answers gained 13.77 percentage points over the best fixed subset on small synthetic tables. The gain justifies further testing. It does not establish an enterprise latency target or a probability about real people. Keep the reasoning separate from the presentation.
+
 ## 2027-01-01 · Let the caller choose how far to explore
 
 **Decision.** Support progressive results and scoped references. Distinguish a settled answer, more search and a suggestion to collect new evidence. [The prototype](https://github.com/vlad-ko/synaplicity/tree/e6cf25fcfa98f168a56da973fd7fcabf9e5079cb/research/paths) tests depth and preserves a ranking failure. The public interface remains open.
