@@ -24,9 +24,10 @@ function graph(snapshot, asOf, allow) {
     if (refs.some(ref => !rows.has(ref)) ||
         data.requires?.some(ref => !rows.has(ref))) continue;
     check(refs.every(ref => rows.get(ref).kind !== 'claim'));
-    const {text, by, rule = null, value = null, supports, about} = data;
+    const {text, by, rule = null, value = null, supports, about, inputs} = data;
     check(typeof text === 'string' && typeof by === 'string');
     check(rule === null || (kind === 'derived' && typeof rule === 'string'));
+    check(inputs === undefined || (inputs === 'surviving' && rule !== null));
     check(value === null || ['string','boolean'].includes(typeof value) || Number.isFinite(value));
     check(['source','assumption','derived','claim','reading'].includes(kind));
     check(['derived','reading'].includes(kind) ? refs.length > 0 : refs.length === 0);
@@ -36,6 +37,7 @@ function graph(snapshot, asOf, allow) {
       check(rows.get(target).kind === 'claim' && kind !== 'claim' && !(supports && about));
     }
     const row = {id,kind,known,occurred,text,by,refs:[...refs],rule,value,context:[]};
+    if (inputs) row.inputs = inputs;
     rows.set(id,row);
     if (target) rows.get(target)[supports ? 'refs' : 'context'].push(id);
     if (kind === 'claim') claims.push(row);
@@ -63,22 +65,50 @@ function reach(start, links) {
 }
 
 const state = (status, via = [], value = null) => ({status,via,value});
+const scalar = value => ['string','boolean'].includes(typeof value) || Number.isFinite(value);
+
+// A host registers this kind of rule as {inputs:'surviving', apply}. A plain
+// function keeps its original meaning, so neither kind can stand in for the other.
+function surviving(row, inputs, rules) {
+  const rule = rules.get(row.rule);
+  const via = row.refs.filter((id,i) => inputs[i].status === 'supported');
+  const inactive = row.refs.filter((id,i) => inputs[i].status !== 'supported');
+  const answer = (status, value = null) => ({...state(status,via,value),inactive});
+  if (rule?.inputs !== 'surviving') return answer('needs-review');
+  // An open input could still change the answer. Only a rule that says it
+  // can judge open inputs gets to see them.
+  if (rule.open !== 'judge') {
+    for (const open of ['needs-review','unknown'])
+      if (inputs.some(s => s.status === open)) return answer(open);
+  }
+  const result = rule.apply(Object.freeze(row.refs.map((id,i) => Object.freeze(
+    {id,status:inputs[i].status,value:inputs[i].value}))));
+  check(['supported','false','unsupported','unknown'].includes(result?.status));
+  const {status, value = null} = result;
+  check(value === null || scalar(value));
+  return answer(status,value);
+}
 
 function evaluate(row, previous, rules) {
   const inputs = row.refs.map(id => previous.get(id));
+  if (row.inputs) return surviving(row,inputs,rules);
   const via = row.refs.filter((id,i) => inputs[i].status === 'supported');
   if (row.kind === 'claim') {
     if (via.length) return state('supported',via);
     if (inputs.some(s => s.status === 'needs-review')) return state('needs-review');
+    if (inputs.some(s => s.status === 'unknown')) return state('unknown');
     return state(inputs.length ? 'unsupported' : 'unresolved');
   }
   if (row.kind === 'reading' || inputs.some(s => s.status === 'needs-review')) {
     return state('needs-review');
   }
+  // Every input is required. One that fails settles the answer, even if another is open.
+  if (inputs.every(s => ['supported','unknown'].includes(s.status)) &&
+      inputs.some(s => s.status === 'unknown')) return state('unknown');
   if (via.length !== inputs.length) return state('unsupported');
   if (!row.rule) return state('supported',via,row.value);
   const apply = rules.get(row.rule);
-  if (!apply) return state('needs-review');
+  if (typeof apply !== 'function') return state('needs-review');
   const value = apply(inputs.map(s => s.value));
   if (value === null) return state('unsupported');
   check(['string','boolean'].includes(typeof value) || Number.isFinite(value));
@@ -88,12 +118,18 @@ function evaluate(row, previous, rules) {
 function difference(before, after, touched) {
   if (after.status === 'withheld') return 'withheld';
   if (!touched) return 'unchanged';
+  const was = before.status === 'supported', is = after.status === 'supported';
+  if (!was && is) return 'gained';
   // Removing a pending interpretation can leave a claim with no support.
   // Neither side had an active route, but the question still changed.
   if (after.status === 'needs-review' || before.status === 'needs-review') return 'review';
-  if (before.status === 'supported' && after.status === 'unsupported') return 'lost';
-  if (before.via.length !== after.via.length) return 'fewer-routes';
-  return 'unchanged';
+  if (was && !is) return 'lost';
+  if (!was) return before.status === after.status && before.value === after.value ? 'unchanged' : 'changed';
+  const earlier = new Set(before.via);
+  const kept = after.via.filter(id => earlier.has(id)).length;
+  if (kept < before.via.length) return kept < after.via.length ? 'changed' : 'fewer-routes';
+  if (kept < after.via.length) return 'more-routes';
+  return before.value === after.value ? 'unchanged' : 'changed';
 }
 
 // In this append-only model, only terminal claims can acquire new links.
@@ -283,6 +319,7 @@ export function prepareClaims(view, asOf) {
   for (const row of ordered) {
     const result = evaluate(row, base, rules);
     Object.freeze(result.via);
+    if (result.inactive) Object.freeze(result.inactive);
     base.set(row.id, Object.freeze(result));
     if (row.kind === 'claim') claims.push(row);
   }

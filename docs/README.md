@@ -18,6 +18,7 @@ For a second example of conflicting evidence, try [the witness and the camera](w
 |---|---|
 | Decide what a caller may see and supply your own records | [Host contract](host.md) |
 | Ask questions from a terminal or application | [SQL-like statements and structured requests](queries.md) |
+| Find conclusions that appear when evidence is set aside | [Surviving evidence](surviving.md) |
 | Repeat comparisons without reconstructing the same view | [Prepared comparisons](prepared.md) |
 | Find the fewest additional sources needed to reopen a claim | [Minimum search](minimum.md) |
 | Save a branch, record a withdrawal and reopen the file | [History and SQLite](history.md) |

@@ -22,7 +22,7 @@ function validateRows(records, earliest, existing) {
       'Disclosures must be in order');
     earliest = known;
     check(occurred == null || Number.isSafeInteger(occurred));
-    fields(data,['by','text','rule','value','requires','supports','about','retracts']);
+    fields(data,['by','text','rule','inputs','value','requires','supports','about','retracts']);
     check(typeof id === 'string' && /^[a-z][a-z0-9-]{0,39}$/.test(id) && !kindOf(id),
       'Invalid or duplicate record ID');
     check(['source','assumption','derived','reading','claim'].includes(kind));
@@ -30,6 +30,7 @@ function validateRows(records, earliest, existing) {
     if ('value' in data) check(data.value === null || Number.isFinite(data.value) ||
       ['boolean','string'].includes(typeof data.value));
     if (data.rule != null) check(kind === 'derived' && typeof data.rule === 'string' && data.rule);
+    if ('inputs' in data) check(data.inputs === 'surviving' && data.rule, 'Surviving inputs need a rule');
     if ('requires' in data) check(Array.isArray(data.requires) && Array.from(data.requires).every(kindOf),
       'Missing disclosure requirement');
     check(Array.isArray(refs) && new Set(refs).size === refs.length &&
