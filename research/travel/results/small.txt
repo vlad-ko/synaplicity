@@ -1,0 +1,4 @@
+first differences: 8292781811 5 2 7 got open want must
+first differences: 8292781811 5 2 7 got open want must
+each gap independent {"questions": 60000, "wrong": 469, "wrong_and_certain": 48, "answers": {"open": 47037, "ruled out": 3865, "must": 5681, "conflict": 3417}, "gap_entries": 89197, "gap_wrong": 6347, "gaps_it_should_have_named": 0, "gaps": {"settles 1 of 2 outcomes": 20373, "settles 2 of 2 outcomes": 13275, "settles 0 of 2 outcomes": 55549}}
+shared parts respected {"questions": 60000, "wrong": 0, "wrong_and_certain": 0, "answers": {"open": 47037, "ruled out": 3865, "must": 5681, "conflict": 3417}, "gap_entries": 89197, "gap_wrong": 0, "gaps_it_should_have_named": 0, "gaps": {"settles 1 of 2 outcomes": 20373, "settles 2 of 2 outcomes": 13275, "settles 0 of 2 outcomes": 55549}}
