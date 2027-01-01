@@ -1,0 +1,33 @@
+domain condition bet | planted links found, runs with any other link, other links
+0 stable direct, ignoring conditions | 200/200  100 1298
+0 stable neighbours, ignoring conditions | 200/200  100 1741
+0 stable neighbours, same condition only | 199/200  0 0
+0 stable neighbours within a condition, added later | 200/200  0 0
+0 null direct, ignoring conditions | -  100 1340
+0 null neighbours, ignoring conditions | -  100 1893
+0 null neighbours, same condition only | -  0 0
+0 null neighbours within a condition, added later | -  0 0
+0 hidden direct, ignoring conditions | -  100 893
+0 hidden neighbours, ignoring conditions | -  100 1281
+0 hidden neighbours, same condition only | -  100 601
+0 hidden neighbours within a condition, added later | -  100 602
+0 shift direct, ignoring conditions | 200/200 then new partners 200/200 91 368
+0 shift neighbours, ignoring conditions | 200/200 then new partners 200/200 99 1182
+0 shift neighbours, same condition only | 125/200 then new partners 126/200 0 0
+0 shift neighbours within a condition, added later | 196/200 then new partners 199/200 2 2
+1 stable direct, ignoring conditions | 200/200  100 2599
+1 stable neighbours, ignoring conditions | 200/200  100 2596
+1 stable neighbours, same condition only | 63/200  0 0
+1 stable neighbours within a condition, added later | 173/200  2 2
+1 null direct, ignoring conditions | -  100 2799
+1 null neighbours, ignoring conditions | -  100 2797
+1 null neighbours, same condition only | -  0 0
+1 null neighbours within a condition, added later | -  1 1
+1 hidden direct, ignoring conditions | -  100 2605
+1 hidden neighbours, ignoring conditions | -  100 2653
+1 hidden neighbours, same condition only | -  98 505
+1 hidden neighbours within a condition, added later | -  100 600
+1 shift direct, ignoring conditions | 200/200 then new partners 200/200 100 4533
+1 shift neighbours, ignoring conditions | 200/200 then new partners 200/200 100 4632
+1 shift neighbours, same condition only | 13/200 then new partners 19/200 0 0
+1 shift neighbours within a condition, added later | 71/200 then new partners 74/200 1 1

@@ -64,3 +64,27 @@ What I have not found elsewhere is the two-layer answer. I searched briefly, so 
 - Links join two sources and are grouped afterwards. Patterns that only appear among three at once are missed.
 - Neighbours needs both sources to fail within two episodes, so very reliable sources teach it slowly.
 - Tested as a general mechanism. I have not tested it separately in each of the four domains.
+
+## Compared with Codex's independent study
+
+Added after both were published. Codex's [study](https://github.com/vlad-ko/synaplicity/tree/2446656/research/dependence) was designed separately, and I read it after pushing mine.
+
+**We agree on the substance.** Sources can fail together because conditions were hard. Recorded conditions must be taken into account. An unrecorded one defeats both methods. Identical records can come from different causes. A learned link stays a hypothesis.
+
+**Codex's test finds more.** I ran my frozen method on Codex's cases, 100 runs each:
+
+| | Planted links found | Runs with a false link when nothing was linked |
+|---|---:|---:|
+| Warning, Codex | 200 of 200 | 0 |
+| Warning, mine, same condition only | 199 of 200 | 0 |
+| Conversation, Codex | **190 of 200** | 0 |
+| Conversation, mine, same condition only | **63 of 200** | 0 |
+| Either domain, mine, ignoring conditions | 200 of 200 | **100 of 100** |
+
+Mine throws away pairs of episodes that fall under different conditions. Pairing within a condition raises 63 to 173, but I added that after seeing the result.
+
+**Mine can be read at any time.** Codex's test is designed to be read once per block, and mine after every episode. Mine also copes with error rates that drift. Codex's finds weaker links.
+
+**Best next version:** Codex's comparison within conditions, in a form that stays honest at any time. Codex also asks for a check I lack: what should we look at next to tell the explanations apart?
+
+[Full output](results/codex-cases.txt) · `python3 compare.py <folder with Codex's study.py>`
