@@ -54,3 +54,9 @@ For probabilities a and b, both cannot exceed either marginal. The union cannot 
 Run [the example](../examples/joint.mjs) with `node examples/joint.mjs` on Node 24. It assigns 100 units of mass across both, A only, B only and neither. All 176,851 assignments produced the predicted extrema across 10,201 marginal pairs. Multiplication disagreed in 176,130 assignments. That is a property of this artificial grid, not an estimate of how often production systems get it wrong.
 
 This tests the mathematics only. The [finite follow-up](https://github.com/vlad-ko/synaplicity/tree/ee81732ae65a4a441951ee33e92fcec79da929d1/research/composition) checked 7,680 compositions against direct evaluation and rejected nine incompatible contexts. For open questions, a pending observation may resolve the answer for **all**, **some** or **none** of its possible outcomes. Qualify this distinction by model, time and permitted view. A consumer must never infer that hidden evidence exists from an omission code. These are experimental semantics.
+
+## What if a third service joins?
+
+Even knowing all pairwise overlaps may leave the joint answer open. In [the three-input trial](https://github.com/vlad-ko/synaplicity/tree/5781311ea786353585504782b80b83e3fe16dd24/research/relay), each service had a 50% chance of availability and each pair had 25%. All three together could have 0% or 25%. An action requiring 12.5% would depend on which joint model applies.
+
+If a bound already settles the decision, a consumer can use it locally. Otherwise a retained reference can let a trusted resolver evaluate the original expressions together. Recheck current access to every dependency before returning the result. A missing reference says the computation is unavailable. It says nothing about the truth of the claim. Disclose only what a consumer may keep, because revocation cannot recall past answers. These are design recommendations from a local prototype.
