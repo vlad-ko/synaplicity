@@ -4,6 +4,10 @@ We want someone revisiting a decision to see what was known at the time. We owe 
 
 This log records changes in direction, including corrections. It is not a release list. The [charter](docs/charter.md) defines the current contract. The [research map](research/README.md) keeps the problems in view. The [roadmap](docs/roadmap.md) says what to test next.
 
+## 2027-01-01 · A correct answer to the wrong revision
+
+**Research.** [#69](https://github.com/vlad-ko/synaplicity/pull/69) found that a small application beat both general implementations on the tested histories. Reusing prepared comparisons reduced the engine's cost. All three paths could silently return stale support if the host lost the content of a withdrawal. Record IDs alone cannot establish that a revision survived intact. Test coverage and content separately at the adapter boundary. No engine default changed.
+
 ## 2027-01-01 · Keep the event store interchangeable
 
 **Decision.** [Event store independence](docs/charter.md#event-store-independence) applies to the upstream evidence source as well as the choice of history driver. Preserving a past answer may require retaining evidence outside the upstream store. That has a storage and access-control cost.

@@ -35,6 +35,10 @@ The direct function receives hand-prepared snapshots as a correctness check. Syn
 
 Both approaches agree. This example establishes replay for these two histories. It does not measure development time, compare language models or demonstrate arbitrary external stores. If an existing application already provides these semantics reliably, integrating another engine may add little.
 
+## What happened when we gave the application the whole history?
+
+In a [three-way pilot](https://github.com/vlad-ko/synaplicity/tree/f0ca5706a1a4b2bd6221677d3db3b1f1877ec95a/research/portable), the direct JavaScript application reconstructed the history itself and won all six timing comparisons. Synaplicity delegated more of the revision logic to the library. All three approaches agreed on the supplied evidence, including when we deliberately removed a correction and left its ID intact. A host needs a way to check that it retrieved the intended contents. The pilot used one author, so the question of development effort remains open.
+
 ## How to test whether the dependency pays for itself
 
 Give two teams the same AI tools, fixtures and time budget. One can use its preferred database and libraries. The other can also use Synaplicity. Freeze both implementations before revealing a new correction, an older query, a restricted reader and a second data source. Require exact supporting IDs and no unauthorized disclosures. Count the changes each team makes to application code, time to pass the new cases, operational cost and failures after reopening. Publish both solutions. If the direct approach is as reliable and easier to maintain, recommend it for that workload.
