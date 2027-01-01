@@ -2,7 +2,7 @@
 
 A harbour warning, a slow service, a porch light and a hip that moves two centimetres. Is there one piece of mathematics under all of them, and is it cheap enough to build on?
 
-- [What I found](FINDINGS.md)
+- [What I found](FINDINGS.md), and a [correction](CORRECTION.md) to its speed comparison
 - [Hypotheses](PLAN.md), committed before any code
 
 ```
