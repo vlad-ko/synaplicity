@@ -101,6 +101,15 @@ Two of these produce a confident wrong answer with a valid proof. A proof shows 
 
 **Choosing is the hardest break.** With four verbs you can try every plan. Three signals already mean 256 plans, and five mean more than four billion. Three of the four domains eventually need this: when to warn, when to roll back, which grip to take.
 
+## What already existed
+
+I looked for prior work after recording the results. The pieces are not new.
+
+- Logicians have already joined cause, knowledge and observation in one language. [Thinking About Causation](https://arxiv.org/abs/2010.16217) and [Observing Interventions](https://arxiv.org/abs/2111.12978) cover ground very close to Keep, Change and See.
+- Program-testing tools already reuse earlier solutions and earlier proofs of impossibility. KLEE's counterexample cache is the best-known example, and [Cache-a-lot](https://arxiv.org/abs/2504.07642) is a recent one. Memory addressed by reasons is the same family of idea, applied to alternatives of a changing world.
+
+I have not compared against either. What may be new is offering them together as an ordinary data operation. That is a claim about usefulness, so developers have to settle it.
+
 ## What database habits hold back
 
 - **A row is settled.** Here the unit is a set of possibilities, and a fact is the special case where one is left.
