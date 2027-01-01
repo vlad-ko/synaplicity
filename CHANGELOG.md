@@ -4,6 +4,10 @@ We want someone revisiting a decision to see what was known at the time. We owe 
 
 This log records changes in direction, including corrections. It is not a release list. The [charter](docs/charter.md) defines the current contract. The [research map](research/README.md) keeps the problems in view. The [roadmap](docs/roadmap.md) says what to test next.
 
+## 2027-01-01 · Carry uncertainty into the next query
+
+**Decision.** Treat uncertainty as a [first-class result](docs/results.md). Preserve method, scope, limits and dependencies through composition. Two 90% inputs can imply a joint probability anywhere from 80% to 90%. The decision covers the semantics. No wire format or new engine API has shipped.
+
 ## 2027-01-01 · What silence can establish
 
 **Research recommendation.** [Independent tests](https://github.com/vlad-ko/synaplicity/tree/abf93b2f8b403659b4d112de453b52acacec7e47/research/boundaries) support a public Challenge request with explicit bounds. Whether it needs a new mathematical primitive remains open. Finding no useful check among minimal explanations leaves larger failures possible. Report retrieval coverage separately from logical uncertainty. A complete absence of recorded alerts still leaves the actual health of a service open without a model of detection.

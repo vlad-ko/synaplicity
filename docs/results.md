@@ -1,0 +1,56 @@
+# What can a downstream service conclude?
+
+This is a design target. The JSON below illustrates the meaning of a result. Field names and the wire format remain open.
+
+A checkout needs both payment and inventory. Each has a modeled 90% chance of being available in the same window. What is the chance that both are available?
+
+| How failures overlap | Both available |
+|---|---:|
+| The two failures always coincide | 90% |
+| Failures are independent | 81% |
+| They never fail together | 80% |
+
+The individual answers are identical in all three situations. If the only inputs are those two probabilities under the same conditions, the downstream service can still use a sharp bound.
+
+```json
+{
+  "schema": "result-draft/1",
+  "claim": "payment.available AND inventory.available",
+  "verdict": "open",
+  "coverage": "complete",
+  "probability": {
+    "kind": "bounds",
+    "lower": 0.80,
+    "upper": 0.90,
+    "method": "frechet",
+    "inputs": ["payment-17", "inventory-22"]
+  },
+  "scope": {
+    "dataset": "shop",
+    "revision": 42,
+    "model": "availability-v3",
+    "view": "oncall-v2",
+    "window": "2027-01-01T10:00Z/2027-01-01T10:05Z"
+  },
+  "limits": ["dependence_unspecified"],
+  "nextCheck": "Check whether both services share a failure source."
+}
+```
+
+Here coverage refers to retrieval of the declared inputs. The model still permits both success and failure. The interval describes uncertainty about dependence. It does not describe sampling error. A policy requiring at least 85% cannot decide from these inputs. A 75% minimum is satisfied throughout the interval. The application owns that policy.
+
+## What belongs in a result?
+
+- **Conclusion.** For a possible-world query, distinguish true everywhere, false everywhere, both outcomes possible and no consistent world. An unsupported route alone cannot establish falsity. A timeout cannot establish that both outcomes remain possible.
+- **Coverage and execution.** Report missing inputs and unfinished searches separately. If a conclusion survives every permitted completion, explain why it still holds. Respect visibility when exposing gaps.
+- **Quantification.** Return a probability only with a stated model and basis. Distinguish enumeration, weighted inference, estimation and bounds. Name the weighting model or assumptions and give error information appropriate to estimates. A fraction of worlds alone gives a count ratio. A logically possible world can carry zero weight.
+- **Replay and composition.** Pin the question, evidence revision, time, view, model and interventions. Resolve references through an authorized reader. Retain a joint expression or dependency information when available. If contexts differ, reconcile them explicitly or decline composition. A shared ID alone cannot quantify correlation.
+- **Progressive detail.** A compact response must preserve qualifications that affect use. Fetch full evidence, counterexamples and challenges on demand. An omitted check may simply be unrequested. A hypothesis must remain distinguishable from recorded evidence.
+
+## Reproduce the bound
+
+For probabilities a and b, both cannot exceed either marginal. The union cannot exceed one, so both must be at least a + b − 1 or zero, whichever is larger. With justified independence, multiplication gives the joint probability.
+
+Run [the example](../examples/joint.mjs) with `node examples/joint.mjs` on Node 24. It assigns 100 units of mass across both, A only, B only and neither. All 176,851 assignments produced the predicted extrema across 10,201 marginal pairs. Multiplication disagreed in 176,130 assignments. That is a property of this artificial grid, not an estimate of how often production systems get it wrong.
+
+This tests the mathematics only. Next, round-trip two results through a downstream consumer, reject mismatched revisions and views, and compare composition with direct evaluation in the same joint model.

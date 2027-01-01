@@ -10,6 +10,8 @@ Start with [one case, three versions](walkthrough.md). It takes a single investi
 
 To catch up, read the [decision history](../CHANGELOG.md). The [research map](../research/README.md) links each experiment to the original problem. The [January retrospective](../research/2027-01-01.md) records corrections, limitations and pending decisions.
 
+[What can a downstream service conclude?](results.md) explores the proposed result contract and why two 90% answers can combine in different ways.
+
 ## 1. Does the model fit?
 
 [Replay a rollback](start.md) to see why the time an event happened and the time a reviewer learned about it deserve separate fields. [Compare use cases](use-cases.md) to decide when your existing database already does enough.

@@ -21,6 +21,12 @@ The target is an embeddable engine with a language-independent contract. Today J
 
 These are design commitments. The [implementation table](#semantics-and-implementation-status) describes the smaller working surface. The [decision history](../CHANGELOG.md) records changes of direction. Changing a benchmark winner alone does not change the contract.
 
+## Uncertainty as a result type
+
+A reasoning query must be able to return a machine-readable conclusion, the method and assumptions behind it, its scope and limits, and what could change it. Preserve these distinctions across services. Keep logical possibility, numerical probability, evidence coverage and computation limits separate. A caller can request more detail without changing the answer or exposing unauthorized evidence.
+
+When combining results, preserve shared dependencies. If the inputs justify only bounds, return bounds or explain why composition is unavailable. The [result example](results.md) describes the agreed direction. The schema and implementation remain experimental.
+
 ## Event store independence
 
 An application must be able to use Synaplicity without installing a particular event store or adopting its schema, query language, ordering model or deployment topology. Keep raw events where they live. A local history must also work without an external service.
