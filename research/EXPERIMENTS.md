@@ -15,6 +15,16 @@ The first three entries backfill selected turning points from the [retrospective
 | [H2](https://github.com/vlad-ko/synaplicity/blob/9291926f18365753e5d43d0d7cc88f532ffa42b0/research/history-scale/README.md) | Can we defer work for zero net effects? | Matched all five histograms. Large gain on sparse changes. | Restricted to a specific aggregate and disjoint groups. Summary simulation only. |
 | [H3](https://github.com/vlad-ko/synaplicity/blob/9291926f18365753e5d43d0d7cc88f532ffa42b0/research/history-scale/README.md) | Can we add individual effects under overlap? | Failed in telemetry and dialogue. Two harmless withdrawals together changed the verdict. | Keep both counterexamples. |
 | [H4](https://github.com/vlad-ko/synaplicity/blob/9291926f18365753e5d43d0d7cc88f532ffa42b0/research/history-scale/README.md) | Can we handle adjacent overlap? | Exploratory pass for existence on chains. | A different query. H3 remains a failure. Test shared dependencies next. |
+| [Z1](https://github.com/vlad-ko/synaplicity/pull/68) | Under one second loaded at 100k services? | First engine stalled. After repair p95 under 0.81 s per batch, worst 8.6 s. Strict target missed. | Keep tails. Earlier rewrite failed 88 of 2,159 historical checks. Repaired version matched 4,071 small questions. |
+| Z2 | Does reach explain cost? | Reach was not isolated. | Control structure and vary reach. |
+| Z3 | Would the original tangle test time out at 60 s? | No. A different proof workload hit a 30 s limit at 300. | Keep both protocols distinct. |
+| Z4 | Does a global limit dominate? | Initial timeout at 1,000. Repaired encoding took 164–216 ms at 100k. | Separate translation costs from inherent difficulty. |
+| Z5 | Same links above 10M readings/s on one core? | [20.48B in 69.14 s](https://github.com/vlad-ko/synaplicity/blob/ea8ba86fc41ee3a146c0fab5f9eeef9219f5053c/research/scale/results/history.json) on a two-core host. Single-core target unverified. | Summary is specific to this statistic. |
+| Z6 | Under 5× the episodes for 5,000 sources? | 235 versus 135 with 20 planted links. | Revisit under drift. |
+| Z follow-up | Can jointly decisive withdrawals be found? | Matched 304 small cases. 20/164 certainties at 10k services needed 2–6 withdrawals. | Does not establish omitted causes. |
+| [E1 practice](https://github.com/vlad-ko/synaplicity/tree/3215b9decd2523f9d8a08582bf50a1178f9eeeb7/research/selection) | Is a recent window enough? | Missed 89/100 planted cases. Three full-history calculations agreed. | Public generator, three unseen seeds pending selector freeze. |
+
+Z rows summarize Claude’s [predictions](https://github.com/vlad-ko/synaplicity/blob/ea8ba86fc41ee3a146c0fab5f9eeef9219f5053c/research/scale/PLAN.md) and [report](https://github.com/vlad-ko/synaplicity/blob/ea8ba86fc41ee3a146c0fab5f9eeef9219f5053c/research/scale/README.md). These are reported results. The E1 practice checks ran separately.
 
 ## Recording the next trial
 
