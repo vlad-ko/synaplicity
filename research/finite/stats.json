@@ -1,0 +1,393 @@
+{
+  "python": "3.12.16",
+  "cases": {
+    "domains/c1": [
+      "open"
+    ],
+    "domains/c2": [
+      "must",
+      [
+        "said"
+      ]
+    ],
+    "domains/c3": [
+      "must",
+      [
+        "said"
+      ]
+    ],
+    "domains/c4": [
+      "must",
+      [
+        "said"
+      ]
+    ],
+    "domains/c5": [
+      "open"
+    ],
+    "domains/c6": [
+      "must",
+      [
+        "tea-custom"
+      ]
+    ],
+    "domains/c7": [
+      "ruled out"
+    ],
+    "domains/c8": [
+      "must",
+      [
+        "tea-custom"
+      ]
+    ],
+    "domains/c9": [
+      "ruled out"
+    ],
+    "domains/c10": [
+      "ruled out"
+    ],
+    "domains/c11": [
+      "must",
+      [
+        "she-came"
+      ]
+    ],
+    "domains/c12": [
+      "open"
+    ],
+    "domains/c13": [
+      "must",
+      [
+        "said"
+      ]
+    ],
+    "domains/c14": [
+      "open"
+    ],
+    "domains/c15": [
+      2,
+      {
+        "public": 1
+      }
+    ],
+    "domains/j1": [
+      "ruled out"
+    ],
+    "domains/j2": [
+      "must",
+      [
+        "hip-at-8"
+      ]
+    ],
+    "domains/j3": [
+      "must",
+      [
+        "hip-at-8"
+      ]
+    ],
+    "domains/j4": [
+      "must",
+      [
+        "posts-when-heavy"
+      ]
+    ],
+    "domains/j5": [
+      "open"
+    ],
+    "domains/j6": [
+      "ruled out"
+    ],
+    "domains/j7": [
+      "ruled out"
+    ],
+    "domains/j8": [
+      "open"
+    ],
+    "domains/j9": [
+      2
+    ],
+    "domains/j10": [
+      1
+    ],
+    "domains/j11": [
+      3
+    ],
+    "domains/j12": [
+      "ruled out"
+    ],
+    "domains/j13": [
+      "must",
+      null
+    ],
+    "domains/s1": [
+      "open"
+    ],
+    "domains/s2": [
+      "ruled out"
+    ],
+    "domains/s3": [
+      "open"
+    ],
+    "domains/s4": [
+      "must",
+      [
+        "probe-fired"
+      ]
+    ],
+    "domains/s5": [
+      "must",
+      [
+        "release-bad"
+      ]
+    ],
+    "domains/s6": [
+      "ruled out"
+    ],
+    "domains/s7": [
+      "ruled out"
+    ],
+    "domains/s8": [
+      "must",
+      [
+        "probe-fired"
+      ]
+    ],
+    "domains/s9": [
+      "open"
+    ],
+    "domains/s10": [
+      "ruled out"
+    ],
+    "domains/s11": [
+      1
+    ],
+    "domains/s12": [
+      "open"
+    ],
+    "domains/w1": [
+      "open"
+    ],
+    "domains/w2": [
+      "must",
+      [
+        "lit"
+      ]
+    ],
+    "domains/w3": [
+      "open"
+    ],
+    "domains/w4": [
+      "must",
+      [
+        "lit"
+      ]
+    ],
+    "domains/w5": [
+      "open"
+    ],
+    "domains/w6": [
+      "open"
+    ],
+    "domains/w7": [
+      "must",
+      [
+        "lit",
+        "copied"
+      ]
+    ],
+    "domains/w8": [
+      "ruled out"
+    ],
+    "domains/w9": [
+      "ruled out"
+    ],
+    "domains/w10": [
+      "open"
+    ],
+    "domains/w11": [
+      "ruled out"
+    ],
+    "domains/w12": [
+      "open"
+    ],
+    "domains/w13": [
+      "ruled out"
+    ],
+    "domains/w14": [
+      "must",
+      [
+        "drill-log"
+      ]
+    ],
+    "domains/w15": [
+      "must",
+      [
+        "lit"
+      ]
+    ],
+    "domains/w16": [
+      3
+    ],
+    "domains/w17": [
+      "contradiction"
+    ],
+    "domains/w18": [
+      "no rule"
+    ],
+    "extra/c11": [
+      "open"
+    ],
+    "extra/c11-early": [
+      "open"
+    ],
+    "extra/c11-checked": [
+      "must",
+      [
+        "she-came"
+      ]
+    ],
+    "extra/j2": [
+      "open"
+    ],
+    "extra/j2-early": [
+      "open"
+    ],
+    "extra/j2-checked": [
+      "must",
+      [
+        "hip-at-8"
+      ]
+    ],
+    "extra/s4": [
+      "open"
+    ],
+    "extra/s4-early": [
+      "open"
+    ],
+    "extra/s4-checked": [
+      "must",
+      [
+        "probe-fired"
+      ]
+    ],
+    "extra/w4": [
+      "open"
+    ],
+    "extra/w4-early": [
+      "open"
+    ],
+    "extra/w4-checked": [
+      "must",
+      [
+        "lit"
+      ]
+    ]
+  },
+  "timings": {
+    "conversation": {
+      "per_batch": 24300,
+      "scan_ns": [
+        31648871,
+        52798297,
+        60628473,
+        67199563,
+        68766117,
+        63205155,
+        67363205,
+        65255158,
+        63046483
+      ],
+      "bits_ns": [
+        7028069,
+        7807452,
+        15960849,
+        15096013,
+        14490755,
+        15384561,
+        15900099,
+        16594967,
+        15400304
+      ],
+      "speedup": 4.108
+    },
+    "grappling": {
+      "per_batch": 16200,
+      "scan_ns": [
+        10049455,
+        9212323,
+        7902227,
+        7994580,
+        7612179,
+        8143480,
+        8584504,
+        9855625,
+        8823151
+      ],
+      "bits_ns": [
+        5793807,
+        4805196,
+        3902123,
+        3855419,
+        4123190,
+        4056794,
+        4278092,
+        4236033,
+        4096316
+      ],
+      "speedup": 2.082
+    },
+    "service": {
+      "per_batch": 6900,
+      "scan_ns": [
+        1265351,
+        1212989,
+        1718104,
+        1261371,
+        1330673,
+        1218549,
+        1183426,
+        1293078,
+        1317594
+      ],
+      "bits_ns": [
+        1008021,
+        1031795,
+        1190315,
+        1051448,
+        1032373,
+        1057533,
+        971993,
+        1065408,
+        997393
+      ],
+      "speedup": 1.226
+    },
+    "warning": {
+      "per_batch": 23700,
+      "scan_ns": [
+        9686642,
+        10196388,
+        11121244,
+        9891079,
+        10304782,
+        9929615,
+        10121077,
+        9545941,
+        10163198
+      ],
+      "bits_ns": [
+        5489896,
+        6179331,
+        5969112,
+        6084596,
+        5847781,
+        5743489,
+        5580752,
+        5502877,
+        6592370
+      ],
+      "speedup": 1.731
+    }
+  },
+  "checks": 353
+}
