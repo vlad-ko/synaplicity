@@ -1,0 +1,95 @@
+[
+ {
+  "case": "likelihood",
+  "smallest": "one yes-or-no unknown. A source that is wrong once in 1,000 and one that is wrong 999 times in 1,000 are the same model",
+  "engine": "open",
+  "share_of_worlds_by_number_of_shirt_colours": {
+   "1": "1/2",
+   "2": "2/3",
+   "9": "9/10"
+  },
+  "can_tell": "yes, it says open and gives no number",
+  "needs": "how often each source is wrong, from outside"
+ },
+ {
+  "case": "smooth motion",
+  "smallest": "a swing and a line just above its true height",
+  "answer_by_steps_per_second": {
+   "2": "must",
+   "4": "ruled out",
+   "8": "ruled out"
+  },
+  "truth": "it never reaches the line",
+  "can_tell": "no. At 2 steps a second it says must, with a proof. Asking again with finer steps exposes it here, and two grids that agree still prove nothing",
+  "needs": "an outside simulator",
+  "joined": {
+   "answer": "ruled out",
+   "rests_on": {
+    "evidence": [],
+    "rules": [
+     "crossed@0",
+     "simulated@0"
+    ]
+   },
+   "smallest_extra_push": 13,
+   "my_first_simulator_said": 12
+  }
+ },
+ {
+  "case": "choosing without seeing",
+  "smallest": "one partner habit I cannot see, and one choice",
+  "could_work_against_each_partner": [
+   "open",
+   "open"
+  ],
+  "a_choice_that_always_works": null,
+  "can_tell": "only if the question is asked plan by plan. \"It could work against each of them\" is true and misleading",
+  "needs": "a fifth verb, Choose: one plan that works in every world, built only from what the chooser sees",
+  "cost_with_four_verbs": {
+   "1": {
+    "plans_tried": 4,
+    "seconds": 0.0
+   },
+   "2": {
+    "plans_tried": 16,
+    "seconds": 0.02
+   },
+   "3": {
+    "plans_tried": 256,
+    "seconds": 0.46
+   },
+   "5": {
+    "plans": 4294967296
+   }
+  }
+ },
+ {
+  "case": "a cause nobody named",
+  "smallest": "three screens that share a feed the model does not mention",
+  "without_the_feed": "must",
+  "with_it": "open",
+  "can_tell": "no, until something contradicts it",
+  "when_the_truth_arrives": {
+   "answer": "contradiction",
+   "conflict": {
+    "evidence": [
+     "calm",
+     "lit",
+     "one-fault"
+    ],
+    "rules": [
+     "screen2@0",
+     "screen3@0"
+    ]
+   }
+  },
+  "needs": "a person, or a search over missing links, to propose the cause"
+ },
+ {
+  "case": "each because of the other",
+  "smallest": "I run because you run, and you run because I run",
+  "engine": "circular",
+  "can_tell": "yes, it refuses",
+  "needs": "a delay of one moment, or a rule for which of the consistent outcomes happens"
+ }
+]
