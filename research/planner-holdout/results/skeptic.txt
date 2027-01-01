@@ -1,0 +1,7 @@
+unknowns: smallest 4 median 8.5 largest 18
+results.jsonl planner wrong 0 within 1.5x 80 total ms: planner 109.2 list 134.2 solve 156.4 perfect choice 102.5 | one-number rule {4: 150.9, 5: 144.9, 6: 139.0, 7: 132.7, 8: 125.7, 9: 118.6, 10: 110.6, 12: 105.3, 15: 102.5, 18: 134.2}
+   largest cases: list 7.64 solve 3.29 planner 3.56 8
+repeat2.jsonl planner wrong 0 within 1.5x 80 total ms: planner 116.4 list 139.1 solve 168.5 perfect choice 108.9 | one-number rule {4: 162.4, 5: 155.7, 6: 149.6, 7: 142.1, 8: 134.5, 9: 126.8, 10: 119.3, 12: 112.2, 15: 109.6, 18: 139.1}
+   largest cases: list 7.97 solve 4.07 planner 4.01 8
+repeat3.jsonl planner wrong 0 within 1.5x 80 total ms: planner 111.4 list 133.3 solve 161.6 perfect choice 103.3 | one-number rule {4: 155.8, 5: 150.4, 6: 143.9, 7: 136.3, 8: 129.5, 9: 121.8, 10: 114.3, 12: 106.9, 15: 103.9, 18: 133.3}
+   largest cases: list 7.85 solve 3.66 planner 3.54 8
