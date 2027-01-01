@@ -1,0 +1,76 @@
+{
+  "grid": {
+    "comparisons": 7680,
+    "wrongProducts": 1132,
+    "independentLostVerdicts": 868,
+    "settlement": {
+      "none": 628,
+      "some": 528,
+      "all": 604
+    }
+  },
+  "timelines": [
+    [
+      [
+        "open",
+        "open",
+        "refuted"
+      ],
+      [
+        "established",
+        "established",
+        "refuted"
+      ],
+      [
+        "conflict",
+        "conflict",
+        "conflict"
+      ]
+    ],
+    [
+      [
+        "open",
+        "refuted",
+        "established"
+      ],
+      [
+        "refuted",
+        "refuted",
+        "established"
+      ],
+      [
+        "refuted",
+        "refuted",
+        "established"
+      ]
+    ],
+    [
+      [
+        "open",
+        "open",
+        "open"
+      ],
+      [
+        "open",
+        "open",
+        "open"
+      ],
+      [
+        "refuted",
+        "refuted",
+        "established"
+      ]
+    ]
+  ],
+  "stages": [
+    "none",
+    "some",
+    "all",
+    "established"
+  ],
+  "rejections": 9,
+  "limited": {
+    "verdict": "open",
+    "scope": "visible-only"
+  }
+}
