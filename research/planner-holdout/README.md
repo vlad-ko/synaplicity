@@ -32,7 +32,7 @@ I added these checks after scoring.
 
 1. **The cases were small.** They had 4 to 18 unknowns. The saving is 25 ms across 80 questions. Listing could answer all of them, which it can't do for larger situations.
 2. **A rule with one number does as well.** "List when there are at most 15 unknowns, otherwise solve" would have taken 103 ms. At 12 it takes 105. I picked those numbers after seeing the results, which flatters them.
-3. **On a broader mix, the saving disappears.** On 81 new cases of mine with up to 85 unknowns, the planner and the solver alone both took 496 ms in total. The planner was within 1.5 times the faster of listing and solving on 79 cases, the solver on 43, and the one-number rule on 62.
+3. **On a broader mix, the saving disappears.** On 81 new cases of mine with up to 63 unknowns, the planner and the solver alone both took 496 ms in total. The planner was within 1.5 times the faster of listing and solving on 79 cases, the solver on 43, and the one-number rule on 62.
 4. **Keeping state didn't help.** In three of the four groups of five, starting fresh was faster.
 
 My own prediction was a near tie on total time. On the hidden cases I was wrong. On the broader mix I was right.
