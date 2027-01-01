@@ -1,0 +1,24 @@
+name: Learned links
+on:
+  push:
+    paths: ['research/learned-links/**', 'research/planner/**', '.github/workflows/learned-links.yml']
+  pull_request:
+    paths: ['research/learned-links/**', 'research/planner/**', '.github/workflows/learned-links.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: research/learned-links
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r ../planner/requirements.txt
+      - run: python3 check.py
