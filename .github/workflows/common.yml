@@ -1,0 +1,31 @@
+name: Common denominator
+on:
+  push:
+    paths: ['research/common/**', '.github/workflows/common.yml']
+  pull_request:
+    paths: ['research/common/**', '.github/workflows/common.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: research/common
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python3 check.py
+      - run: python3 vary.py 80
+      - run: python3 direct.py
+      - run: python3 sqlcheck.py 80
+      - run: python3 hand.py
+      - run: python3 explain.py 60
+      - run: python3 memory.py check 100
+      - run: python3 breaks.py /tmp/breaks.json
