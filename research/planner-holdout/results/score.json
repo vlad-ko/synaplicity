@@ -1,0 +1,300 @@
+{
+ "speed, all": {
+  "cases": 80,
+  "planner_within_1_5x": 80,
+  "missed": [],
+  "planner": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 109.2,
+   "median_ms": 0.96,
+   "p95_ms": 3.9,
+   "peak_mib": 43.6,
+   "fastest": null
+  },
+  "list": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 134.2,
+   "median_ms": 0.95,
+   "p95_ms": 6.9,
+   "peak_mib": 58.4,
+   "fastest": 71
+  },
+  "combine": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 587.2,
+   "median_ms": 3.29,
+   "p95_ms": 16.6,
+   "peak_mib": 87.5,
+   "fastest": 0
+  },
+  "solve": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 156.4,
+   "median_ms": 1.66,
+   "p95_ms": 3.5,
+   "peak_mib": 43.5,
+   "fastest": 9
+  },
+  "old_solver": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 804.7,
+   "median_ms": 8.0,
+   "p95_ms": 20.9,
+   "peak_mib": 54.7,
+   "fastest": 0
+  },
+  "old_solver_with_memory": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 871.3,
+   "median_ms": 8.48,
+   "p95_ms": 24.0,
+   "peak_mib": 55.3,
+   "fastest": 0
+  }
+ },
+ "speed, dense": {
+  "cases": 40,
+  "planner_within_1_5x": 40,
+  "missed": [],
+  "planner": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 68.2,
+   "median_ms": 1.24,
+   "p95_ms": 4.2,
+   "peak_mib": 43.6,
+   "fastest": null
+  },
+  "list": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 87.1,
+   "median_ms": 1.15,
+   "p95_ms": 8.7,
+   "peak_mib": 58.4,
+   "fastest": 35
+  },
+  "combine": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 476.4,
+   "median_ms": 5.91,
+   "p95_ms": 43.6,
+   "peak_mib": 87.5,
+   "fastest": 0
+  },
+  "solve": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 91.4,
+   "median_ms": 2.06,
+   "p95_ms": 3.8,
+   "peak_mib": 43.5,
+   "fastest": 5
+  },
+  "old_solver": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 511.5,
+   "median_ms": 9.77,
+   "p95_ms": 26.1,
+   "peak_mib": 54.7,
+   "fastest": 0
+  },
+  "old_solver_with_memory": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 551.0,
+   "median_ms": 12.91,
+   "p95_ms": 25.9,
+   "peak_mib": 55.3,
+   "fastest": 0
+  }
+ },
+ "speed, not dense": {
+  "cases": 40,
+  "planner_within_1_5x": 40,
+  "missed": [],
+  "planner": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 41.0,
+   "median_ms": 0.84,
+   "p95_ms": 2.1,
+   "peak_mib": 43.4,
+   "fastest": null
+  },
+  "list": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 47.1,
+   "median_ms": 0.8,
+   "p95_ms": 3.3,
+   "peak_mib": 49.1,
+   "fastest": 36
+  },
+  "combine": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 110.8,
+   "median_ms": 2.55,
+   "p95_ms": 4.5,
+   "peak_mib": 42.2,
+   "fastest": 0
+  },
+  "solve": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 65.0,
+   "median_ms": 1.49,
+   "p95_ms": 2.6,
+   "peak_mib": 43.4,
+   "fastest": 4
+  },
+  "old_solver": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 293.2,
+   "median_ms": 7.13,
+   "p95_ms": 10.0,
+   "peak_mib": 54.5,
+   "fastest": 0
+  },
+  "old_solver_with_memory": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 320.4,
+   "median_ms": 7.93,
+   "p95_ms": 11.0,
+   "peak_mib": 55.0,
+   "fastest": 0
+  }
+ },
+ "checks": {
+  "cases": 20,
+  "planner_within_1_5x": 20,
+  "missed": [],
+  "planner": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 17.6,
+   "median_ms": 0.91,
+   "p95_ms": 1.1,
+   "peak_mib": 41.3,
+   "fastest": null
+  },
+  "list": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 16.3,
+   "median_ms": 0.77,
+   "p95_ms": 1.0,
+   "peak_mib": 41.3,
+   "fastest": 20
+  },
+  "combine": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 50.1,
+   "median_ms": 2.68,
+   "p95_ms": 3.3,
+   "peak_mib": 41.6,
+   "fastest": 0
+  },
+  "solve": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 34.2,
+   "median_ms": 1.6,
+   "p95_ms": 2.2,
+   "peak_mib": 43.4,
+   "fastest": 0
+  },
+  "old_solver": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 388.6,
+   "median_ms": 19.47,
+   "p95_ms": 26.9,
+   "peak_mib": 57.1,
+   "fastest": 0
+  },
+  "old_solver_with_memory": {
+   "wrong": 0,
+   "unanswered": 0,
+   "total_ms": 385.5,
+   "median_ms": 19.11,
+   "p95_ms": 26.3,
+   "peak_mib": 57.1,
+   "fastest": 0
+  }
+ },
+ "planner chose": {
+  "list": 72,
+  "solve": 8
+ },
+ "streams": {
+  "group 1": {
+   "planner kept": {
+    "right": true,
+    "ms": 1.51
+   },
+   "planner fresh": {
+    "right": true,
+    "ms": 1.2
+   },
+   "old solver with memory": {
+    "right": true,
+    "ms": 43.57
+   }
+  },
+  "group 2": {
+   "planner kept": {
+    "right": true,
+    "ms": 2.08
+   },
+   "planner fresh": {
+    "right": true,
+    "ms": 2.19
+   },
+   "old solver with memory": {
+    "right": true,
+    "ms": 69.56
+   }
+  },
+  "group 3": {
+   "planner kept": {
+    "right": true,
+    "ms": 1.95
+   },
+   "planner fresh": {
+    "right": true,
+    "ms": 1.73
+   },
+   "old solver with memory": {
+    "right": true,
+    "ms": 73.38
+   }
+  },
+  "group 4": {
+   "planner kept": {
+    "right": true,
+    "ms": 2.36
+   },
+   "planner fresh": {
+    "right": true,
+    "ms": 1.71
+   },
+   "old solver with memory": {
+    "right": true,
+    "ms": 89.14
+   }
+  }
+ }
+}

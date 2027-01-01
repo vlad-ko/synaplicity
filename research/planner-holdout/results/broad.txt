@@ -1,0 +1,4 @@
+81 cases, disagreements 0
+total ms: planner 496 solve 496 list (5000 when unanswered) 93526 perfect choice 436
+one-number rule {8: 484, 10: 477, 12: 476, 15: 469, 18: 510, 20: 565, 25: 12548}
+within 1.5x: planner 79 solve 43 rule at 12 59 rule at 15 62
