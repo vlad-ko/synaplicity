@@ -1,0 +1,391 @@
+{
+ "services": 10000,
+ "plain": {
+  "readings": 100000000,
+  "cases": {
+   "builds under 1": {
+    "sha": "be2f1b8be6c3cd49",
+    "tally": {
+     "fewer routes": 50,
+     "unchanged": 19920,
+     "lost": 30
+    },
+    "supported_before": 20000,
+    "supported_after": 19970,
+    "other_tenants_changed": 39
+   },
+   "builds under 10": {
+    "sha": "6ff4fff2c2e9e06d",
+    "tally": {
+     "fewer routes": 500,
+     "lost": 300,
+     "unchanged": 19200
+    },
+    "supported_before": 20000,
+    "supported_after": 19700,
+    "other_tenants_changed": 396
+   },
+   "builds under 100": {
+    "sha": "f595642d707d9b0f",
+    "tally": {
+     "fewer routes": 5000,
+     "lost": 3000,
+     "unchanged": 12000
+    },
+    "supported_before": 20000,
+    "supported_after": 17000,
+    "other_tenants_changed": 3960
+   },
+   "tenant 0 only": {
+    "sha": "525bb2b2331f6501",
+    "tally": {
+     "fewer routes": 50,
+     "lost": 30,
+     "unchanged": 19920
+    },
+    "supported_before": 20000,
+    "supported_after": 19970,
+    "other_tenants_changed": 0
+   },
+   "restored": {
+    "sha": "99de6ea7171e5800",
+    "tally": {
+     "unchanged": 20000
+    },
+    "supported_before": 20000,
+    "supported_after": 20000,
+    "other_tenants_changed": 0
+   },
+   "overlapping": {
+    "sha": "7d6aaa1a8e003bd4",
+    "tally": {
+     "fewer routes": 825,
+     "lost": 675,
+     "unchanged": 18500
+    },
+    "supported_before": 20000,
+    "supported_after": 19325,
+    "other_tenants_changed": 891
+   },
+   "overlap, first restored": {
+    "sha": "5975ebb8a0a1b42b",
+    "tally": {
+     "unchanged": 19100,
+     "fewer routes": 450,
+     "lost": 450
+    },
+    "supported_before": 20000,
+    "supported_after": 19550,
+    "other_tenants_changed": 594
+   },
+   "late readings, covered": {
+    "sha": "3c51507e4e480745",
+    "tally": {
+     "fewer routes": 620,
+     "lost": 300,
+     "unchanged": 19080
+    },
+    "supported_before": 20000,
+    "supported_after": 19700,
+    "other_tenants_changed": 455
+   },
+   "late readings, kept": {
+    "sha": "6e69ade349f81b17",
+    "tally": {
+     "fewer routes": 490,
+     "lost": 270,
+     "unchanged": 19240
+    },
+    "supported_before": 20000,
+    "supported_after": 19730,
+    "other_tenants_changed": 376
+   },
+   "as known before the correction": {
+    "sha": "99de6ea7171e5800",
+    "tally": {
+     "unchanged": 20000
+    },
+    "supported_before": 20000,
+    "supported_after": 20000,
+    "other_tenants_changed": 0
+   }
+  }
+ },
+ "mixed": {
+  "readings": 100000000,
+  "cases": {
+   "builds under 1": {
+    "sha": "d3109a8ec6f2ee20",
+    "tally": {
+     "unchanged": 19920,
+     "more routes": 20,
+     "gained": 60
+    },
+    "supported_before": 12500,
+    "supported_after": 12560,
+    "other_tenants_changed": 40,
+    "one_build_per_service": {
+     "wrong_answers": 160,
+     "wrong_verdicts": 90,
+     "examples": [
+      {
+       "service": 100,
+       "claim": 0,
+       "right": "unchanged",
+       "shortcut": "lost",
+       "verdict_wrong": true
+      },
+      {
+       "service": 299,
+       "claim": 0,
+       "right": "gained",
+       "shortcut": "unchanged",
+       "verdict_wrong": true
+      },
+      {
+       "service": 299,
+       "claim": 1,
+       "right": "gained",
+       "shortcut": "unchanged",
+       "verdict_wrong": true
+      },
+      {
+       "service": 0,
+       "claim": 0,
+       "right": "unchanged",
+       "shortcut": "fewer routes",
+       "verdict_wrong": false
+      },
+      {
+       "service": 0,
+       "claim": 1,
+       "right": "unchanged",
+       "shortcut": "fewer routes",
+       "verdict_wrong": false
+      }
+     ]
+    }
+   },
+   "builds under 10": {
+    "sha": "70224e23d3e78ddf",
+    "tally": {
+     "fewer routes": 250,
+     "unchanged": 19520,
+     "lost": 150,
+     "more routes": 20,
+     "gained": 60
+    },
+    "supported_before": 12500,
+    "supported_after": 12410,
+    "other_tenants_changed": 238,
+    "one_build_per_service": {
+     "wrong_answers": 80,
+     "wrong_verdicts": 60,
+     "examples": [
+      {
+       "service": 299,
+       "claim": 0,
+       "right": "gained",
+       "shortcut": "unchanged",
+       "verdict_wrong": true
+      },
+      {
+       "service": 299,
+       "claim": 1,
+       "right": "gained",
+       "shortcut": "unchanged",
+       "verdict_wrong": true
+      },
+      {
+       "service": 699,
+       "claim": 0,
+       "right": "gained",
+       "shortcut": "unchanged",
+       "verdict_wrong": true
+      },
+      {
+       "service": 199,
+       "claim": 0,
+       "right": "more routes",
+       "shortcut": "unchanged",
+       "verdict_wrong": false
+      },
+      {
+       "service": 199,
+       "claim": 1,
+       "right": "more routes",
+       "shortcut": "unchanged",
+       "verdict_wrong": false
+      }
+     ]
+    }
+   },
+   "builds under 100": {
+    "sha": "7d55892d4f0ffc70",
+    "tally": {
+     "fewer routes": 2500,
+     "unchanged": 16000,
+     "lost": 1500
+    },
+    "supported_before": 12500,
+    "supported_after": 11000,
+    "other_tenants_changed": 1980,
+    "one_build_per_service": {
+     "wrong_answers": 0,
+     "wrong_verdicts": 0,
+     "examples": []
+    }
+   },
+   "tenant 0 only": {
+    "sha": "35961a7cc1f2627a",
+    "tally": {
+     "fewer routes": 30,
+     "unchanged": 19960,
+     "lost": 10
+    },
+    "supported_before": 12500,
+    "supported_after": 12490,
+    "other_tenants_changed": 0,
+    "one_build_per_service": {
+     "wrong_answers": 0,
+     "wrong_verdicts": 0,
+     "examples": []
+    }
+   },
+   "restored": {
+    "sha": "7e5d781c8dfa79fa",
+    "tally": {
+     "unchanged": 20000
+    },
+    "supported_before": 12500,
+    "supported_after": 12500,
+    "other_tenants_changed": 0,
+    "one_build_per_service": {
+     "wrong_answers": 0,
+     "wrong_verdicts": 0,
+     "examples": []
+    }
+   },
+   "overlapping": {
+    "sha": "831a0e791aec798d",
+    "tally": {
+     "fewer routes": 410,
+     "unchanged": 19180,
+     "lost": 330,
+     "more routes": 20,
+     "gained": 60
+    },
+    "supported_before": 12500,
+    "supported_after": 12230,
+    "other_tenants_changed": 476,
+    "one_build_per_service": {
+     "wrong_answers": 80,
+     "wrong_verdicts": 60,
+     "examples": [
+      {
+       "service": 299,
+       "claim": 0,
+       "right": "gained",
+       "shortcut": "unchanged",
+       "verdict_wrong": true
+      },
+      {
+       "service": 299,
+       "claim": 1,
+       "right": "gained",
+       "shortcut": "unchanged",
+       "verdict_wrong": true
+      },
+      {
+       "service": 699,
+       "claim": 0,
+       "right": "gained",
+       "shortcut": "unchanged",
+       "verdict_wrong": true
+      },
+      {
+       "service": 199,
+       "claim": 0,
+       "right": "more routes",
+       "shortcut": "unchanged",
+       "verdict_wrong": false
+      },
+      {
+       "service": 199,
+       "claim": 1,
+       "right": "more routes",
+       "shortcut": "unchanged",
+       "verdict_wrong": false
+      }
+     ]
+    }
+   },
+   "overlap, first restored": {
+    "sha": "bd022c3e1c7972a1",
+    "tally": {
+     "unchanged": 19580,
+     "fewer routes": 210,
+     "lost": 210
+    },
+    "supported_before": 12500,
+    "supported_after": 12290,
+    "other_tenants_changed": 278,
+    "one_build_per_service": {
+     "wrong_answers": 0,
+     "wrong_verdicts": 0,
+     "examples": []
+    }
+   },
+   "late readings, covered": {
+    "sha": "72f45fad4c06d572",
+    "tally": {
+     "fewer routes": 300,
+     "unchanged": 19320,
+     "lost": 300,
+     "more routes": 20,
+     "gained": 60
+    },
+    "supported_before": 12650,
+    "supported_after": 12410,
+    "other_tenants_changed": 337,
+    "one_build_per_service": {
+     "wrong_answers": 0,
+     "wrong_verdicts": 0,
+     "examples": []
+    }
+   },
+   "late readings, kept": {
+    "sha": "ead0082f3e8dd862",
+    "tally": {
+     "fewer routes": 250,
+     "unchanged": 19520,
+     "lost": 150,
+     "more routes": 20,
+     "gained": 60
+    },
+    "supported_before": 12650,
+    "supported_after": 12560,
+    "other_tenants_changed": 238,
+    "one_build_per_service": {
+     "wrong_answers": 0,
+     "wrong_verdicts": 0,
+     "examples": []
+    }
+   },
+   "as known before the correction": {
+    "sha": "7e5d781c8dfa79fa",
+    "tally": {
+     "unchanged": 20000
+    },
+    "supported_before": 12500,
+    "supported_after": 12500,
+    "other_tenants_changed": 0,
+    "one_build_per_service": {
+     "wrong_answers": 0,
+     "wrong_verdicts": 0,
+     "examples": []
+    }
+   }
+  }
+ }
+}

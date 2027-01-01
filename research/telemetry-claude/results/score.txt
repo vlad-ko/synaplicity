@@ -1,0 +1,90 @@
+{"host":"Intel(R) Xeon(R) Processor @ 2.30GHz","cores":2,"node":"v24.24.0","rust":"rustc 1.100.1 (20ddd0171 2026-11-25)","services":10000}
+{"ingest":"js","mode":"plain","readings":100000000,"summarise_ms":627}
+{"ingest":"rust","mode":"plain","readings":100000000,"summarise_ms":165}
+{"store":"plain","stored_groups":100000,"write_ms":177,"file_mb":4.37,"peak_mb":86}
+{"ingest":"js","mode":"mixed","readings":100000000,"summarise_ms":755}
+{"store":"mixed","stored_groups":200000,"write_ms":294,"file_mb":8.43,"peak_mb":94}
+{"raw_rows":1000000,"write_ms":1078,"file_mb":31.1,"recompute":{"p50":61.643,"p95":62.2006,"max":62.2006}}
+
+plain: Correct, save and list changes, ms p50 / p95
+  builds under 1     scan 52.9 / 56.4   indexed 0.59 / 1.06   js 0.17 / 0.21   rust 0.19 / 0.28   synaplicity 6.70 / 10.0
+  builds under 10    scan 55.6 / 60.1   indexed 4.54 / 6.17   js 0.33 / 0.55   rust 0.25 / 0.45   synaplicity 14.4 / 31.3
+  builds under 100   scan 77.1 / 121   indexed 48.3 / 49.0   js 0.89 / 1.02   rust 0.84 / 1.27   synaplicity 63.7 / 84.2
+  tenant 0 only      scan 52.4 / 57.0   indexed 1.18 / 1.30   js 0.42 / 0.55   rust 0.55 / 0.68   synaplicity 6.30 / 10.1
+
+plain: The same without the disk
+  builds under 1     scan 53.0 / 55.7   indexed 0.41 / 0.47   js 0.05 / 0.07   rust 0.05 / 0.07
+  builds under 10    scan 56.0 / 57.6   indexed 4.13 / 4.48   js 0.12 / 0.15   rust 0.09 / 0.12
+  builds under 100   scan 75.7 / 79.0   indexed 47.8 / 49.1   js 0.65 / 0.86   rust 0.64 / 0.82
+  tenant 0 only      scan 53.2 / 55.6   indexed 0.98 / 1.06   js 0.26 / 0.30   rust 0.35 / 0.41
+
+plain: Read all answers
+  builds under 1     scan 48.1 / 51.5   indexed 5.53 / 6.70   js 0.01 / 0.01   rust 0.01 / 0.01   synaplicity 4.45 / 7.57
+  builds under 10    scan 50.6 / 54.5   indexed 9.35 / 10.9   js 0.01 / 0.01   rust 0.01 / 0.01   synaplicity 6.42 / 9.68
+  builds under 100   scan 70.9 / 74.2   indexed 52.0 / 54.0   js 0.01 / 0.01   rust 0.01 / 0.02   synaplicity 22.5 / 38.1
+  tenant 0 only      scan 48.6 / 50.6   indexed 6.10 / 7.57   js 0.01 / 0.01   rust 0.01 / 0.01   synaplicity 4.22 / 6.85
+
+plain: Read changes
+  builds under 1     scan 48.4 / 49.9   indexed 0.32 / 0.36   js 0.01 / 0.01   rust 0.01 / 0.01
+  builds under 10    scan 50.9 / 52.9   indexed 4.06 / 4.42   js 0.04 / 0.05   rust 0.04 / 0.07
+  builds under 100   scan 70.6 / 73.9   indexed 47.5 / 49.0   js 0.28 / 0.34   rust 0.26 / 0.32
+  tenant 0 only      scan 49.0 / 50.4   indexed 0.91 / 0.96   js 0.01 / 0.02   rust 0.01 / 0.01
+
+plain: One service
+  builds under 1     indexed 0.03 / 0.04   js 0.00 / 0.00   rust 0.00 / 0.00
+  builds under 10    indexed 0.03 / 0.06   js 0.00 / 0.00   rust 0.00 / 0.00
+  builds under 100   indexed 0.03 / 0.06   js 0.00 / 0.00   rust 0.00 / 0.00
+  tenant 0 only      indexed 0.03 / 0.05   js 0.00 / 0.00   rust 0.00 / 0.00
+
+mixed: Correct, save and list changes, ms p50 / p95
+  builds under 1     scan 58.4 / 64.2   indexed 1.05 / 1.23   js 0.19 / 0.26   rust 0.18 / 0.27
+  builds under 10    scan 64.4 / 70.3   indexed 7.16 / 7.50   js 0.28 / 0.44   rust 0.23 / 0.38
+  builds under 100   scan 109 / 115   indexed 77.8 / 79.3   js 0.83 / 0.93   rust 0.75 / 0.92
+  tenant 0 only      scan 59.2 / 65.3   indexed 1.99 / 2.17   js 0.64 / 0.78   rust 0.76 / 0.86
+
+mixed: The same without the disk
+  builds under 1     scan 62.0 / 64.0   indexed 0.83 / 0.93   js 0.05 / 0.07   rust 0.04 / 0.07
+  builds under 10    scan 67.6 / 70.1   indexed 6.92 / 7.03   js 0.10 / 0.15   rust 0.09 / 0.12
+  builds under 100   scan 112 / 130   indexed 77.1 / 78.2   js 0.60 / 0.79   rust 0.55 / 0.64
+  tenant 0 only      scan 62.3 / 65.1   indexed 1.77 / 1.93   js 0.43 / 0.46   rust 0.57 / 0.61
+
+mixed: Read all answers
+  builds under 1     scan 57.2 / 62.0   indexed 5.98 / 7.37   js 0.01 / 0.01   rust 0.01 / 0.01
+  builds under 10    scan 63.6 / 70.4   indexed 12.3 / 21.3   js 0.01 / 0.01   rust 0.01 / 0.01
+  builds under 100   scan 107 / 113   indexed 81.2 / 84.1   js 0.01 / 0.02   rust 0.01 / 0.01
+  tenant 0 only      scan 57.7 / 62.9   indexed 7.04 / 8.66   js 0.01 / 0.01   rust 0.01 / 0.01
+
+mixed: Read changes
+  builds under 1     scan 57.0 / 62.1   indexed 0.73 / 0.80   js 0.01 / 0.01   rust 0.01 / 0.01
+  builds under 10    scan 63.0 / 64.4   indexed 6.80 / 6.94   js 0.02 / 0.05   rust 0.02 / 0.02
+  builds under 100   scan 107 / 109   indexed 76.9 / 78.0   js 0.17 / 0.23   rust 0.17 / 0.26
+  tenant 0 only      scan 57.5 / 58.6   indexed 1.71 / 1.77   js 0.01 / 0.01   rust 0.01 / 0.01
+
+mixed: One service
+  builds under 1     indexed 0.04 / 0.07   js 0.00 / 0.00   rust 0.00 / 0.00
+  builds under 10    indexed 0.04 / 0.05   js 0.00 / 0.00   rust 0.00 / 0.00
+  builds under 100   indexed 0.03 / 0.05   js 0.00 / 0.00   rust 0.00 / 0.00
+  tenant 0 only      indexed 0.04 / 0.07   js 0.00 / 0.00   rust 0.00 / 0.00
+
+Output, plain. Building rows ms p50, and JSON bytes
+  builds under 1     all 20k 1.68 ms 2261761 B   changes 0.02 ms 9289 B, 80 claims
+  builds under 10    all 20k 1.71 ms 2261581 B   changes 0.15 ms 92905 B, 800 claims
+  builds under 100   all 20k 2.93 ms 2259781 B   changes 0.79 ms 929113 B, 8000 claims
+  tenant 0 only      all 20k 1.70 ms 2261761 B   changes 0.02 ms 9133 B, 80 claims
+
+Reopen to changes ms, plain
+  builds under 1     scan 62.5   indexed 1.70   js 157   rust 155
+  builds under 10    scan 65.2   indexed 5.50   js 160   rust 163
+  builds under 100   scan 82.9   indexed 50.7   js 159   rust 158
+  tenant 0 only      scan 63.3   indexed 2.20   js 159   rust 163
+Reopen to one service ms: indexed 0.90   js 160   rust 167
+Peak MB: scan 332   indexed 392   js 376   rust 337   synaplicity 619  File MB: scan 4.37   indexed 4.37   js 4.37   rust 4.37   synaplicity 7.07  Arrays MB: 3.14
+  engine builds under 1     records 71500, notices 40, load 356 ms, prepare 512 ms, application finds routes 0.12 ms
+  engine builds under 10    records 71500, notices 400, load 358 ms, prepare 534 ms, application finds routes 0.20 ms
+  engine builds under 100   records 71500, notices 4000, load 353 ms, prepare 523 ms, application finds routes 0.63 ms
+  engine tenant 0 only      records 71500, notices 40, load 350 ms, prepare 542 ms, application finds routes 0.39 ms
+
+RULE 1 memory over indexed SQL: builds under 1: 3.40x / 5.04x, builds under 10: 13.71x / 11.28x, builds under 100: 54.25x / 47.91x, tenant 0 only: 2.78x / 2.37x | corrections to repay loading: 369, 37, 2, 208 FAIL
+RULE 2 Rust over JavaScript: builds under 1: 0.92x / 0.75x, builds under 10: 1.31x / 1.21x, builds under 100: 1.06x / 0.80x, tenant 0 only: 0.77x / 0.81x FAIL
+RULE 3 changes over all rows: builds under 1: 105.0x, builds under 10: 11.5x, builds under 100: 3.7x, tenant 0 only: 80.0x PASS
+RULE 4 current engine over indexed SQL: builds under 1: 0.09x / 0.11x, builds under 10: 0.32x / 0.20x, builds under 100: 0.76x / 0.58x, tenant 0 only: 0.19x / 0.13x FAIL

@@ -1,0 +1,30 @@
+{"host":"Intel(R) Xeon(R) Processor @ 2.30GHz","cores":2,"node":"v24.24.0","services":10000}
+{"create_ms":1062,"answer_table_ms":29,"file_mb":8.7}
+{"case":"price of watching both sides","groups":200000,"both":{"rules":120000,"links":325000,"mb":11},"support_only":{"rules":22500,"links":37000,"mb":1.5}}
+
+One durable step that saves and lists what changed, ms p50 / p95
+  builds under 1     sql 3.26 / 3.79   watch 1.20 / 1.88   2.71x / 2.02x   {"more routes":20,"gained":60} +60.4 KB per step
+  builds under 10    sql 11.6 / 13.8   watch 5.34 / 6.27   2.18x / 2.20x   {"fewer routes":250,"lost":150,"more routes":20,"gained":60} +68.3 KB per step
+  builds under 100   sql 95.8 / 107   watch 47.3 / 51.4   2.03x / 2.08x   {"fewer routes":2500,"lost":1500} +126.7 KB per step
+  tenant 0 only      sql 3.03 / 3.19   watch 1.20 / 1.94   2.53x / 1.64x   {"fewer routes":30,"lost":10} +35.7 KB per step
+  late readings      sql 1.73 / 4.06   watch 1.74 / 4.50   0.99x / 0.90x   
+
+Support-only index against the truth
+  builds under 1     found {} truth {"more routes":20,"gained":60} WRONG
+  builds under 10    found {"lost":150,"fewer routes":250} truth {"fewer routes":250,"lost":150,"more routes":20,"gained":60} WRONG
+  builds under 100   found {"lost":1500,"fewer routes":2500} truth {"fewer routes":2500,"lost":1500} right
+  tenant 0 only      found {"lost":10,"fewer routes":30} truth {"fewer routes":30,"lost":10} right
+
+After reopening
+  sql    one past answer 0.31 ms, then 0.015 ms. All 5.02 ms. Changes at a revision 0.45 ms. First correction 5.60 ms
+  watch  one past answer 0.30 ms, then 0.016 ms. All 4.88 ms. Changes at a revision 0.45 ms. First correction 555 ms
+
+Which release hides a problem
+  sql    216 ms {"builds":50,"claims":7500,"most":[0,150]}
+  watch  38.9 ms {"builds":50,"claims":7500,"most":[0,150]}
+
+Peak MB sql 189, watch 476  index MB 11  setup ms 592
+
+RULE 1 support-only is unsafe: CONFIRMED
+RULE 2 the general index earns its place: builds under 1 2.71x/2.02x pays back after 267, builds under 10 2.18x/2.20x pays back after 88, builds under 100 2.03x/2.08x pays back after 12, tenant 0 only 2.53x/1.64x pays back after 300, late readings 0.99x/0.90x pays back after Infinity FAIL
+RULE 3 a past answer without an index: PASS

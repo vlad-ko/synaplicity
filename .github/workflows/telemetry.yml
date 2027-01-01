@@ -1,0 +1,33 @@
+name: telemetry
+
+on:
+  pull_request:
+    paths: ['research/telemetry-claude/**', 'research/emerging/**', 'src/**', '.github/workflows/telemetry.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  corrections:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install numpy
+      - name: Every method matches a replay of single readings
+        working-directory: research/telemetry-claude
+        run: RUST=0 node verify.mjs 100
+      - name: The general index matches a plain recomputation
+        working-directory: research/emerging
+        run: node test.mjs && node verify.mjs 4
+      - name: The smallest case still behaves as described
+        working-directory: research/emerging
+        run: node reproduce.mjs
