@@ -6,6 +6,8 @@ We want developers to explore many possible histories without rebuilding the sto
 
 The [research thesis](charter.md#research-thesis) connects these experiments to native execution, shared data structures and adaptive retrieval. A dedicated storage format remains an open question.
 
+The [telemetry experiment](../research/telemetry/README.md) follows a correction from 100 million synthetic readings to the incident reports that lose support. The next test is how quickly the engine can return just the changes.
+
 ## Where we are
 
 The portable engine can branch from a saved revision, compare histories, record source withdrawals and reopen a local SQLite file. [Unspoken Geometry](https://github.com/vlad-ko/unspoken-geometry) uses the portable modules to explore a fictional investigation. The browser reconstructs its case from code. It does not run the native experiments or require a database server.
