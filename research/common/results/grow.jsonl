@@ -1,0 +1,56 @@
+{"domain": "warning", "n": 3, "worlds": 256, "question": 0, "times": {"sql": 0.001, "frontier": 0.001, "symbolic": 0.008}, "answer": "must", "as_expected": true}
+{"domain": "warning", "n": 3, "worlds": 256, "question": 1, "times": {"sql": 0.001, "frontier": 0.001, "symbolic": 0.006}, "answer": "open", "as_expected": true}
+{"domain": "warning", "n": 5, "worlds": 4096, "question": 0, "times": {"sql": 0.008, "frontier": 0.002, "symbolic": 0.009}, "answer": "must", "as_expected": true}
+{"domain": "warning", "n": 5, "worlds": 4096, "question": 1, "times": {"sql": 0.008, "frontier": 0.001, "symbolic": 0.006}, "answer": "open", "as_expected": true}
+{"domain": "warning", "n": 7, "worlds": 65536, "question": 0, "times": {"sql": 0.149, "frontier": 0.004, "symbolic": 0.01}, "answer": "must", "as_expected": true}
+{"domain": "warning", "n": 7, "worlds": 65536, "question": 1, "times": {"sql": 0.149, "frontier": 0.002, "symbolic": 0.007}, "answer": "open", "as_expected": true}
+{"domain": "warning", "n": 9, "worlds": 1048576, "question": 0, "times": {"sql": 2.858, "frontier": 0.025, "symbolic": 0.011}, "answer": "must", "as_expected": true}
+{"domain": "warning", "n": 9, "worlds": 1048576, "question": 1, "times": {"sql": 2.77, "frontier": 0.002, "symbolic": 0.007}, "answer": "open", "as_expected": true}
+{"domain": "warning", "n": 10, "worlds": 4194304, "question": 0, "times": {"sql": 12.358, "frontier": 0.08, "symbolic": 0.012}, "answer": "must", "as_expected": true}
+{"domain": "warning", "n": 10, "worlds": 4194304, "question": 1, "times": {"sql": 12.147, "frontier": 0.002, "symbolic": 0.007}, "answer": "open", "as_expected": true}
+{"domain": "warning", "n": 15, "worlds": 4294967296, "question": 0, "times": {"sql": null, "frontier": 33.561, "symbolic": 0.017}, "answer": "must", "as_expected": true}
+{"domain": "warning", "n": 15, "worlds": 4294967296, "question": 1, "times": {"sql": null, "frontier": 0.003, "symbolic": 0.008}, "answer": "open", "as_expected": true}
+{"domain": "warning", "n": 25, "worlds": 4503599627370496, "question": 0, "times": {"sql": null, "frontier": null, "symbolic": 0.027}, "answer": "must", "as_expected": true}
+{"domain": "warning", "n": 25, "worlds": 4503599627370496, "question": 1, "times": {"sql": null, "frontier": 0.004, "symbolic": 0.009}, "answer": "open", "as_expected": true}
+{"domain": "service", "n": 4, "worlds": 16, "question": 0, "times": {"sql": 0.004, "frontier": 0.004, "symbolic": 0.028}, "answer": "ruled out", "as_expected": true}
+{"domain": "service", "n": 4, "worlds": 16, "question": 1, "times": {"sql": 0.004, "frontier": 0.004, "symbolic": 0.044}, "answer": "open", "as_expected": true}
+{"domain": "service", "n": 8, "worlds": 256, "question": 0, "times": {"sql": 0.068, "frontier": 0.011, "symbolic": 0.093}, "answer": "ruled out", "as_expected": true}
+{"domain": "service", "n": 8, "worlds": 256, "question": 1, "times": {"sql": 0.067, "frontier": 0.02, "symbolic": 0.172}, "answer": "open", "as_expected": true}
+{"domain": "service", "n": 12, "worlds": 4096, "question": 0, "times": {"sql": 2.93, "frontier": 0.021, "symbolic": 0.261}, "answer": "ruled out", "as_expected": true}
+{"domain": "service", "n": 12, "worlds": 4096, "question": 1, "times": {"sql": 2.919, "frontier": 0.4, "symbolic": 0.605}, "answer": "open", "as_expected": true}
+{"domain": "service", "n": 16, "worlds": 65536, "question": 0, "times": {"sql": null, "frontier": 0.037, "symbolic": 0.597}, "answer": "ruled out", "as_expected": true}
+{"domain": "service", "n": 16, "worlds": 65536, "question": 1, "times": {"sql": null, "frontier": 12.506, "symbolic": 1.296}, "answer": "open", "as_expected": true}
+{"domain": "service", "n": 18, "worlds": 262144, "question": 0, "times": {"sql": null, "frontier": 0.047, "symbolic": 0.969}, "answer": "ruled out", "as_expected": true}
+{"domain": "service", "n": 18, "worlds": 262144, "question": 1, "times": {"sql": null, "frontier": null, "symbolic": 2.051}, "answer": "open", "as_expected": true}
+{"domain": "service", "n": 22, "worlds": 4194304, "question": 0, "times": {"sql": null, "frontier": 0.074, "symbolic": 2.467}, "answer": "ruled out", "as_expected": true}
+{"domain": "service", "n": 22, "worlds": 4194304, "question": 1, "times": {"sql": null, "frontier": null, "symbolic": 6.157}, "answer": "open", "as_expected": true}
+{"domain": "service", "n": 30, "worlds": 1073741824, "question": 0, "times": {"sql": null, "frontier": 0.159, "symbolic": 7.144}, "answer": "ruled out", "as_expected": true}
+{"domain": "service", "n": 30, "worlds": 1073741824, "question": 1, "times": {"sql": null, "frontier": null, "symbolic": 18.178}, "answer": "open", "as_expected": true}
+{"domain": "conversation", "n": 2, "worlds": 32, "question": 0, "times": {"sql": 0.001, "frontier": 0.001, "symbolic": 0.01}, "answer": "must", "as_expected": true}
+{"domain": "conversation", "n": 2, "worlds": 32, "question": 1, "times": {"sql": 0.001, "frontier": 0.001, "symbolic": 0.009}, "answer": "open", "as_expected": true}
+{"domain": "conversation", "n": 4, "worlds": 512, "question": 0, "times": {"sql": 0.003, "frontier": 0.003, "symbolic": 0.01}, "answer": "must", "as_expected": true}
+{"domain": "conversation", "n": 4, "worlds": 512, "question": 1, "times": {"sql": 0.003, "frontier": 0.003, "symbolic": 0.01}, "answer": "open", "as_expected": true}
+{"domain": "conversation", "n": 6, "worlds": 8192, "question": 0, "times": {"sql": 0.036, "frontier": 0.036, "symbolic": 0.011}, "answer": "must", "as_expected": true}
+{"domain": "conversation", "n": 6, "worlds": 8192, "question": 1, "times": {"sql": 0.036, "frontier": 0.036, "symbolic": 0.011}, "answer": "open", "as_expected": true}
+{"domain": "conversation", "n": 8, "worlds": 131072, "question": 0, "times": {"sql": 0.732, "frontier": 0.731, "symbolic": 0.012}, "answer": "must", "as_expected": true}
+{"domain": "conversation", "n": 8, "worlds": 131072, "question": 1, "times": {"sql": 0.731, "frontier": 0.763, "symbolic": 0.013}, "answer": "open", "as_expected": true}
+{"domain": "conversation", "n": 10, "worlds": 2097152, "question": 0, "times": {"sql": 13.702, "frontier": 13.731, "symbolic": 0.014}, "answer": "must", "as_expected": true}
+{"domain": "conversation", "n": 10, "worlds": 2097152, "question": 1, "times": {"sql": 13.646, "frontier": 13.535, "symbolic": 0.013}, "answer": "open", "as_expected": true}
+{"domain": "conversation", "n": 16, "worlds": 8589934592, "question": 0, "times": {"sql": null, "frontier": null, "symbolic": 0.015}, "answer": "must", "as_expected": true}
+{"domain": "conversation", "n": 16, "worlds": 8589934592, "question": 1, "times": {"sql": null, "frontier": null, "symbolic": 0.015}, "answer": "open", "as_expected": true}
+{"domain": "conversation", "n": 30, "worlds": 2305843009213693952, "question": 0, "times": {"sql": null, "frontier": null, "symbolic": 0.022}, "answer": "must", "as_expected": true}
+{"domain": "conversation", "n": 30, "worlds": 2305843009213693952, "question": 1, "times": {"sql": null, "frontier": null, "symbolic": 0.021}, "answer": "open", "as_expected": true}
+{"domain": "grappling", "n": 3, "worlds": 448, "question": 0, "times": {"sql": 0.006, "frontier": 0.002, "symbolic": 0.012}, "answer": "must", "as_expected": true}
+{"domain": "grappling", "n": 3, "worlds": 448, "question": 1, "times": {"sql": 0.006, "frontier": 0.003, "symbolic": 0.012}, "answer": "open", "as_expected": true}
+{"domain": "grappling", "n": 5, "worlds": 7168, "question": 0, "times": {"sql": 0.105, "frontier": 0.004, "symbolic": 0.018}, "answer": "must", "as_expected": true}
+{"domain": "grappling", "n": 5, "worlds": 7168, "question": 1, "times": {"sql": 0.106, "frontier": 0.004, "symbolic": 0.019}, "answer": "open", "as_expected": true}
+{"domain": "grappling", "n": 7, "worlds": 114688, "question": 0, "times": {"sql": 3.251, "frontier": 0.014, "symbolic": 0.026}, "answer": "must", "as_expected": true}
+{"domain": "grappling", "n": 7, "worlds": 114688, "question": 1, "times": {"sql": 3.262, "frontier": 0.015, "symbolic": 0.028}, "answer": "open", "as_expected": true}
+{"domain": "grappling", "n": 9, "worlds": 1835008, "question": 0, "times": {"sql": null, "frontier": 0.166, "symbolic": 0.035}, "answer": "must", "as_expected": true}
+{"domain": "grappling", "n": 9, "worlds": 1835008, "question": 1, "times": {"sql": null, "frontier": 0.173, "symbolic": 0.038}, "answer": "open", "as_expected": true}
+{"domain": "grappling", "n": 10, "worlds": 7340032, "question": 0, "times": {"sql": null, "frontier": 0.671, "symbolic": 0.046}, "answer": "must", "as_expected": true}
+{"domain": "grappling", "n": 10, "worlds": 7340032, "question": 1, "times": {"sql": null, "frontier": 0.696, "symbolic": 0.042}, "answer": "open", "as_expected": true}
+{"domain": "grappling", "n": 15, "worlds": 7516192768, "question": 0, "times": {"sql": null, "frontier": null, "symbolic": 0.084}, "answer": "must", "as_expected": true}
+{"domain": "grappling", "n": 15, "worlds": 7516192768, "question": 1, "times": {"sql": null, "frontier": null, "symbolic": 0.094}, "answer": "open", "as_expected": true}
+{"domain": "grappling", "n": 25, "worlds": 7881299347898368, "question": 0, "times": {"sql": null, "frontier": null, "symbolic": 0.209}, "answer": "must", "as_expected": true}
+{"domain": "grappling", "n": 25, "worlds": 7881299347898368, "question": 1, "times": {"sql": null, "frontier": null, "symbolic": 0.232}, "answer": "open", "as_expected": true}
