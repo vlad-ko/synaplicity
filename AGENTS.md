@@ -7,6 +7,10 @@ Read [the storage charter](docs/charter.md) and [the benchmark plan](docs/storag
 - Compare equivalent results and durability. Report setup, memory and a losing workload alongside latency. Preserve counterexamples.
 - Run `node --test tests/*.test.mjs` on Node 24. Keep private inputs out of fixtures. Update the charter if an agreed decision changes the scope.
 
+## Research continuity
+
+Read the [research map](research/README.md) before planning an experiment. Close with its purpose, evidence, transfer to another domain and implications for the next decision. Preserve losing cases and link findings that change the map. Distinguish applications, research prototypes and shipped behavior.
+
 ## Editorial guidance
 
 **Lead with the ambition. Demonstrate the possibility. Explain the engineering.**

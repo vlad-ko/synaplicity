@@ -20,6 +20,8 @@ We call this research **digital neuroplasticity**. We think a store designed aro
 
 The prototype preserves revisions and follows links the application supplies. It cannot uncover an origin nobody recorded. People and the applications they build decide which evidence to trust and when to act.
 
+The [research map](research/README.md) connects a public warning, a slow service, a conversation and a two-centimeter shift in a grappler’s position. Each tests a different part of the same ambition.
+
 ## Put the clock to the test
 
 A courier is killed at 21:10. Five people have keys to the vault. Four have alibis. Set the station clock aside and three of those alibis fall apart. The interesting one is the fourth.

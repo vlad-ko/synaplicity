@@ -22,6 +22,8 @@ A false alarm gives us a concrete reason to care. Several apparently separate re
 
 Measure developer effort alongside performance. An application that has to reconstruct dependencies, revisions and corrections from scratch has gained little from a faster read. Preserve counterexamples even when they send us back to a simpler design.
 
+Use the [research map](../research/README.md) to test which operations transfer between domains. Preserve the difference between revising what we know and intervening in a modeled sequence of events. A proposal becomes part of this contract only after review.
+
 ## What a decision review must preserve
 
 A reviewer should be able to ask which conclusions still have support after a correction and which records were available when someone acted. Those questions can have different answers. The [rollback example](start.md) shows why.

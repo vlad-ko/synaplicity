@@ -39,6 +39,10 @@ The [growing history experiment](native-growth.md) compares repeated reads betwe
 
 Keep SQLite as the durable reference. A candidate must preserve saved revisions and isolation after reopening. Test interrupted writes, recovery time, migration and total memory before considering a new default. A fast in-memory lookup answers only part of that question. The [native report](native.md#promotion-criteria) describes the remaining work.
 
+## Choosing the next experiment
+
+Start with the [research map](../research/README.md). Pick one small question and a second domain that might break the answer. Record the result before choosing the next optimization.
+
 ## Related investigations
 
 The following issues track additional use cases. Each should expose a specific gap in the current implementation.
