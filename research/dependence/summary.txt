@@ -1,0 +1,20 @@
+Python 3.12.16 NumPy 2.3.5
+domain case method hits1 hits2 confirmed extra runsWithAny runsWithExtra dropped
+0 stable pooled 200 200 200 2034 100 100 288
+0 stable adjusted 200 200 200 0 100 0 2
+0 null pooled 0 0 0 2117 100 100 319
+0 null adjusted 0 0 0 0 0 0 3
+0 hidden pooled 0 0 0 1133 100 100 470
+0 hidden adjusted 0 0 0 600 100 100 1
+0 shift pooled 200 200 0 2180 100 100 342
+0 shift adjusted 200 200 0 2 1 1 200
+1 stable pooled 200 200 200 2600 100 100 0
+1 stable adjusted 196 194 190 0 100 0 8
+1 null pooled 0 0 0 2800 100 100 0
+1 null adjusted 0 0 0 0 0 0 4
+1 hidden pooled 0 0 0 2782 100 100 4
+1 hidden adjusted 0 0 0 600 100 100 3
+1 shift pooled 200 200 0 2800 100 100 0
+1 shift adjusted 196 196 0 0 0 0 198
+domain 0 before 600 after 0
+domain 1 before 600 after 0
