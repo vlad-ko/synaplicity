@@ -29,3 +29,10 @@ S6 and S7 are mine and not part of E1.
 ## Predicted failure
 
 Rules that let absence count as evidence, such as "no alert, so healthy". Then a record that looks irrelevant can change the answer by being there, and forgetting time and permission first is no longer safe.
+
+## Added at the freeze, after practice seed 42
+
+- **Submitted:** `reduced`. **Cheapest complete baseline:** `scan-arrays`. Limits: 5 minutes and 2 GiB each. Three rounds per seed. The procedure is `evaluate.sh`.
+- In practice, following only the target missed 18 of 100. Both totals including setup were near 1.3 s, so S3 could go either way. I judge it on the median total of the three rounds, and it holds only if it holds on all three seeds.
+- My first version indexed every record and lost on setup, 3.7 s against 1.3 s. It stays in the run as `memory`.
+- While rehearsing the procedure I saw the output of Codex's checker: counts and mismatches, not how questions are built.
