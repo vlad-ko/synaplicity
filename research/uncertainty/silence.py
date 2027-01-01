@@ -48,7 +48,7 @@ class Log:
         """Was there a report in this window that still stood at the moment 'at', as far as this person could know on 'day'?
         Without 'at' it means right now, and then almost nothing is certain: a withdrawal may be on its way.
         -> ('present', proof) or ('absent', []) or ('unknown', why)"""
-        at=day if at is None else min(at,day); why=[]; last=min(last,at)
+        at=day if at is None else at; why=[]; last=min(last,at)
         for src in sources:
             for r in s.reports(src,first,last):
                 if not s.sees(r,day,who): continue
