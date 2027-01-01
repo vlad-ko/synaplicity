@@ -4,6 +4,10 @@ We want someone revisiting a decision to see what was known at the time. We owe 
 
 This log records changes in direction, including corrections. It is not a release list. The [charter](docs/charter.md) defines the current contract. The [research map](research/README.md) keeps the problems in view. The [roadmap](docs/roadmap.md) says what to test next.
 
+## 2027-01-01 · When does waiting help?
+
+**Research.** [#73](https://github.com/vlad-ko/synaplicity/blob/7a03dad05e57062684094e7b968d6249f4e753fd/research/uncertainty/README.md) distinguishes questions that retained records could settle from those requiring a new observation. [#74](https://github.com/vlad-ko/synaplicity/tree/ee81732ae65a4a441951ee33e92fcec79da929d1/research/composition) separates cases where only some outcomes would settle the question. One outage can hide independent readings. Preserve relationships between values separately from how they went missing. Keep disclosures within the caller’s permitted view.
+
 ## 2027-01-01 · Carry uncertainty into the next query
 
 **Decision.** Treat uncertainty as a [first-class result](docs/results.md). Preserve method, scope, limits and dependencies through composition. Two 90% inputs can imply a joint probability anywhere from 80% to 90%. The decision covers the semantics. No wire format or new engine API has shipped.
