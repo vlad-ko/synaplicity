@@ -1,0 +1,253 @@
+{
+ "F2 one routine, five kinds of number": {
+  "compared": {
+   "count": 1500,
+   "chance": 1500,
+   "fewest": 1500,
+   "blame": 1500,
+   "reasons": 3000
+  },
+  "wrong": 0
+ },
+ "F5 choose": {
+  "random_games": 500,
+  "a_plan_exists": 387,
+  "wrong": 0,
+  "plans_for_12_signals": "2^4096",
+  "speed": {
+   "4": {
+    "plan": true,
+    "seconds": 0.0,
+    "widest": 16
+   },
+   "8": {
+    "plan": true,
+    "seconds": 0.001,
+    "widest": 256
+   },
+   "12": {
+    "plan": true,
+    "seconds": 0.005,
+    "widest": 4096
+   },
+   "16": {
+    "plan": true,
+    "seconds": 0.1,
+    "widest": 65536
+   }
+  }
+ },
+ "two people who cannot talk": {
+  "all_games": 65536,
+  "the_team_can_win": 32377,
+  "both_orders_wrongly_say_yes": 4584,
+  "fewest_losing_cells_s_t_a_b": [
+   [
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "the_famous_game_is_one_of_them": true
+ },
+ "F6 fragility": {
+  "certain_answers": 1748,
+  "wrong": 45,
+  "chance_a_wrong_one_looks_more_fragile": 0.602,
+  "only_answers_that_say_the_target_is_real": {
+   "n": 986,
+   "wrong": 44,
+   "recorded": 0.591,
+   "after_learning_who_fails_together": 0.788
+  },
+  "added_later_all": 0.85
+ },
+ "F7 motion with a bound on its own error": {
+  "swing": {
+   "1008 to 1012": {
+    "2": "open",
+    "4": "open",
+    "8": "open",
+    "16": "ruled out",
+    "32": "ruled out",
+    "64": "ruled out",
+    "256": "ruled out"
+   },
+   "1024 to 1030": {
+    "2": "open",
+    "4": "open",
+    "8": "open",
+    "16": "must",
+    "32": "must",
+    "64": "must",
+    "256": "must"
+   },
+   "1015 to 1025": {
+    "2": "open",
+    "4": "open",
+    "8": "open",
+    "16": "open",
+    "32": "open",
+    "64": "open",
+    "256": "open"
+   },
+   "1020 to 1020": {
+    "2": "open",
+    "4": "open",
+    "8": "open",
+    "16": "open",
+    "32": "open",
+    "64": "open",
+    "256": "open"
+   }
+  },
+  "wrong": 0,
+  "falling_from_balance_where_the_truth_is_must": {
+   "2": {
+    "4": "open",
+    "16": "must",
+    "64": "must",
+    "256": "must",
+    "1024": "must"
+   },
+   "6": {
+    "4": "open",
+    "16": "open",
+    "64": "open",
+    "256": "must",
+    "1024": "must"
+   },
+   "10": {
+    "4": "open",
+    "16": "open",
+    "64": "open",
+    "256": "open",
+    "1024": "must"
+   }
+  }
+ },
+ "the watcher": {
+  "4": {
+   "pieces": [
+    "must",
+    0.001
+   ],
+   "solver": [
+    "must",
+    0.007
+   ],
+   "widest": 0
+  },
+  "8": {
+   "pieces": [
+    "must",
+    0.003
+   ],
+   "solver": [
+    "must",
+    0.004
+   ],
+   "widest": 0
+  },
+  "12": {
+   "pieces": [
+    "must",
+    0.009
+   ],
+   "solver": [
+    "must",
+    0.005
+   ],
+   "widest": 0
+  },
+  "16": {
+   "pieces": [
+    "must",
+    0.141
+   ],
+   "solver": [
+    "must",
+    0.007
+   ],
+   "widest": 0
+  },
+  "20": {
+   "pieces": [
+    "stopped",
+    0.295
+   ],
+   "solver": [
+    "must",
+    0.007
+   ],
+   "widest": 0
+  }
+ },
+ "everything touches everything": {
+  "10": {
+   "pieces": [
+    "must",
+    0.009
+   ],
+   "solver": [
+    "must",
+    0.005
+   ]
+  },
+  "20": {
+   "pieces": [
+    "open",
+    0.065
+   ],
+   "solver": [
+    "open",
+    0.009
+   ]
+  },
+  "40": {
+   "pieces": [
+    "stopped",
+    0.609
+   ],
+   "solver": [
+    "open",
+    0.016
+   ]
+  },
+  "80": {
+   "pieces": [
+    "stopped",
+    0.991
+   ],
+   "solver": [
+    "open",
+    0.029
+   ]
+  }
+ }
+}
