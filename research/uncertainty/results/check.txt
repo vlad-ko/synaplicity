@@ -1,0 +1,4 @@
+U1, U2 {"questions": 360000, "wrong": 0, "changed_by_hidden_records": 0, "answers": {"unknown": 298240, "absent": 50280, "present": 11480}, "simpler": {"gaps as no: wrong": 298240, "refusing at any gap: withheld needlessly": 10780}}
+U3 {"conclusions": 6000, "wrong": 0, "kinds": {"contradicted": 588, "established true": 1359, "established false": 1486, "indeterminate: no record we keep could settle it": 1225, "waiting: the records might settle it": 401, "waiting: the records will settle it": 941}}
+U4 {"could be given": 2845, "withheld": 903, "wrong": 0}
+U5 {"questions": 1342, "wrong": 0}

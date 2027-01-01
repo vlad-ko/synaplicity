@@ -45,7 +45,7 @@ def silence(count,start=0):
                 at=r.randint(0,day); a=r.randint(0,at); b=r.randint(a,8); src=r.choice([['a'],['b'],['a','b']]); g,why=L.any(src,a,b,day,who,at); w=replay(h,src,a,b,day,who,at); b=min(b,at); n+=1; bad+=g!=w; C[w]+=1
                 if g!=w and bad<4: print(seed,day,who,src,a,b,g,w,h)
                 if who==2: leak+=L.any(src,a,b,day,2,at)!=H.any(src,a,b,day,2,at) # swap everything hidden from observer 2
-                seen=[x for x in h[0] if L.sees(x,day,who) and x[1] in src and a<=x[2]<=min(b,day)]; on=[max([y for y in L.rev.get(x[0],()) if y[1]<=day and y[0]<=at],default=(0,0,1))[2] for x in seen]; quiet='present' if any(on) else 'absent'; simple['gaps as no: wrong']+=quiet!=w; simple['refusing at any gap: withheld needlessly']+=w!='unknown' and bool(why or g=='present' and any(L.gaps(s,k,a,min(b,day),day,who) for s in src for k in('reports','reversals') if a<=min(b,day)))
+                seen=[x for x in h[0] if L.sees(x,day,who) and x[1] in src and a<=x[2]<=min(b,day)]; on=[max([y for y in L.rev.get(x[0],()) if y[1]<=day and y[0]<=at],default=(0,0,1))[2] for x in seen]; quiet='present' if any(on) else 'absent'; simple['gaps as no: wrong']+=quiet!=w; simple['refusing at any gap: withheld needlessly']+=w!='unknown' and (g=='present' and any(L.gaps(s,k,a,min(b,day),day,who) for s in src for k in('reports','reversals') if a<=min(b,day)))
     return dict(questions=n,wrong=bad,changed_by_hidden_records=leak,answers=dict(C),simpler=dict(simple))
 # ---- kinds of conclusion ----
 def model(r):
