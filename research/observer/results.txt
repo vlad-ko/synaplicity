@@ -1,0 +1,6 @@
+Disagreements []
+private vs public amount c15 2 1
+w4 must -> open {'False': {'threat': False, 'drill': True, 'fault': False, 'copy3': False, 'shared': True}, 'True': {'threat': False, 'drill': True, 'fault': True, 'copy3': False, 'shared': False}}
+s4 must -> open {'False': {'bad': False, 'muted': False, 'background': True}, 'True': {'bad': True, 'muted': False, 'background': False}}
+c11 must -> open {'False': {'custom': False, 'heard': False, 'watched': False, 'wants': False, 'kind': False, 'timer': False, 'other-visit': True}, 'True': {'custom': False, 'heard': True, 'watched': False, 'wants': False, 'kind': False, 'timer': False, 'other-visit': True}}
+j2 must -> open {'True': {'hip0': 8, 'post-light': True, 'post-heavy': False, 'blocked': False}, 'False': {'hip0': 8, 'post-light': True, 'post-heavy': False, 'blocked': True}}
