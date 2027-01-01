@@ -1,0 +1,1 @@
+{"worlds": 10000, "now_checked": 269340, "now_wrong": 0, "past_checked": 314230, "past_wrong": 0, "settled_checked": 144798, "settled_wrong": 0, "changed_mind": 14191, "final_checked": 43656, "final_wrong": 0, "unfinished": 58727, "offers_changed": 113393, "record_changes": 93592, "sent_conclusions_wrong": 12309, "sent_conclusions_checked": 269340}

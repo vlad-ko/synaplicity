@@ -1,0 +1,25 @@
+name: Separate minds (Claude)
+on:
+  push:
+    paths: ['research/collaborate/**', 'research/uncertainty/**', 'research/planner/**', 'research/common/**', '.github/workflows/collaborate.yml']
+  pull_request:
+    paths: ['research/collaborate/**', 'research/uncertainty/**', 'research/planner/**', 'research/common/**', '.github/workflows/collaborate.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: research/collaborate
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-sat numpy scipy
+      - run: python3 understand.py && python3 models.py 20000
+      - run: python3 services.py 1000 && python3 chance.py 600 && python3 explore.py 1000
