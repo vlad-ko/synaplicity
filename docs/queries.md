@@ -200,17 +200,19 @@ Write one statement per call. Keywords and column names ignore case. IDs start w
 
 A reply carries `version`, the normalized `request`, the dataset `revision`, the clock `unit`, the path `mode` and `rows` in disclosure order. A hypothetical view labels its mode even if the selected fields omit the assumption. Results contain no probabilities.
 
-In a derived row, all `refs` are required together. In a claim, each reference provides a separate possible reason. `via` lists the immediate active reasons for support. Follow them to the sources before counting independent accounts. REVIEW and IMPACT also include `context`. A contextual note can help explain a claim without establishing it.
+In a derived row, all `refs` are required together, unless the row says `inputs: surviving`. Then its rule [judges the evidence that is left](surviving.md). In a claim, each reference provides a separate possible reason. `via` lists the immediate active reasons for support. Follow them to the sources before counting independent accounts. REVIEW and IMPACT also include `context`. A contextual note can help explain a claim without establishing it.
 
 | State | Meaning in this view |
 | --- | --- |
 | supported | The input is active or the stated rule has a complete supporting route. Assumptions remain labeled as such. |
 | unresolved | A claim has no available argument to evaluate. |
-| unsupported | Arguments are present but none supplies a complete reason. |
+| unsupported | Arguments are present but none supplies a complete reason, or a rule has no evidence left to judge. |
+| false | A rule judged the surviving evidence and the condition did not hold. |
+| unknown | A rule found the surviving evidence inconclusive, or the row depends on one that did. |
 | needs-review | A reading calls for human judgment or a rule is unavailable. |
 | withheld | This query set the record aside. |
 
-`change` compares these states and their immediate reasons. A claim can stay supported through a single route even when more distant sources change. Inspect the intermediate rows. A statement repeated in a briefing does not become another witness.
+`change` compares these states and their immediate reasons. Rules over surviving evidence can also report `gained`, `more-routes` and `changed`, described in [their guide](surviving.md#reading-what-changed). A claim can stay supported through a single route even when more distant sources change. Inspect the intermediate rows. A statement repeated in a briefing does not become another witness.
 
 ## Applications and AI clients
 

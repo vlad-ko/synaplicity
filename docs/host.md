@@ -45,7 +45,7 @@ Each row has an ID, integer disclosure `known`, optional integer `occurred`, a k
 | Input | Role |
 | --- | --- |
 | source, assumption | Supply an active input with an optional scalar `data.value`. Keep scenarios separate. |
-| derived | Require all references. With no rule, the conjunction suffices. A versioned `data.rule` receives the active input values in reference order. Return a scalar for support or null for no support. |
+| derived | Require all references. With no rule, the conjunction suffices. A versioned `data.rule` receives the active input values in reference order. Return a scalar for support or null for no support. Set `data.inputs` to `surviving` to judge [whatever evidence is left](surviving.md) instead. |
 | reading | Attribute a human interpretation to its author. Cite the records it uses. A changed premise flags the reading for review. |
 | claim | Collect alternatives as they arrive. A record's `data.supports` names the earlier question it can support. `data.about` attaches context only. |
 

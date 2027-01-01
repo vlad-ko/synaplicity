@@ -47,7 +47,7 @@ The engine defines how a revision behaves across storage drivers. The prototype 
 | Application and intelligence | Decide what to record, derive relationships, propose assumptions, judge credibility and interpret significance. The host authenticates the caller and supplies access policy. |
 | Unspoken Geometry | Let people explore, inspect and reproduce a result. A visual experiment supplies a workload. Its rendering speed cannot establish storage performance. |
 
-An optional evaluator may apply supplied rules. Automatic discovery, general mathematical optimization and simulation are separate workloads. Treat a slow application as a reason to trace the request before changing storage.
+An optional evaluator may apply supplied rules. A rule can [judge the evidence that survives](surviving.md) a correction if its record asks for that. The engine keeps inactive links and reports what appears as well as what falls. Thresholds and their meaning stay in the application. Automatic discovery, general mathematical optimization and simulation are separate workloads. Treat a slow application as a reason to trace the request before changing storage.
 
 ## Semantics and implementation status
 

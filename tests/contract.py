@@ -51,4 +51,18 @@ for text in queries:
     if "select" in result["request"]:
         assert all(list(row) == result["request"]["select"] for row in result["rows"])
     assert not request.is_valid(dict(result["request"], role="admin"))
-print(len(queries), "query and response pairs passed")
+# Rules over surviving evidence add statuses, changes and two optional fields.
+surviving = run("--input-type=module", "-e", """
+import {history} from './src/history.mjs';
+import {records, rules} from './examples/surviving.mjs';
+const store = history('vault','minute');
+const query = store.query(store.append({path:'main',parent:null,records}),{rules});
+const at = {dataset:'vault',path:'main',asOf:1};
+console.log(JSON.stringify([{...at,record:'clock'},{...at,record:'keys'},{...at,claim:'sole'},{...at,since:1},
+  {...at,firstSupport:'sole'},{...at,select:['id','change'],without:'clock',where:{field:'change',value:'gained'}}].map(query)));
+""")
+for result in surviving:
+    response.validate(result)
+assert any(row.get("change") == "gained" for row in surviving[0]["rows"])
+assert [row["id"] for row in surviving[-1]["rows"]] == ["out-ada", "out-ben", "out-cy"]
+print(len(queries) + len(surviving), "query and response pairs passed")
