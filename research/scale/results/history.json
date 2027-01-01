@@ -1,0 +1,72 @@
+{
+ "summary gives the same strength as the running bet, largest difference": 5.115907697472721e-13,
+ "events reduced": {
+  "events": 20480000000,
+  "seconds": 69.14,
+  "events_per_second": 296208508,
+  "summary_bytes": 32768,
+  "threads": "numpy default, 2 cores"
+ },
+ "exact against plain integer counting": true,
+ "links found from the summary": {
+  "pairs": 2016,
+  "found": [
+   [
+    5,
+    9
+   ]
+  ],
+  "planted": [
+   [
+    5,
+    9
+   ]
+  ],
+  "milliseconds": 5.7
+ },
+ "withdraw 2 million moments by subtraction": {
+  "microseconds": 16.3,
+  "note": "possible for totals. A running maximum, a first time or a latest value cannot be undone this way"
+ },
+ "a maximum cannot be undone": {
+  "readings": [
+   10,
+   40,
+   25
+  ],
+  "summary": 40,
+  "after_withdrawing_40": "unknown from the summary alone. The answer is 25"
+ },
+ "history needed as sources grow": {
+  "2": {
+   "pairs": 1,
+   "median_episodes_to_report_one_real_link": 80
+  },
+  "40": {
+   "pairs": 780,
+   "median_episodes_to_report_one_real_link": 135
+  },
+  "1000": {
+   "pairs": 499500,
+   "median_episodes_to_report_one_real_link": 203
+  },
+  "5000": {
+   "pairs": 12497500,
+   "median_episodes_to_report_one_real_link": 235
+  },
+  "100000": {
+   "pairs": 4999950000,
+   "median_episodes_to_report_one_real_link": 288
+  }
+ },
+ "5,000 sources": {
+  "pairs": 12497500,
+  "episodes": 20000,
+  "readings": 100000000,
+  "counting_seconds": 7.0,
+  "search_seconds": 0.24,
+  "real_links_found": "20 of 20",
+  "false_links": 0,
+  "table_mib": 95
+ }
+}
