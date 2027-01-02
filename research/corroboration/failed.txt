@@ -1,0 +1,34 @@
+Friends · did Mara use the phrase? (no claim about intent) (1, 1, 'open') [('memory',), ('hearing',)]
+Services · did the release reach east? (1, 2, 'no') [('feed',), ('probe', 'store')]
+Fictional warning · was a flag logged? (1, 0, 'open') [('feed',), ()]
+Grappling · grip visible in the first frame? (2, 0, 'yes') [('a', 'b'), ()]
+Vault · was the logged entry before noon? (2, 2, 'conflict') [('photo', 'station'), ('clock', 'receipt')]
+Agreement · is the selected date June 12? (1, 2, 'no') [('export',), ('clerk', 'archive')]
+original states {'conflict': 400, 'open': 219, 'yes': 147, 'no': 134}
+copy 1 (1, 0, 'open')
+overlap 0 (1, 1, 'open')
+overlap 1 (1, 0, 'open')
+separate 0 (1, 1, 'open')
+separate 1 (2, 0, 'yes')
+third 0 (1, 2, 'no')
+third 1 (2, 1, 'yes')
+Traceback (most recent call last):
+  File "/workspace/scratch/3fa452794a5c/demo/research/corroboration/check.py", line 129, in <module>
+    trained,counts=experiment(seed)
+                   ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/3fa452794a5c/demo/research/corroboration/check.py", line 100, in experiment
+    lo,hi,status=evaluate(reports)
+                 ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/3fa452794a5c/demo/research/corroboration/check.py", line 27, in evaluate
+    support=[explanation(reports,v) for v in (0,1)]
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/3fa452794a5c/demo/research/corroboration/check.py", line 22, in explanation
+    return solve(edges)
+           ^^^^^^^^^^^^
+  File "/workspace/scratch/3fa452794a5c/demo/research/corroboration/check.py", line 19, in solve
+    edge=min(left,key=lambda e:(len(e),sorted(e)))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/3fa452794a5c/demo/research/corroboration/check.py", line 19, in <lambda>
+    edge=min(left,key=lambda e:(len(e),sorted(e)))
+                                       ^^^^^^^^^
+TypeError: '<' not supported between instances of 'int' and 'str'

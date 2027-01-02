@@ -1,0 +1,12 @@
+number hit / hidden with 0,1,2 extra checks / known with 0,1,2 extra checks
+0 correct correct correct correct correct correct
+Traceback (most recent call last):
+  File "/workspace/scratch/3fa452794a5c/demo/research/corroboration/follow.py", line 57, in <module>
+    fault_sweep()
+  File "/workspace/scratch/3fa452794a5c/demo/research/corroboration/follow.py", line 17, in fault_sweep
+    assert r==brute(reports,1)
+              ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/3fa452794a5c/demo/research/corroboration/check.py", line 36, in brute
+    faults=sorted({x for _,_,edge in reports for x in edge})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'str' and 'int'

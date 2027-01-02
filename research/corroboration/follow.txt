@@ -1,0 +1,20 @@
+number hit / hidden with 0,1,2 extra checks / known with 0,1,2 extra checks
+0 correct correct correct correct correct correct
+1 correct correct correct correct correct correct
+2 conflict conflict conflict correct correct correct
+3 conflict conflict conflict correct correct correct
+4 wrong conflict conflict open correct correct
+5 wrong wrong conflict open open correct
+seed 3449153866 audits selected 106 released 105 {('stable', 'frozen'): 4, ('stable', 'majority'): 26, ('stable', 'sparse'): 4, ('stable', 'every'): 5, ('stable', 'pseudo'): 15, ('drift', 'frozen'): 452, ('drift', 'majority'): 105, ('drift', 'sparse'): 81, ('drift', 'every'): 42, ('drift', 'pseudo'): 46}
+seed 3222640761 audits selected 100 released 100 {('stable', 'frozen'): 3, ('stable', 'majority'): 28, ('stable', 'sparse'): 3, ('stable', 'every'): 6, ('stable', 'pseudo'): 11, ('drift', 'frozen'): 442, ('drift', 'majority'): 122, ('drift', 'sparse'): 142, ('drift', 'every'): 61, ('drift', 'pseudo'): 79}
+seed 4200395737 audits selected 95 released 95 {('stable', 'frozen'): 9, ('stable', 'majority'): 33, ('stable', 'sparse'): 16, ('stable', 'every'): 14, ('stable', 'pseudo'): 22, ('drift', 'frozen'): 302, ('drift', 'majority'): 114, ('drift', 'sparse'): 110, ('drift', 'every'): 46, ('drift', 'pseudo'): 59}
+drift every wrong 149 of 1500
+drift frozen wrong 1196 of 1500
+drift majority wrong 341 of 1500
+drift pseudo wrong 184 of 1500
+drift sparse wrong 333 of 1500
+stable every wrong 25 of 1500
+stable frozen wrong 16 of 1500
+stable majority wrong 87 of 1500
+stable pseudo wrong 48 of 1500
+stable sparse wrong 23 of 1500
