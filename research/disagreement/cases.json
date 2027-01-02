@@ -1,0 +1,28 @@
+[
+ ["Friends · tone",["joke","annoyed","both"],[
+  ["Mara recalls teasing","mara","joke both"],["Kit recalls irritation","kit","annoyed both"]],"compatible",[]],
+ ["Friends · the recording",["mara","kit"],[
+  ["Mara says she spoke first","mara","mara"],["Kit says he spoke first","kit","kit"]],"conflict",["kit","mara"]],
+ ["Telemetry · deployment",["old-old","new-old","old-new","new-new"],[
+  ["East runs new","east","new-old new-new"],["West runs new","west","old-new new-new"],["Inventory says the regions differ","inventory","old-new new-old"]],"conflict",["east","inventory","west"]],
+ ["Telemetry · time",["up-up","up-down","down-up","down-down"],[
+  ["09:00 healthy","first","up-up up-down"],["09:05 unhealthy","second","up-down down-down"]],"compatible",[]],
+ ["Warning · one copied feed",["flag","clear"],[
+  ["Screen one shows a flag","feed display-a","flag"],["Screen two repeats that flag","feed display-b","flag"],["Independent archive reports clear for that same flag","archive","clear"]],"conflict",["archive","feed"]],
+ ["Warning · a gap",["flag","clear"],[
+  ["One report says flag","report","flag"],["Second log unavailable","offline","flag clear"]],"compatible",[]],
+ ["Grappling · sequence",["in-in","in-out","out-in","out-out"],[
+  ["Underhook present before the turn","start","in-in in-out"],["Underhook absent after the turn","end","in-out out-out"]],"compatible",[]],
+ ["Grappling · timing",["abc","acb","bac","bca","cab","cba"],[
+  ["Grip A precedes turn B","camera","abc acb cab"],["Turn B precedes step C","coach","abc bac bca"],["Step C precedes grip A","athlete","cab cba bca"]],"conflict",["athlete","camera","coach"]],
+ ["Vault · two clocks",["early","late"],[
+  ["Entry before noon","clock-a","early"],["Entry after noon","clock-b","late"]],"conflict",["clock-a","clock-b"]],
+ ["Vault · copied alibis",["inside","outside"],[
+  ["Station record places Pat outside","station","outside"],["Summary repeats station","station summary","outside"],["Guard saw Pat inside at that instant","guard","inside"],["Independent photo places Pat inside","photo","inside"]],"conflict",["station"]],
+ ["Customer · promises",["12-12","12-19","19-12","19-19"],[
+  ["Buyer saved June 12","buyer","12-12 12-19"],["Seller saved June 19","seller","12-19 19-19"]],"compatible",[]],
+ ["Customer · one contract date",["12","19"],[
+  ["Buyer reports signed date June 12","buyer","12"],["Seller reports signed date June 19","seller","19"]],"conflict",["buyer","seller"]],
+ ["Negative control · calendars incorrectly mapped to one date",["12","19"],[
+  ["Buyer saved June 12","buyer","12"],["Seller saved June 19","seller","19"]],"compatible",[]]
+]

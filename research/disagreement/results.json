@@ -1,0 +1,180 @@
+[
+  {
+    "title": "Friends · tone",
+    "states": 4,
+    "changes": 4,
+    "label": "compatible",
+    "pairwise": "compatible",
+    "verdict": "compatible",
+    "possible": [
+      "both"
+    ],
+    "minimum": [],
+    "match": true
+  },
+  {
+    "title": "Friends · the recording",
+    "states": 4,
+    "changes": 4,
+    "label": "conflict",
+    "pairwise": "conflict",
+    "verdict": "conflict",
+    "possible": [],
+    "minimum": [
+      "kit",
+      "mara"
+    ],
+    "match": true
+  },
+  {
+    "title": "Telemetry · deployment",
+    "states": 8,
+    "changes": 12,
+    "label": "conflict",
+    "pairwise": "compatible",
+    "verdict": "conflict",
+    "possible": [],
+    "minimum": [
+      "east",
+      "inventory",
+      "west"
+    ],
+    "match": true
+  },
+  {
+    "title": "Telemetry · time",
+    "states": 4,
+    "changes": 4,
+    "label": "compatible",
+    "pairwise": "compatible",
+    "verdict": "compatible",
+    "possible": [
+      "up-down"
+    ],
+    "minimum": [],
+    "match": true
+  },
+  {
+    "title": "Warning · one copied feed",
+    "states": 16,
+    "changes": 32,
+    "label": "conflict",
+    "pairwise": "conflict",
+    "verdict": "conflict",
+    "possible": [],
+    "minimum": [
+      "archive",
+      "feed"
+    ],
+    "match": true
+  },
+  {
+    "title": "Warning · a gap",
+    "states": 4,
+    "changes": 4,
+    "label": "compatible",
+    "pairwise": "compatible",
+    "verdict": "compatible",
+    "possible": [
+      "flag"
+    ],
+    "minimum": [],
+    "match": true
+  },
+  {
+    "title": "Grappling · sequence",
+    "states": 4,
+    "changes": 4,
+    "label": "compatible",
+    "pairwise": "compatible",
+    "verdict": "compatible",
+    "possible": [
+      "in-out"
+    ],
+    "minimum": [],
+    "match": true
+  },
+  {
+    "title": "Grappling · timing",
+    "states": 8,
+    "changes": 12,
+    "label": "conflict",
+    "pairwise": "compatible",
+    "verdict": "conflict",
+    "possible": [],
+    "minimum": [
+      "athlete",
+      "camera",
+      "coach"
+    ],
+    "match": true
+  },
+  {
+    "title": "Vault · two clocks",
+    "states": 4,
+    "changes": 4,
+    "label": "conflict",
+    "pairwise": "conflict",
+    "verdict": "conflict",
+    "possible": [],
+    "minimum": [
+      "clock-a",
+      "clock-b"
+    ],
+    "match": true
+  },
+  {
+    "title": "Vault · copied alibis",
+    "states": 16,
+    "changes": 32,
+    "label": "conflict",
+    "pairwise": "conflict",
+    "verdict": "conflict",
+    "possible": [],
+    "minimum": [
+      "station"
+    ],
+    "match": true
+  },
+  {
+    "title": "Customer · promises",
+    "states": 4,
+    "changes": 4,
+    "label": "compatible",
+    "pairwise": "compatible",
+    "verdict": "compatible",
+    "possible": [
+      "12-19"
+    ],
+    "minimum": [],
+    "match": true
+  },
+  {
+    "title": "Customer · one contract date",
+    "states": 4,
+    "changes": 4,
+    "label": "conflict",
+    "pairwise": "conflict",
+    "verdict": "conflict",
+    "possible": [],
+    "minimum": [
+      "buyer",
+      "seller"
+    ],
+    "match": true
+  },
+  {
+    "title": "Negative control · calendars incorrectly mapped to one date",
+    "states": 4,
+    "changes": 4,
+    "label": "compatible",
+    "pairwise": "conflict",
+    "verdict": "conflict",
+    "possible": [],
+    "minimum": [
+      "buyer",
+      "seller"
+    ],
+    "match": false
+  }
+]
