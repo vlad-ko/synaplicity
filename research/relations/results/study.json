@@ -1,0 +1,439 @@
+{
+ "X3 one pass with exceptions": {
+  "conclusions": 1648,
+  "wrong": 183,
+  "missed_one": 88,
+  "named_one_too_many": 96
+ },
+ "C1 accounts": {
+  "cases": 1500,
+  "wrong": 0,
+  "not smallest first": 0,
+  "conflicting": 370,
+  "no pair shows it": 69,
+  "smallest": {
+   "2": 301,
+   "3": 64,
+   "4": 5
+  }
+ },
+ "C1 with conditions": {
+  "cases": 300,
+  "wrong": 0,
+  "conflicting": 64,
+  "no pair shows it": 6
+ },
+ "C2 views": {
+  "2": {
+   "conflicts": 2,
+   "coherent_views": "2^2",
+   "ms": 0.75
+  },
+  "10": {
+   "conflicts": 10,
+   "coherent_views": "2^10",
+   "ms": 2.19
+  },
+  "100": {
+   "conflicts": 100,
+   "coherent_views": "2^100",
+   "ms": 21.44
+  },
+  "1000": {
+   "conflicts": 1000,
+   "coherent_views": "2^1000",
+   "ms": 261.52
+  }
+ },
+ "T1 translations": {
+  "asked": 1500,
+  "wrong": 0,
+  "own asked": 1200,
+  "own conclusion moved": 0,
+  "joint differs from own": 546,
+  "the other translation says otherwise": 256
+ },
+ "T2 public limits": {
+  "cases": 3000,
+  "joint contradiction": 1031,
+  "wrong": 0
+ },
+ "T2 size": {
+  "10": {
+   "limits": 12,
+   "bytes": 230,
+   "ms": 0.18
+  },
+  "100": {
+   "limits": 12,
+   "bytes": 232,
+   "ms": 1.44
+  },
+  "1000": {
+   "limits": 12,
+   "bytes": 229,
+   "ms": 15.09
+  },
+  "10000": {
+   "limits": 12,
+   "bytes": 233,
+   "ms": 240.75
+  }
+ },
+ "T3 scaled": {
+  "handed over": 300,
+  "asked": 300,
+  "still answers without it": 300
+ },
+ "I1 against #79": {
+  "asked": 3000,
+  "differs": 0,
+  "handed over": 0
+ },
+ "X1 100 layers of exceptions": {
+  "ms": 12.22,
+  "wrong": 0
+ },
+ "X1 1000 layers of exceptions": {
+  "ms": 1558.93,
+  "wrong": 0
+ },
+ "C1 100 accounts": {
+  "accounts": 105,
+  "any_conflict_ms": 0.54,
+  "its_size": 5,
+  "smallest_ms": 14.96,
+  "smallest": 5
+ },
+ "C1 1000 accounts": {
+  "accounts": 1007,
+  "any_conflict_ms": 1.38,
+  "its_size": 7,
+  "smallest_ms": 61.7,
+  "smallest": 7
+ },
+ "G4 stretch 1": {
+  "both": {
+   "median_ms": 0.65,
+   "first_ms": 27.5,
+   "answers": [
+    "open",
+    "must",
+    "must",
+    "open",
+    "open",
+    "open",
+    "must",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open"
+   ],
+   "used": {
+    "forward": 12,
+    "solver": 0
+   }
+  },
+  "solver": {
+   "median_ms": 12.24,
+   "first_ms": 48.6,
+   "answers": [
+    "open",
+    "must",
+    "must",
+    "open",
+    "open",
+    "open",
+    "must",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open"
+   ],
+   "used": {
+    "forward": 0,
+    "solver": 12
+   }
+  },
+  "z3": {
+   "median_ms": 12.4,
+   "first_ms": 206.6,
+   "answers": [
+    "open",
+    "must",
+    "must",
+    "open",
+    "open",
+    "open",
+    "must",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open"
+   ],
+   "used": {
+    "forward": 0,
+    "solver": 12
+   }
+  }
+ },
+ "G4 stretch 1000": {
+  "both": {
+   "median_ms": 0.68,
+   "first_ms": 26.5,
+   "answers": [
+    "open",
+    "must",
+    "must",
+    "open",
+    "open",
+    "open",
+    "must",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open"
+   ],
+   "used": {
+    "forward": 12,
+    "solver": 0
+   }
+  },
+  "solver": {
+   "median_ms": 6.18,
+   "first_ms": 35.7,
+   "answers": [
+    "open",
+    "must",
+    "must",
+    "open",
+    "open",
+    "open",
+    "must",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open"
+   ],
+   "used": {
+    "forward": 0,
+    "solver": 12
+   }
+  },
+  "z3": {
+   "median_ms": 11.87,
+   "first_ms": 200.6,
+   "answers": [
+    "open",
+    "must",
+    "must",
+    "open",
+    "open",
+    "open",
+    "must",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open"
+   ],
+   "used": {
+    "forward": 0,
+    "solver": 12
+   }
+  }
+ },
+ "G4 stretch 1000000": {
+  "both": {
+   "median_ms": 0.69,
+   "first_ms": 32.1,
+   "answers": [
+    "open",
+    "must",
+    "must",
+    "open",
+    "open",
+    "open",
+    "must",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open"
+   ],
+   "used": {
+    "forward": 12,
+    "solver": 0
+   }
+  },
+  "solver": {
+   "median_ms": 5.8,
+   "first_ms": 37.9,
+   "answers": [
+    "open",
+    "must",
+    "must",
+    "open",
+    "open",
+    "open",
+    "must",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open"
+   ],
+   "used": {
+    "forward": 0,
+    "solver": 12
+   }
+  },
+  "z3": {
+   "median_ms": 12.91,
+   "first_ms": 189.0,
+   "answers": [
+    "open",
+    "must",
+    "must",
+    "open",
+    "open",
+    "open",
+    "must",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open"
+   ],
+   "used": {
+    "forward": 0,
+    "solver": 12
+   }
+  }
+ },
+ "G5 1000 quantities, 3000 relations": {
+  "both": {
+   "median_ms": 0.9,
+   "first_ms": 445.4,
+   "used": {
+    "forward": 12,
+    "solver": 0
+   }
+  },
+  "z3": {
+   "median_ms": 49.96,
+   "first_ms": 796.1,
+   "used": {
+    "forward": 0,
+    "solver": 12
+   }
+  },
+  "same answers": true
+ },
+ "G5 10000 quantities, 30000 relations": {
+  "both": {
+   "stopped": "time"
+  },
+  "z3": {
+   "stopped": "time"
+  },
+  "same answers": null
+ },
+ "either-or 20": {
+  "both": {
+   "median_ms": 0.33,
+   "first_ms": 31.0,
+   "answers": [
+    "open",
+    "open",
+    "open",
+    "must",
+    "must",
+    "must",
+    "open",
+    "must",
+    "must",
+    "must",
+    "open",
+    "must"
+   ],
+   "used": {
+    "forward": 12,
+    "solver": 0
+   }
+  },
+  "z3": {
+   "median_ms": 15.19,
+   "first_ms": 211.1,
+   "answers": [
+    "open",
+    "open",
+    "open",
+    "must",
+    "must",
+    "must",
+    "open",
+    "must",
+    "must",
+    "must",
+    "open",
+    "must"
+   ],
+   "used": {
+    "forward": 0,
+    "solver": 12
+   }
+  }
+ },
+ "either-or 200": {
+  "both": {
+   "median_ms": 0.74,
+   "first_ms": 1693.2,
+   "answers": [
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "must",
+    "open",
+    "open",
+    "open",
+    "open",
+    "must"
+   ],
+   "used": {
+    "forward": 11,
+    "solver": 1
+   }
+  },
+  "z3": {
+   "median_ms": 17.95,
+   "first_ms": 298.0,
+   "answers": [
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "open",
+    "must",
+    "open",
+    "open",
+    "open",
+    "open",
+    "must"
+   ],
+   "used": {
+    "forward": 0,
+    "solver": 12
+   }
+  }
+ }
+}

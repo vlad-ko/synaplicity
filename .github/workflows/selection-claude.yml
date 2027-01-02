@@ -1,0 +1,25 @@
+name: Evidence selection (Claude)
+on:
+  push:
+    paths: ['research/selection-claude/**', 'research/scale/**', '.github/workflows/selection-claude.yml']
+  pull_request:
+    paths: ['research/selection-claude/**', 'research/scale/**', '.github/workflows/selection-claude.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: research/selection-claude
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python3 absence.py
+      - run: python3 small.py

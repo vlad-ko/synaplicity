@@ -1,0 +1,3 @@
+DIFFERENT Negative control · calendars incorrectly mapped to one date [['buyer', 'seller']] ['buyer', 'seller'] []
+12 of 13 of Codex's labels match, 84 states checked against its direct scan, 0 wrong
+bad mapping: [['Kit', 'Mara', 'the calendars mean the same date']] | withdrawn: ruled out must must

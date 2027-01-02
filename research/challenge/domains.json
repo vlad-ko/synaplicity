@@ -1,0 +1,14 @@
+{
+ "warning": {"removed": "the third screen may copy the feed", "from": "warning", "set": {"screen3": "radar", "origins": ["count", ["or", "screen1", "screen2"], "screen3"]}, "drop": ["copy3"], "definitions": ["minute", "origins"], "unlocked": ["screen3"],
+  "evidence": {"lit": {"says": ["and", "screen1@1", "screen2@1", "screen3@1"]}, "radar-sound": {"says": ["not", "fault"]}},
+  "truth": {"threat": false, "drill": true, "fault": false, "copy3": true}, "ask": "threat", "look": [["radar", 1], ["feed", 1], ["siren", 2], ["recalled", 3], ["drill", 0]]},
+ "service": {"removed": "the probe may have been muted", "from": "service", "set": {"probe": ["<", 3, "queue"]}, "drop": ["muted"], "definitions": [], "unlocked": ["probe"],
+  "evidence": {"probe-quiet": {"says": ["not", "probe@3"]}},
+  "truth": {"bad": true, "muted": true}, "ask": "bad", "look": [["queue", 3], ["retries", 3], ["slow", 1], ["outage", 5], ["probe", 5]]},
+ "conversation": {"removed": "she may never have heard of the custom", "from": "conversation", "set": {"memory": ["if", "custom", ["word", "it meant tea"], ["word", "it meant nothing"]]}, "drop": [], "definitions": [], "unlocked": ["memory"],
+  "evidence": {"said": {"says": "line@1"}, "tea-custom": {"says": "custom"}},
+  "truth": {"custom": true, "heard": false, "watched": true, "wants": true, "kind": false, "timer": false}, "ask": "coming@1", "look": [["memory", 1], ["line", 2], ["kitview", 1], ["wants", 0]]},
+ "grappling": {"removed": "the partner reacts to weight", "from": "grappling", "set": {"posted": "post-light"}, "drop": ["post-heavy"], "definitions": ["moment"], "unlocked": ["posted"],
+  "evidence": {"hip-at-10": {"says": ["=", "hip0", 10]}, "posts-when-light": {"says": "post-light"}},
+  "truth": {"hip0": 10, "post-light": true, "post-heavy": false}, "ask": "swept@5", "look": [["posted", 2], ["lean", 2], ["heavy", 2], ["hip", 2]]}
+}
