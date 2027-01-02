@@ -1,0 +1,8 @@
+8 duplicate pairs, cost 8 seconds 0.00056
+12 duplicate pairs, cost 12 seconds 0.01091
+16 duplicate pairs, cost 16 seconds 0.18507
+20 duplicate pairs, cost 20 seconds 3.09341
+24 duplicate pairs, incomplete (5s)
+0 origin ids {'status': 'blind', 'cost': None, 'checks': [], 'gaps': [(3, 0, 2), (3, 0, 2)], 'calls': 2}
+1 origin ids {'status': 'blind', 'cost': None, 'checks': [], 'gaps': [(3, 0, 2), (4, 0, 2)], 'calls': 2}
+2 origin ids {'status': 'extend', 'cost': 2, 'checks': [4, 3], 'gaps': [(3, 0, 2)], 'calls': 4}

@@ -1,0 +1,7 @@
+Z3 5.5.0
+sparse 10 cost 2 calls 3 seconds 0.10031
+sparse 100 cost 2 calls 3 seconds 0.15323
+sparse 1000 cost 2 calls 3 seconds 0.11748
+parity 6 cost 6 calls 7 seconds 0.05088
+parity 10 cost 10 calls 11 seconds 0.04491
+parity 14 cost 14 calls 15 seconds 0.06029

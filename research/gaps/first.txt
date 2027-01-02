@@ -1,0 +1,18 @@
+Friends · did they both recognize the reference? extend 2 ['ask Kit', 'ask Mara']
+  identical on 1 {'mara': 0, 'kit': 0, 'laugh': 0} {'mara': 1, 'kit': 1, 'laugh': 0}
+Telemetry · did versions differ? current 2 ['west version', 'east version']
+Warning · are the two displays independent in this model? blind None []
+  identical on 2 {'shared': 0, 'a': 0, 'b': 0} {'shared': 1, 'a': 0, 'b': 0}
+  identical on 3 {'shared': 0, 'a': 0, 'b': 0} {'shared': 1, 'a': 0, 'b': 0}
+Grappling · was the grip present before and gone after? extend 3 ['earlier angle', 'end frame']
+  identical on 1 {'before': 0, 'after': 0} {'before': 1, 'after': 0}
+Vault · did the two clocks agree after offset correction? extend 4 ['calibration bit', 'second tick', 'first tick']
+  identical on 2 {'first': 0, 'second': 0, 'offset': 0} {'first': 0, 'second': 0, 'offset': 1}
+Contract · does the selected record show acceptance? extend 3 ['which revision governs', 'signed entry', 'draft entry']
+  identical on 2 {'draft': 0, 'signed': 1, 'useSigned': 0} {'draft': 0, 'signed': 1, 'useSigned': 1}
+Settled settled 0 []
+Conflict conflict None []
+Counter({'greedy cost': 1826, 'optimal cost': 1559, 'blind': 122, 'current': 113, 'overpay': 107, 'extend': 65})
+median us, implicit and explicit 45.799 1914.5655000000002
+allowed shared-source states [0] {'status': 'settled', 'cost': 0, 'checks': [], 'gaps': [], 'calls': 1}
+allowed shared-source states [0, 1] {'status': 'blind', 'cost': None, 'checks': [], 'gaps': [(2, 0, 1), (2, 0, 1)], 'calls': 2}
