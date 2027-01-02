@@ -35,8 +35,10 @@ def world(seed,n=5000,rest=.7,groups=0,inside=.9,hubs=False,reasons=1,object_=.3
 def look(W,late):
     """One pass. A late service may withdraw or replace what it sent, or object where it is allowed to."""
     late=set(late); R=list(W['R']); M=[o in late for o in W['own']]
+    R+=[((h,),(x,),()) for (h,),a,u in W['R'] if h!=CLASH and h//2 in late for x in(*a,*u)] # a new record may rest on anything its service may read, and drag that into a dispute
+    for s in late: R+=[((2*s,),(),()),((2*s+1,),(),())]
+    M+=[True]*(len(R)-len(M))
     for s in late:
-        R+=[((2*s,),(),()),((2*s+1,),(),())]; M+=[True,True]
         if s in W['may']: R.append(W['may'][s]); M.append(True)
     return Whole(R,M)
 def open_(W,late): w=look(W,late); return [i for i in range(W['N']) if w.says(i) is None]
