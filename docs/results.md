@@ -74,3 +74,9 @@ In [Which Friday?](https://github.com/vlad-ko/unspoken-geometry/pull/44), ask wh
 For a compact result, give the first permitted check, its cost, the remaining budget and the coverage of the whole plan under stated weights. Link to the alternative branches and the evidence revision. After a check, recompute from the surviving possibilities. The coverage fraction measures how often the plan settles the question. It says nothing about which answer will win.
 
 A caller can run out of checks while a decisive observation remains available. Keep this separate from an indeterminate question. [R8](https://github.com/vlad-ko/synaplicity/tree/67f09cbbba2f9ac1cd989a3df6036b5fbf87a349/research/next-check) assumes truthful accessible observations and small explicit worlds.
+
+## Can the question survive without the mapping?
+
+A buyer saved June 12 and a seller saved June 19. Under a common calendar their saved dates differ. Identifying them as one signed contract field creates a conflict. What the contract says remains unresolved.
+
+In [R10](https://github.com/vlad-ko/synaplicity/tree/4508e10eb92a53c586ca40b6e41131750c1f0713/research/maps) a single dispute status hid useful answers. Keep the exact question, the verdict and its basis separate from translation issues. A caller can inspect a named alternative or withdraw it without erasing the records. If the comparison needs an unverified conversion or identity, withhold the cross-model verdict. A conditional answer must name its assumptions. The prototype accepts the author's choice of coordinate system and cannot check its meaning.
