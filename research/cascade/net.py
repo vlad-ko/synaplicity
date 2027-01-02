@@ -28,7 +28,7 @@ def world(seed,n=5000,rest=.7,groups=0,inside=.9,hubs=False,reasons=1,object_=.3
     may={}
     for s in range(n):
         if r.random()<object_:
-            x=pick(2*s); y=pick(2*s)
+            x,y=(r.randrange(N),r.randrange(N)) if order else (pick(2*s),pick(2*s))
             if x!=y: may[s]=((CLASH,),(x,y),()); 
             if x!=y and r.random()<fire: R.append(may[s]); own.append(s)
     return dict(R=R,own=own,may=may,n=n,N=N)

@@ -1,0 +1,2 @@
+{"questions": 2465, "someone late": 2215, "settled here": 916, "#88 calls it a dispute though it follows every way": 0, "wrong": 0, "#88 ran out": 199, "#88 settles": 639, "both settle": 613, "#88 settles it as a dispute": 17, "missed, and not a dispute": 9, "settled here only": 74}
+{"questions": 2509, "someone late": 2241, "settled here": 1003, "#88 calls it a dispute though it follows every way": 0, "wrong": 0, "#88 settles": 714, "both settle": 689, "#88 settles it as a dispute": 20, "missed, and not a dispute": 5, "#88 ran out": 188, "settled here only": 82}
