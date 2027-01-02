@@ -98,7 +98,7 @@ class Net:
         if one([]) is None and not R.except_: return 'broken'
         C,found=E.conflicts(on,tries=5*limit)
         if any(isinstance(g,tuple) for g in found): return 'stopped'
-        if not C: return 'broken'
+        if not C or any(not c for c in C): return 'broken' # records nobody disputes contradict each other
         from pysat.examples.hitman import Hitman
         s.conflicts=C; out=set(); n=0
         with Hitman(bootstrap_with=C,solver='g4',htype='lbx') as H:
