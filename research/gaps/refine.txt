@@ -1,0 +1,4 @@
+median us, explicit masks / original / compressed 27.827 22.8945 31.0415
+20 pairs compressed seconds 0.001053
+24 pairs compressed seconds 0.00141
+50 pairs compressed seconds 0.007246

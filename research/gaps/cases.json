@@ -1,0 +1,257 @@
+[
+  [
+    "Friends · did they both recognize the reference?",
+    [
+      "mara",
+      "kit",
+      "laugh"
+    ],
+    1,
+    [
+      "and",
+      "mara",
+      "kit"
+    ],
+    [
+      [
+        "laughter",
+        1,
+        "laugh"
+      ]
+    ],
+    [
+      [
+        "ask Mara",
+        1,
+        "mara"
+      ],
+      [
+        "ask Kit",
+        1,
+        "kit"
+      ]
+    ],
+    "extend",
+    2
+  ],
+  [
+    "Telemetry · did versions differ?",
+    [
+      "east",
+      "west"
+    ],
+    1,
+    [
+      "xor",
+      "east",
+      "west"
+    ],
+    [
+      [
+        "east version",
+        1,
+        "east"
+      ],
+      [
+        "west version",
+        1,
+        "west"
+      ],
+      [
+        "signed comparison",
+        4,
+        [
+          "xor",
+          "east",
+          "west"
+        ]
+      ]
+    ],
+    [],
+    "current",
+    2
+  ],
+  [
+    "Warning · are the two displays independent in this model?",
+    [
+      "shared",
+      "a",
+      "b"
+    ],
+    [
+      "or",
+      [
+        "not",
+        "shared"
+      ],
+      [
+        "eq",
+        "a",
+        "b"
+      ]
+    ],
+    [
+      "not",
+      "shared"
+    ],
+    [
+      [
+        "display A",
+        1,
+        "a"
+      ],
+      [
+        "display B",
+        1,
+        "b"
+      ]
+    ],
+    [
+      [
+        "repeat A",
+        1,
+        "a"
+      ]
+    ],
+    "blind",
+    null
+  ],
+  [
+    "Grappling · was the grip present before and gone after?",
+    [
+      "before",
+      "after"
+    ],
+    1,
+    [
+      "and",
+      "before",
+      [
+        "not",
+        "after"
+      ]
+    ],
+    [
+      [
+        "end frame",
+        1,
+        "after"
+      ]
+    ],
+    [
+      [
+        "earlier angle",
+        2,
+        "before"
+      ]
+    ],
+    "extend",
+    3
+  ],
+  [
+    "Vault · did the two clocks agree after offset correction?",
+    [
+      "first",
+      "second",
+      "offset"
+    ],
+    1,
+    [
+      "eq",
+      "first",
+      [
+        "xor",
+        "second",
+        "offset"
+      ]
+    ],
+    [
+      [
+        "first tick",
+        1,
+        "first"
+      ],
+      [
+        "second tick",
+        1,
+        "second"
+      ]
+    ],
+    [
+      [
+        "calibration bit",
+        2,
+        "offset"
+      ]
+    ],
+    "extend",
+    4
+  ],
+  [
+    "Contract · does the selected record show acceptance?",
+    [
+      "draft",
+      "signed",
+      "useSigned"
+    ],
+    1,
+    [
+      "if",
+      "useSigned",
+      "signed",
+      "draft"
+    ],
+    [
+      [
+        "draft entry",
+        1,
+        "draft"
+      ],
+      [
+        "signed entry",
+        1,
+        "signed"
+      ]
+    ],
+    [
+      [
+        "which revision governs",
+        1,
+        "useSigned"
+      ]
+    ],
+    "extend",
+    3
+  ],
+  [
+    "Settled",
+    [
+      "x"
+    ],
+    "x",
+    "x",
+    [],
+    [],
+    "settled",
+    0
+  ],
+  [
+    "Conflict",
+    [
+      "x"
+    ],
+    [
+      "and",
+      "x",
+      [
+        "not",
+        "x"
+      ]
+    ],
+    "x",
+    [],
+    [],
+    "conflict",
+    null
+  ]
+]
