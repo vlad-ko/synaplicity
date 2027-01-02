@@ -363,7 +363,7 @@ class Question:
         low,up=s.applies(on); a=s.one(low,q)
         if low==up or a in('must','ruled out','contradiction'): return a
         return a if s.one(up,q)==a else 'undecided'
-    def conflicts(s,on,most=1000,smallest=False):
+    def conflicts(s,on,most=1000,smallest=False,tries=None):
         """Groups of switches that can't all be right, smallest first. Exceptions are settled once, with everything on."""
         from pysat.examples.hitman import Hitman
         on=list(on); active,_=s.applies(on); out=[]; fixes=[]
@@ -372,15 +372,19 @@ class Question:
             if F.bad is None and (s.engine!='solver' and F.witness() is not None or s.solver().possible(g)): continue
             by={}; free=[i for i in g if s.R.switch[i] is None]
             for i in g: by.setdefault(s.R.switch[i],[]).append(i)
-            mine=[w for w in on if w in by]
+            mine=[w for w in on if w in by]; left=tries
             def bad(c):
+                nonlocal left
                 A=[*free,*[i for w in c for i in by[w]]]; F=Fast(s.R,A)
+                if left is not None: left-=1+len(A)//20
                 if F.bad is not None: return True
                 return False if F.witness() is not None else not s.solver().possible(A)
             got=[]; lacks=[]
             with Hitman(solver='g4',htype='sorted') as H:
                 pick=[]
                 while len(got)<most:
+                    if left is not None:
+                        if left<0: lacks=('stopped',mine); break # the caller asked for a limit, and this tangle is past it
                     if bad(pick):
                         got.append(sorted(pick)); H.block(pick)
                         if smallest: break
