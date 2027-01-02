@@ -5,7 +5,7 @@ Needs, heads and questions are statements (any text) or relations between quanti
 Every relation is 'x - y <= c', kept as a graph. A contradiction is a loop that adds up to less than nothing.
 Quantities are whole numbers in one unit. Nothing here lists their values. The solver is imported only when it is needed."""
 import heapq,re
-REL=re.compile(r'^\s*([\w\' ]+?)\s*(?:([+-])\s*(\d+))?\s*(<=|>=|!=|=|<|>)\s*(?:(\d+)\s*\*\s*)?([\w\' ]*?)\s*(?:([+-])?\s*(\d+))?\s*$')
+REL=re.compile(r'^\s*([\w\' ]+?)\s*(?:([+-])\s*(\d+))?\s*(<=|>=|!=|=|<|>)\s*(?:(\d+)\s*\*\s*)?([\w\' ]+?)\s*(?:([+-])\s*(\d+))?\s*$')
 ZERO='0'; CLASH='clash'
 class Scaled(Exception): pass
 def relation(t):
@@ -13,9 +13,10 @@ def relation(t):
     if isinstance(t,tuple): return [t]
     m=REL.match(t)
     if not m: return None
-    x,s1,n1,op,k,y,s2,n2=m.groups(); y=y.strip()
-    if re.fullmatch(r'\d+',y) and not n2: y,n2,s2='',y,'+'
-    a=int(n1 or 0)*(-1 if s1=='-' else 1); b=int(n2 or 0)*(-1 if s2=='-' else 1); c=b-a; y=y or ZERO
+    x,s1,n1,op,k,y,s2,n2=m.groups(); a=int(n1 or 0)*(-1 if s1=='-' else 1); b=int(n2 or 0)*(-1 if s2=='-' else 1)
+    if re.fullmatch(r'\d+',y): b+=int(y); y=ZERO
+    if re.fullmatch(r'\d+',x): a+=int(x); x=ZERO
+    c=b-a
     if k and int(k)!=1: raise Scaled(t)
     return {'<=':[(x,y,c)],'<':[(x,y,c-1)],'>=':[(y,x,-c)],'>':[(y,x,-c-1)],'=':[(x,y,c),(y,x,-c)],'!=':('!=',x,y,c)}[op]
 opposite=lambda r:(r[1],r[0],-r[2]-1)

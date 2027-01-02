@@ -1,0 +1,125 @@
+{
+ "D4 10 separate disputes": {
+  "find_disputes_ms": 27.3,
+  "answer_ms": 0.3,
+  "answer": "must",
+  "grade": "stands",
+  "inside_a_dispute": [
+   "must",
+   "stands either way",
+   0.8
+  ]
+ },
+ "D4 100 separate disputes": {
+  "find_disputes_ms": 26.7,
+  "answer_ms": 1.2,
+  "answer": "must",
+  "grade": "stands",
+  "inside_a_dispute": [
+   "must",
+   "stands either way",
+   2.4
+  ]
+ },
+ "D4 1000 separate disputes": {
+  "find_disputes_ms": 298.2,
+  "answer_ms": 18.8,
+  "answer": "must",
+  "grade": "stands",
+  "inside_a_dispute": [
+   "must",
+   "stands either way",
+   19.3
+  ]
+ },
+ "D5 4 disputes tangled in one question": [
+  {
+   "answer": "must",
+   "grade": "stands either way",
+   "ms": 3.0
+  },
+  {
+   "answer": "must",
+   "grade": "stands either way",
+   "ms": 5.7
+  }
+ ],
+ "D5 8 disputes tangled in one question": [
+  {
+   "answer": "must",
+   "grade": "stands either way",
+   "ms": 31.1
+  },
+  {
+   "answer": "must",
+   "grade": "stands either way",
+   "ms": 163.2
+  }
+ ],
+ "D5 10 disputes tangled in one question": [
+  {
+   "answer": "must",
+   "grade": "stands either way",
+   "ms": 142.3
+  },
+  {
+   "answer": null,
+   "grade": "stopped: too many views",
+   "ms": 289.6
+  }
+ ],
+ "D5 13 disputes tangled in one question": [
+  {
+   "answer": null,
+   "grade": "stopped: too many views",
+   "ms": 348.0
+  },
+  {
+   "answer": null,
+   "grade": "stopped: too many views",
+   "ms": 265.3
+  }
+ ],
+ "D5 30 disputes tangled in one question": [
+  {
+   "answer": null,
+   "grade": "stopped: too many views",
+   "ms": 764.0
+  },
+  {
+   "answer": null,
+   "grade": "stopped: too many views",
+   "ms": 302.9
+  }
+ ],
+ "D5 200 disputes tangled in one question": [
+  {
+   "answer": null,
+   "grade": "stopped: too many views",
+   "ms": 1620.1
+  },
+  {
+   "answer": null,
+   "grade": "stopped: too many views",
+   "ms": 771.6
+  }
+ ],
+ "predicted failures": {
+  "false_completeness": {
+   "told": "must, settled",
+   "after": "open"
+  },
+  "out_of_turn": {
+   "before": "settled",
+   "after": "open"
+  }
+ },
+ "a contract": [
+  "must, so far, waiting for mail room",
+  "must, settled",
+  "must, so far, waiting for mail room",
+  "open, so far, waiting for mail room",
+  "open, settled",
+  "about day 1 still: must, settled"
+ ]
+}
