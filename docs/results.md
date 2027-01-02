@@ -92,3 +92,9 @@ Keep the current answer open until evidence arrives. A proposed check must stay 
 In [R13](https://github.com/vlad-ko/synaplicity/tree/05a433f9b86f78524f5782d410d7594573504b4b/research/authority), a recommendation names an eligible provider, question, subject and revision. The proposed cost covers the fixed set. A response can shorten it. Revalidate the grant before using a late answer. A silent source removes an option for this attempt and supplies no negative evidence.
 
 If a plan promises to survive a source outage, state the failure model. Two mirrors of one registry can disappear together. A view with no guaranteed plan may still have a useful question. Keep hidden sources out of public explanations.
+
+## Could these sources share a mistake?
+
+In [R14](https://github.com/vlad-ko/synaplicity/tree/0374e21f5f94ac30b4c47a7954f14e55f0042cdb/research/corroboration), under an explicit one-fault assumption, a four-to-one vote settled an answer only while the four reports were assumed to fail separately. A shared cause made both answers possible. Return the fault budget, a reference to the dependency revision and the minimum number of faults needed for each answer. A minimum is a possible explanation. It cannot identify a liar or supply a probability.
+
+When neither answer fits the budget, flag a conflict with the assumptions. When both fit, keep the question open. Retain opposing evidence even for a decisive answer. Keep estimates learned from earlier audits separate from the logical verdict.

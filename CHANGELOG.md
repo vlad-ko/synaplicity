@@ -4,6 +4,10 @@ We want someone revisiting a decision to see what was known at the time. We owe 
 
 This log records changes in direction, including corrections. It is not a release list. The [charter](docs/charter.md) defines the current contract. The [research map](research/README.md) keeps the problems in view. The [roadmap](docs/roadmap.md) says what to test next.
 
+## 2027-01-02 · Preserve the assumptions behind corroboration
+
+In [R14](https://github.com/vlad-ko/synaplicity/tree/0374e21f5f94ac30b4c47a7954f14e55f0042cdb/research/corroboration), four reports could share one fault. Modeling that link reopened a mistaken verdict with all five reports unchanged. Keep authority, observed accuracy and fault assumptions separate. Historical weights helped in stable conditions and failed after a shift. Test using history to prioritize checks before considering stronger uses.
+
 ## 2027-01-02 · Keep permission and source availability separate
 
 In [R13](https://github.com/vlad-ko/synaplicity/tree/05a433f9b86f78524f5782d410d7594573504b4b/research/authority), a copied report could come from several providers and still disappear in one outage. Test recommendations against shared origins. A grant covers a specific claim, subject and revision. It cannot guarantee a truthful reply. The fixed plan sometimes asked the wrong question first. Adaptive ordering helped most under simulated outages. Keep it experimental.
