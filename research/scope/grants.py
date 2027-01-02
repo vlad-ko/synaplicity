@@ -124,7 +124,7 @@ class Desk:
         shapes+=[(w,p) for p in passes for w in sorted(late) if (w,p) not in shapes]; freed={h for h in held for p in passes if fits(p,book[2][h][1])}
         for n,(w,(act,about,given,reads)) in enumerate(shapes):
             need=norm((['x'],list(given),[]))[0][1] if given else (); hs=(CLASH,) if act=='forbid' else ((*sorted(about),0),) if act=='limit' else (about,)
-            for a,b in [((),())]+[x for r in reads for x in (((r,),()),((),(r,)))]: R.append((hs,need+a,b)); W.append(None); tag.append(('shape',n))
+            for a,b in [((),())]+[x for r in sorted(reads) for x in (((r,),()),((),(r,)))]: R.append((hs,need+a,b)); W.append(None); tag.append(('shape',n))
         s._k=k; s._r=(Net(R,W),tag,shapes,held,late,freed); return s._r
     def near(s,q,day):
         net,tag,shapes,held,late,freed=s.ready(day); I=net.region(q); return net,tag,shapes,held,late,freed,I
@@ -132,9 +132,9 @@ class Desk:
         """A shape as a short list of records it could produce that matter to this question: with nothing extra, resting on something nearby, or excused by it."""
         N0=Net(base,[None]*len(base)); inside={x for r in base for z in r for x in z if isinstance(x,str)}|{x for x in q if isinstance(x,str)}|{sh[1] for _,_,sh in shapes if sh[0]=='say'}; tests=[n for r in base for z in r[:2] for n in z if not isinstance(n,str) and n[0]!='!=']+[n for n in q if not isinstance(n,str)]; out=[]
         for n,who,(act,about,given,reads) in shapes:
-            need=norm((['x'],list(given),[]))[0][1] if given else (); near=[r for r in reads if r in inside]; extra=[((),())]+[((r,),()) for r in near]+[((),(r,)) for r in near]
+            need=norm((['x'],list(given),[]))[0][1] if given else (); near=[r for r in sorted(reads) if r in inside]; extra=[((),())]+[((r,),()) for r in near]+[((),(r,)) for r in near]
             if act=='forbid' and not given: extra=[e for e in extra if e[0]] # an objection has to name something
-            if act=='limit': comp={N0.find(z) for z in about if z!=ZERO}; hs=[(h,) for h in dict.fromkeys(x for t in tests if any(N0.find(z) in comp for z in parts(t)) for x in (t,opposite(t)))]
+            if act=='limit': comp={N0.find(z) for z in about if z!=ZERO}; x0,y0=sorted(about); hs=[(h,) for h in dict.fromkeys([(x0,y0,0),(y0,x0,-1)]+[x for t in tests if any(N0.find(z) in comp for z in parts(t)) for x in (t,opposite(t))])] # the first two contradict each other, for a quantity nobody has mentioned yet
             else: hs=[(CLASH if act=='forbid' else about,)]
             twice=act=='limit' or act=='forbid' and len(extra)>1 # two records from one authority can matter together: limits that clash with each other, or two objections
             for copy in range(2 if twice else 1): out+=[((h,need+a,b),who,('to come',n,copy)) for h in hs for a,b in extra]

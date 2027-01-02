@@ -56,7 +56,7 @@ def deliver(r,ev,services):
 def desk(grants,ev,enforce=True): D=Desk(['owner'],grants,enforce); [D.hear(e) for e in ev]; return D
 def sample(r,D,q,day,a,tries):
     """Look for a future, inside the grants, that changes the answer. True if one turns up."""
-    _,_,_,held,late=D.table(day); st=[k for k,(d,b) in D.standing(day).items() if b[0]=='rule' and k[0] in late]; sh=[(w,x) for w in late for x in D.future(w,day,day)]
+    _,_,_,held,late=D.table(day); st=[k for k,(d,b) in D.standing(day).items() if b[0]=='rule' and k[0] in late]; sh=[(w,x) for w in sorted(late) for x in D.future(w,day,day)]
     for _ in range(tries):
         X=Desk(D.roots,D.services,D.enforce); X.heard=dict(D.heard)
         for k in st:
