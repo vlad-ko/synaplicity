@@ -1,0 +1,2 @@
+cheats {"oversteps": 2560, "oversteps missed": 0, "would have mattered": 513, "held back: settled early": 1167, "held back: changed": 0, "trusted: settled early": 1157, "trusted: changed": 15} 
+scope {"jobs": 600, "does not cover": 0, "narrower tried": 2494, "a narrower one covers": 0, "another minimal one": 0, "unsettled questions": 322, "cut wrong": 0, "less authority settled less": 0, "can be settled by narrowing": 250, "several different largest safe authorities": 75} 

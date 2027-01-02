@@ -1,0 +1,11 @@
+[
+ {"domain":"warning","ask":"threat","evidence":["lit"],"arrived":["screen1","screen2","screen3"],"missing":["drill"],"expect":"waiting: the records might settle it","why":"An empty drill log proves it. A drill in the log leaves it open."},
+ {"domain":"warning","ask":"threat","evidence":["lit"],"arrived":["screen1","screen2","screen3"],"missing":["copy3"],"expect":"indeterminate: no record we keep could settle it","why":"The wiring diagram can't rule out a drill."},
+ {"domain":"service","ask":"bad","evidence":["probe-quiet"],"arrived":["probe"],"missing":["muted"],"expect":"waiting: the records might settle it","why":"If the probe was working, the release is fine. If it was muted, silence means nothing."},
+ {"domain":"service","ask":"bad","evidence":["probe-quiet"],"arrived":["probe"],"missing":["queue"],"expect":"waiting: the records will settle it","why":"The queue grows only if the release is bad."},
+ {"domain":"conversation","ask":"coming@1","evidence":["said"],"arrived":["line"],"missing":["heard","custom"],"expect":"waiting: the records will settle it","why":"She comes if she knows the custom and it means tea."},
+ {"domain":"conversation","ask":"coming@1","evidence":["said"],"arrived":["line"],"missing":["timer"],"expect":"indeterminate: no record we keep could settle it","why":"The timer says nothing about what she understood."},
+ {"domain":"grappling","ask":"swept@5","evidence":["hip-at-10"],"arrived":["hip0"],"missing":["post-heavy"],"expect":"waiting: the records will settle it","why":"Under heavy pressure, only the partner's heavy reaction matters."},
+ {"domain":"grappling","ask":"swept@5","evidence":["hip-at-10"],"arrived":["hip0"],"missing":["post-light"],"expect":"indeterminate: no record we keep could settle it","why":"How he reacts to light pressure never comes up."},
+ {"domain":"grappling","ask":"swept@5","evidence":["hip-at-8"],"arrived":["hip0"],"missing":["post-heavy"],"expect":"established false","why":"At 8 cm the pressure is never heavy, so the missing record can't matter."}
+]

@@ -1,0 +1,3 @@
+{"lookups": 12000, "about the past, knowing more": 7075, "wrong": 0, "grants that held": 19668, "grants that did not": 68432, "records checked": 27509, "records wrong": 0, "circles that held": 0}
+{"from today: asked": 17730, "from today: past answers moved": 0, "from today: what we believed then, moved": 0, "never valid: asked": 17730, "never valid: past answers moved": 764, "never valid: what we believed then, moved": 0}
+{"before": "must", "disputed": "depends", "dispute": [["auditor: no", "root: gA"]], "after_the_objection_is_withdrawn": "must", "about_day_1_still": "depends"}

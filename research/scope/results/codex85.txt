@@ -1,0 +1,7 @@
+wide                     provisional before ['renews', 'invoice', 'delivered', 'old']  changed after ['old']  held back []
+narrow, listed           provisional before ['old']  changed after ['old']  held back []
+narrow, only together    provisional before ['old']  changed after ['old']  held back []
+depends                  provisional before ['renews', 'invoice', 'old']  changed after ['renews', 'invoice', 'old']  held back []
+undeclared objection     provisional before []  changed after []  held back ['audit: x']
+declared number          provisional before ['renews', 'invoice']  changed after ['renews', 'invoice']  held back []
+undeclared number        provisional before []  changed after []  held back ['audit: x']

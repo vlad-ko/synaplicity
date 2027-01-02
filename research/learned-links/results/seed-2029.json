@@ -1,0 +1,184 @@
+{
+ "L1 false links, independent sources, 1000 episodes": {
+  "error rate 0.02": {
+   "direct": 0.0,
+   "neighbours": 0.0,
+   "rule from #63": 0.00725,
+   "usual test, looked at every time": 0.1815
+  },
+  "error rate 0.08": {
+   "direct": 0.00025,
+   "neighbours": 0.02525,
+   "rule from #63": 0.2045,
+   "usual test, looked at every time": 0.2685
+  },
+  "error rate 0.3": {
+   "direct": 0.002,
+   "neighbours": 0.037,
+   "rule from #63": 0.08725,
+   "usual test, looked at every time": 0.236
+  }
+ },
+ "L2 links found": {
+  "hidden cause in 30% of episodes": {
+   "50": {
+    "direct": 0.984,
+    "neighbours": 0.8915
+   },
+   "100": {
+    "direct": 1.0,
+    "neighbours": 0.9975
+   },
+   "200": {
+    "direct": 1.0,
+    "neighbours": 1.0
+   },
+   "500": {
+    "direct": 1.0,
+    "neighbours": 1.0
+   },
+   "2000": {
+    "direct": 1.0,
+    "neighbours": 1.0
+   }
+  },
+  "hidden cause in 10% of episodes": {
+   "50": {
+    "direct": 0.352,
+    "neighbours": 0.186
+   },
+   "100": {
+    "direct": 0.7205,
+    "neighbours": 0.6895
+   },
+   "200": {
+    "direct": 0.9905,
+    "neighbours": 0.9765
+   },
+   "500": {
+    "direct": 1.0,
+    "neighbours": 1.0
+   },
+   "2000": {
+    "direct": 1.0,
+    "neighbours": 1.0
+   }
+  },
+  "hidden cause in 3% of episodes": {
+   "50": {
+    "direct": 0.0165,
+    "neighbours": 0.0015
+   },
+   "100": {
+    "direct": 0.0585,
+    "neighbours": 0.054
+   },
+   "200": {
+    "direct": 0.151,
+    "neighbours": 0.311
+   },
+   "500": {
+    "direct": 0.583,
+    "neighbours": 0.764
+   },
+   "2000": {
+    "direct": 1.0,
+    "neighbours": 1.0
+   }
+  }
+ },
+ "L3 false links when error rates change": {
+  "a jump": {
+   "direct": 0.34425,
+   "neighbours": 0.02975,
+   "rule from #63": 0.97325,
+   "usual test, looked at every time": 0.999
+  },
+  "a slow rise": {
+   "direct": 0.0005,
+   "neighbours": 0.03075,
+   "rule from #63": 0.27825,
+   "usual test, looked at every time": 0.575
+  },
+  "waves": {
+   "direct": 0.00625,
+   "neighbours": 0.03275,
+   "rule from #63": 0.2235,
+   "usual test, looked at every time": 0.708
+  }
+ },
+ "L4 40 sources, 780 possible links, 10 real": {
+  "direct": {
+   "false_share": 0.0,
+   "true_links_found": 1.0
+  },
+  "neighbours": {
+   "false_share": 0.0009,
+   "true_links_found": 1.0
+  }
+ },
+ "a link that stops at episode 600": {
+  "believed at 600": 1.0,
+  "believed from the last 400 alone": 0.002,
+  "still believed at 1000 if old episodes are never retired": 1.0
+ },
+ "L5 and L6 fresh cases": {
+  "50 past episodes": {
+   "certain": 2069,
+   "wrong": 170,
+   "score_counting_sources": 0.68,
+   "score_with_learned_links": 0.729,
+   "wrong_ones_flagged": 0.182,
+   "right_ones_flagged": 0.021,
+   "established_answers_changed": 0
+  },
+  "150 past episodes": {
+   "certain": 2053,
+   "wrong": 196,
+   "score_counting_sources": 0.751,
+   "score_with_learned_links": 0.911,
+   "wrong_ones_flagged": 0.709,
+   "right_ones_flagged": 0.057,
+   "established_answers_changed": 0
+  },
+  "150, with hard nights": {
+   "certain": 1996,
+   "wrong": 261,
+   "score_counting_sources": 0.689,
+   "score_with_learned_links": 0.868,
+   "wrong_ones_flagged": 0.598,
+   "right_ones_flagged": 0.065,
+   "established_answers_changed": 0
+  }
+ },
+ "hard nights, nothing shared": {
+  "nobody_records_fog": {
+   "direct": 0.14275,
+   "neighbours": 0.437,
+   "rule from #63": 0.93525,
+   "usual test, looked at every time": 0.96025
+  },
+  "fog_recorded": {
+   "neighbours": 0.0015,
+   "real_link_found": 0.9965
+  }
+ },
+ "direction": {
+  "what_all_three_look_like": {
+   "(0, 0)": "441/500",
+   "(0, 1)": "9/500",
+   "(1, 0)": "9/500",
+   "(1, 1)": "41/500"
+  },
+  "chance_B_is_wrong_if_we_make_A_wrong": {
+   "A feeds B": "41/50",
+   "B feeds A": "1/10",
+   "both read C": "1/10"
+  },
+  "chance_A_is_wrong_if_we_make_B_wrong": {
+   "A feeds B": "1/10",
+   "B feeds A": "41/50",
+   "both read C": "1/10"
+  }
+ }
+}

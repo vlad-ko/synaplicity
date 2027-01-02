@@ -1,0 +1,17 @@
+{"test": "limits against every world", "questions": 1200, "wrong": 0}
+{"test": "at most two causes, repaired", "n": 1000, "seed": 1, "mib": 25.0, "error": null, "load_s": 0.02, "median_ms": 0.5, "slowest_ms": 11.4, "answers": {"open": 1, "ruled out": 19}, "wrong": 0}
+{"test": "at most two causes, repaired", "n": 1000, "seed": 2, "mib": 24.7, "error": null, "load_s": 0.02, "median_ms": 0.9, "slowest_ms": 11.0, "answers": {"open": 16, "ruled out": 4}, "wrong": 0}
+{"test": "at most two causes, repaired", "n": 10000, "seed": 1, "mib": 113.7, "error": null, "load_s": 0.23, "median_ms": 4.9, "slowest_ms": 117.3, "answers": {"must": 1, "ruled out": 19}, "wrong": 0}
+{"test": "at most two causes, repaired", "n": 10000, "seed": 2, "mib": 113.9, "error": null, "load_s": 0.23, "median_ms": 5.6, "slowest_ms": 124.2, "answers": {"open": 1, "ruled out": 19}, "wrong": 0}
+{"test": "at most two causes, repaired", "n": 100000, "seed": 1, "mib": 1010.8, "error": null, "load_s": 2.77, "median_ms": 164.2, "slowest_ms": 1561.2, "answers": {"open": 17, "ruled out": 3}, "wrong": 0}
+{"test": "at most two causes, repaired", "n": 100000, "seed": 2, "mib": 1045.6, "error": null, "load_s": 2.76, "median_ms": 216.3, "slowest_ms": 4178.4, "answers": {"open": 20}, "wrong": 0}
+{"test": "proof needed, clauses", "n": 100, "runs": [["open", 43], ["must", 28]]}
+{"test": "proof needed, clauses", "n": 150, "runs": [["must", 80], ["must", 403]]}
+{"test": "proof needed, clauses", "n": 200, "runs": [["must", 607], ["must", 1103]]}
+{"test": "proof needed, clauses", "n": 250, "runs": [["must", 2650], ["must", 11058]]}
+{"test": "proof needed, clauses", "n": 300, "runs": [["time", 30000], ["time", 30000]]}
+{"test": "proof needed, parity", "n": 20, "runs": [["must", 4], ["must", 4]]}
+{"test": "proof needed, parity", "n": 30, "runs": [["must", 5], ["must", 5]]}
+{"test": "proof needed, parity", "n": 40, "runs": [["open", 5], ["must", 7]]}
+{"test": "proof needed, parity", "n": 50, "runs": [["must", 9], ["must", 9]]}
+{"test": "proof needed, parity", "n": 60, "runs": [["must", 14], ["must", 15]]}

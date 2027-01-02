@@ -1,0 +1,2 @@
+{"questions": 30000, "region size": 77842, "rules": 191162, "wrong": 0, "firmer, because of trouble elsewhere": 804}
+{"open": 22528, "must": 4546, "depends": 425, "undecided": 384, "ruled out": 2093, "broken": 24}
