@@ -1,0 +1,63 @@
+old friends as expected {
+ "readings": {
+  "Mara, who was there in May": [
+   "an invitation",
+   "only practical"
+  ],
+  "Mara, who missed it": [
+   "only practical"
+  ],
+  "a stranger": [
+   "only practical"
+  ],
+  "Kit": [
+   "only practical"
+  ]
+ },
+ "rests_on": {
+  "Mara, who was there in May": [
+   "the words",
+   "heard Kit explain it in May",
+   "the custom still stands"
+  ]
+ },
+ "speaker_expects": "Kit: Mara will take it as an invitation",
+ "listener_has_it": false,
+ "where_they_part": [
+  [
+   "the porch light means come in",
+   [
+    "heard Kit explain it in May",
+    "the custom still stands"
+   ]
+  ]
+ ],
+ "missing": [
+  "heard Kit explain it in May",
+  "the custom still stands"
+ ],
+ "ask": [
+  "old friends just know"
+ ],
+ "how_sure_is_the_speaker": {
+  "refused": "rests on something only supposed",
+  "about": [
+   "old friends just know"
+  ]
+ },
+ "withdrawing": {
+  "whose": "Mara, who was there in May",
+  "what": "the custom still stands",
+  "no longer follows": [
+   "an invitation",
+   "the porch light means come in"
+  ],
+  "still follows": [
+   "only practical"
+  ]
+ }
+}
+service as expected 
+grappling as expected 
+fictional warning as expected 
+{"friday": {"sure": [["mara", "kit"]], "might": [["later"]]}, "parity": {"sure": [["mara", "kit", "c"]], "might": []}}

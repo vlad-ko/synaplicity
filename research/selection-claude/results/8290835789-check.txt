@@ -1,0 +1,8 @@
+selector:
+Counter({'must': 39, 'conflict': 32, 'ruled out': 15, 'open': 14}) one-year errors 86
+mismatches []
+check 16.036385442999972
+Codex's separate SQL:
+Counter({'must': 39, 'conflict': 32, 'ruled out': 15, 'open': 14}) one-year errors 86
+mismatches []
+check 14.35875605000001

@@ -1,0 +1,22 @@
+{"test": "no limit", "n": 100, "answer": "open", "ms": 2.7, "mib": 15.1, "error": null}
+{"test": "at most two causes", "n": 100, "answer": "open", "ms": 368.8, "mib": 48.6, "error": null}
+{"test": "no limit", "n": 300, "answer": "open", "ms": 12.1, "mib": 15.8, "error": null}
+{"test": "at most two causes", "n": 300, "answer": "open", "ms": 17075.0, "mib": 168.1, "error": null}
+{"test": "no limit", "n": 1000, "answer": "open", "ms": 26.3, "mib": 20.0, "error": null}
+{"test": "at most two causes", "n": 1000, "answer": null, "ms": 60000, "mib": 1484.0, "error": "time"}
+{"test": "no limit", "n": 3000, "answer": "open", "ms": 136.6, "mib": 41.6, "error": null}
+{"test": "at most two causes", "n": 3000, "answer": null, "ms": 60000, "mib": 5238.5, "error": "memory or crash"}
+{"test": "tangle", "n": 100, "ratio": 3.0, "runs": [["open", 18, true], ["open", 8, true], ["open", 8, true]]}
+{"test": "tangle", "n": 100, "ratio": 4.2, "runs": [["open", 14, true], ["open", 14, true], ["ruled out", 18, true]]}
+{"test": "tangle", "n": 200, "ratio": 3.0, "runs": [["open", 19, true], ["open", 16, true], ["open", 14, true]]}
+{"test": "tangle", "n": 200, "ratio": 4.2, "runs": [["open", 43, true], ["open", 32, true], ["open", 200, true]]}
+{"test": "tangle", "n": 300, "ratio": 3.0, "runs": [["open", 37, true], ["open", 34, true], ["open", 35, true]]}
+{"test": "tangle", "n": 300, "ratio": 4.2, "runs": [["open", 2062, true], ["open", 774, true], ["open", 174, true]]}
+{"test": "tangle", "n": 400, "ratio": 3.0, "runs": [["open", 28, true], ["open", 28, true], ["open", 30, true]]}
+{"test": "tangle", "n": 400, "ratio": 4.2, "runs": [["open", 1117, true], ["open", 895, true], ["open", 277, true]]}
+{"test": "tangle", "n": 600, "ratio": 3.0, "runs": [["open", 65, true], ["open", 58, true], ["open", 52, true]]}
+{"test": "tangle", "n": 600, "ratio": 4.2, "runs": [["open", 1427, true], ["open", 3196, true], ["open", 468, true]]}
+{"test": "tangle", "n": 1000, "ratio": 3.0, "runs": [["open", 79, true], ["open", 82, true], ["open", 80, true]]}
+{"test": "tangle", "n": 1000, "ratio": 4.2, "runs": [["open", 4845, true], ["open", 1932, true], ["open", 6423, true]]}
+{"test": "tangle", "n": 5000, "ratio": 3.0, "runs": [["open", 1053, true], ["open", 1052, true], ["open", 1114, true]]}
+{"test": "tangle", "n": 5000, "ratio": 4.2, "runs": [["open", 36586, true], ["open", 32985, true], ["open", 44920, true]]}
