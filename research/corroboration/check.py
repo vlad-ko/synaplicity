@@ -33,7 +33,7 @@ def evaluate(reports,budget=1):
 def brute(reports,budget):
     possible=set()
     best=[math.inf,math.inf]
-    faults=sorted({x for _,_,edge in reports for x in edge})
+    faults=sorted({x for _,_,edge in reports for x in edge},key=repr)
     for size in range(len(faults)+1):
         for bad in it.combinations(faults,size):
             remaining={v for _,v,e in reports if not set(bad).intersection(e)}

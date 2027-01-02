@@ -1,0 +1,5 @@
+fraction set 0 errors out of 1500 {'majority': 341, 'frozen': 1196, 'every': 149, 'sparse': 333, 'pseudo': 184}
+fraction set 0.25 errors out of 1500 {'majority': 661, 'frozen': 1276, 'every': 187, 'sparse': 463, 'pseudo': 583}
+fraction set 0.5 errors out of 1500 {'majority': 939, 'frozen': 1357, 'every': 176, 'sparse': 496, 'pseudo': 986}
+fraction set 0.75 errors out of 1500 {'majority': 1213, 'frozen': 1434, 'every': 155, 'sparse': 485, 'pseudo': 1275}
+fraction set 1 errors out of 1500 {'majority': 1500, 'frozen': 1500, 'every': 92, 'sparse': 412, 'pseudo': 1500}
