@@ -1,0 +1,1 @@
+{"cases": 1500, "the bound missed an answer": 0, "a quarter of it missed one": 33, "the late limit matters": 437, "not constant beyond the bound": 0, "median_bound": 18, "largest_bound": 69}

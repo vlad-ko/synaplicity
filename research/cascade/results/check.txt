@@ -1,0 +1,5 @@
+{"questions": 2465, "someone late": 2215, "settled here": 916, "#88 calls it a dispute though it follows every way": 0, "wrong": 0, "#88 ran out": 199, "#88 settles": 639, "both settle": 613, "#88 settles it as a dispute": 17, "missed, and not a dispute": 9, "settled here only": 74}
+{"questions": 2509, "someone late": 2241, "settled here": 1003, "#88 calls it a dispute though it follows every way": 0, "wrong": 0, "#88 settles": 714, "both settle": 689, "#88 settles it as a dispute": 20, "missed, and not a dispute": 5, "#88 ran out": 188, "settled here only": 82}
+{"questions": 2496, "someone late": 2168, "settled here": 1046, "#88 calls it a dispute though it follows every way": 0, "wrong": 0, "#88 ran out": 152, "#88 settles": 736, "both settle": 695, "#88 settles it as a dispute": 30, "missed, and not a dispute": 11, "settled here only": 55}
+{"questions": 2468, "someone late": 2218, "settled here": 841, "#88 calls it a dispute though it follows every way": 1, "wrong": 0, "#88 settles": 608, "both settle": 578, "#88 settles it as a dispute": 27, "missed, and not a dispute": 3, "#88 ran out": 209, "settled here only": 73}
+DONE

@@ -1,0 +1,25 @@
+name: Holds so far (Claude)
+on:
+  push:
+    paths: ['research/sofar/**', 'research/relations/**', 'research/planner/**', 'research/common/**', '.github/workflows/sofar.yml']
+  pull_request:
+    paths: ['research/sofar/**', 'research/relations/**', 'research/planner/**', 'research/common/**', '.github/workflows/sofar.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: research/sofar
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-sat numpy z3-solver==5.5.0
+      - run: python3 check.py 500
+      - run: python3 scale.py && python3 ../relations/names.py

@@ -1,0 +1,139 @@
+{
+ "U3 four domains": {
+  "right": 9,
+  "of": 9,
+  "rows": [
+   {
+    "domain": "warning",
+    "ask": "threat",
+    "missing": [
+     "drill"
+    ],
+    "got": "waiting: the records might settle it",
+    "right": true
+   },
+   {
+    "domain": "warning",
+    "ask": "threat",
+    "missing": [
+     "copy3"
+    ],
+    "got": "indeterminate: no record we keep could settle it",
+    "right": true
+   },
+   {
+    "domain": "service",
+    "ask": "bad",
+    "missing": [
+     "muted"
+    ],
+    "got": "waiting: the records might settle it",
+    "right": true
+   },
+   {
+    "domain": "service",
+    "ask": "bad",
+    "missing": [
+     "queue"
+    ],
+    "got": "waiting: the records will settle it",
+    "right": true
+   },
+   {
+    "domain": "conversation",
+    "ask": "coming@1",
+    "missing": [
+     "heard",
+     "custom"
+    ],
+    "got": "waiting: the records will settle it",
+    "right": true
+   },
+   {
+    "domain": "conversation",
+    "ask": "coming@1",
+    "missing": [
+     "timer"
+    ],
+    "got": "indeterminate: no record we keep could settle it",
+    "right": true
+   },
+   {
+    "domain": "grappling",
+    "ask": "swept@5",
+    "missing": [
+     "post-heavy"
+    ],
+    "got": "waiting: the records will settle it",
+    "right": true
+   },
+   {
+    "domain": "grappling",
+    "ask": "swept@5",
+    "missing": [
+     "post-light"
+    ],
+    "got": "indeterminate: no record we keep could settle it",
+    "right": true
+   },
+   {
+    "domain": "grappling",
+    "ask": "swept@5",
+    "missing": [
+     "post-heavy"
+    ],
+    "got": "established false",
+    "right": true
+   }
+  ]
+ },
+ "Predicted failure: a false claim": {
+  "truth": "a report exists",
+  "never_arrives": "absent",
+  "before_it_arrives": "absent",
+  "after_it_arrives": "unknown"
+ },
+ "U6 a million reports": {
+  "reports": 1000000,
+  "reversals": 101860,
+  "claims": 511345,
+  "load_s": 1.8,
+  "questions": 2000,
+  "differs_from_scan": 0,
+  "answers": {
+   "absent": 239,
+   "present": 620,
+   "unknown": 1141
+  },
+  "share_read_median": 0.0019,
+  "share_read_worst": 0.0199,
+  "median_ms": 0.0237,
+  "p95_ms": 0.047,
+  "slowest_ms": 0.1041,
+  "scan_median_ms": 6.7614
+ },
+ "U7 100 services, 10 gaps": {
+  "open": 28,
+  "already_settled": 17,
+  "stopped_at_10_s": 0,
+  "kinds": {
+   "waiting: the records will settle it": 1,
+   "indeterminate: no record we keep could settle it": 18,
+   "waiting: the records might settle it": 9
+  },
+  "median_ms": 4,
+  "slowest_ms": 19
+ },
+ "U7 1000 services, 50 gaps": {
+  "open": 32,
+  "already_settled": 11,
+  "stopped_at_10_s": 2,
+  "kinds": {
+   "waiting: the records might settle it": 4,
+   "indeterminate: no record we keep could settle it": 24,
+   "waiting: the records will settle it": 4
+  },
+  "median_ms": 485,
+  "slowest_ms": 9155
+ }
+}

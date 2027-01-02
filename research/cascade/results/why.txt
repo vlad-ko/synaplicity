@@ -1,0 +1,5 @@
+{"0.7 links, 1 reason(s)": {"usual": 0.064, "no_objections": 0.0, "no_circles": 0.161, "neither": 0.0, "no_exceptions": 0.218}, "0.7 links, 2 reason(s)": {"usual": 0.239, "no_objections": 0.0, "no_circles": 0.344, "neither": 0.0, "no_exceptions": 0.704}}
+{"1.2 links, 1 reason(s)": {"usual": 0.044, "no_objections": 0.001, "no_circles": 0.155, "neither": 0.0, "no_exceptions": 0.126}, "1.2 links, 2 reason(s)": {"usual": 0.818, "no_objections": 0.019, "no_circles": 0.646, "neither": 0.0, "no_exceptions": 0.963}}
+{"2 links, 1 reason(s)": {"usual": 0.014, "no_objections": 0.0, "no_circles": 0.057, "neither": 0.0, "no_exceptions": 0.005}, "2 links, 2 reason(s)": {"usual": 0.96, "no_objections": 0.011, "no_circles": 0.752, "neither": 0.0, "no_exceptions": 0.047}}
+1 reason(s), 12 statements {"questions": 4800, "exactly settled": 3812, "one pass settles": 3714, "wrong": 0}
+2 reason(s), 12 statements {"questions": 4800, "exactly settled": 2901, "one pass settles": 2597, "wrong": 0}
