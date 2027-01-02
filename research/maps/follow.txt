@@ -1,0 +1,16 @@
+('open', 'none', None) 129
+('yes', 'none', 'reports') 18
+('yes', 'none', 'listed-maps') 25
+('conflict', 'no-compatible-map', 'reports') 18
+('conflict', 'reports-conflict', None) 22
+('no', 'none', 'listed-maps') 18
+('dispute', 'some-incompatible', 'reports') 28
+('conflict', 'no-compatible-map', None) 10
+('dispute', 'some-incompatible', None) 24
+('no', 'none', 'reports') 8
+Friends · did Kit reply within two seconds? {"answer": null, "basis": null, "issue": "none", "incompatible": [], "detached": "open", "branches": {"same": "no", "lag": "yes"}}
+Services · did the logs record the same instant? {"answer": "no", "basis": "listed-maps", "issue": "none", "incompatible": [], "detached": "open", "branches": {"ahead": "no", "behind": "no"}}
+Fictional warning · could two copies share a timestamp? {"answer": null, "basis": null, "issue": "none", "incompatible": [], "detached": "open", "branches": {"sync": "open", "adjusted": "open"}}
+Grappling · did grip precede step? {"answer": "yes", "basis": "reports", "issue": "some-incompatible", "incompatible": ["sameAttempt"], "detached": "yes", "branches": {"sameAttempt": "conflict", "otherAttempt": "yes"}}
+Vault · was the entry before noon? {"answer": "yes", "basis": "listed-maps", "issue": "none", "incompatible": [], "detached": "open", "branches": {"fast": "yes", "exact": "yes"}}
+Customer · do personal calendars match? {"answer": "no", "basis": "reports", "issue": "some-incompatible", "incompatible": ["sameField"], "detached": "no", "branches": {"sameField": "conflict", "separate": "no"}}
