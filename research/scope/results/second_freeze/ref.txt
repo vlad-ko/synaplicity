@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/claude/synaplicity/research/scope/ref.py", line 51, in <module>
+    a,b=main(int(sys.argv[1]),int(sys.argv[2]) if sys.argv[2:] else 0); print(json.dumps(a)); print(json.dumps(b)); sys.exit(bool(a['wrong']))
+        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/synaplicity/research/scope/ref.py", line 42, in main
+    a=answer(net,q)[0]; mine=Net(*zip(*[(x,w) for x,w in R])); w=value(rules,q); T['questions']+=1; T['region size']+=len(net.region(__import__('local').split(q)[0])); T['rules']+=len(R)
+      ~~~~~~^^^^^^^
+  File "/home/claude/synaplicity/research/scope/local.py", line 113, in answer
+    q,flip=split(q); P=net.part(net.region(q)); a=P.value(q,limit); return (FLIP.get(a,a) if flip else a),P.conflicts
+                                                  ~~~~~~~^^^^^^^^^
+  File "/home/claude/synaplicity/research/scope/local.py", line 110, in value
+    return out.pop()
+           ~~~~~~~^^
+KeyError: 'pop from an empty set'

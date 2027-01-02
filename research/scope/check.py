@@ -73,8 +73,9 @@ def main(count,start):
             now=r.uniform(1,6); day=r.randint(1,min(4,int(now))); seen=[e for t,e in sorted(when,key=lambda x:x[0]) if t<=now or e[0]=='owner' and e[2]<=day]; D=desk(tight,seen); q=r.choice([x for v in own.values() for x in v]+([f'{r.choice(list(qn.values()))} <= 1'] if qn else [])); a=D.ask(q,day); true=answer(Net(*desk(tight,ev).table(day)[:2]),q)[0]; late=D.services-D.complete(day); ok=a['standing']=='settled'
             T['questions']+=1; T['everyone confirmed']+=not late; T['settled']+=ok; T['settled but changed']+=ok and a['answer']!=true
             if ok and a['answer']!=true and T['settled but changed']<4: print('CHANGED',seed,q,day,a,true,late)
+            K='with numbers' if qn else 'no numbers'
             if late:
-                T['someone late']+=1; T['settled anyway']+=ok; T['concluding at once: wrong']+=a['answer']!=true; can=ok or not sample(r,D,q,day,a['answer'],150); T['could be settled']+=can; T['so far, no change found']+=can and not ok
+                T['someone late']+=1; T['settled anyway']+=ok; T['concluding at once: wrong']+=a['answer']!=true; can=ok or not sample(r,D,q,day,a['answer'],150); T['could be settled']+=can; T[K+': could be']+=can; T[K+': settled']+=ok; T['so far, no change found']+=can and not ok
                 T['unfinished check']+=not ok and D.sure(q,day)[0] is None
                 g=iter([x for w in loose for x in loose[w]]); lo=[(e[:4]+(('grant',e[4][1],next(g),*e[4][3:]),e[5])) if e[4] and e[4][0]=='grant' else e for e in sorted({e[:2]:e for e in seen}.values(),key=lambda e:(e[0]!='owner',e[0],e[1]))]; L=desk(loose,lo); ls=L.ask(q,day)['standing']=='settled'; T['loose grants: settled']+=ls
                 wide={w:[sh if sh[0]!='forbid' else shape('forbid',None,(),[x for v in own.values() for x in v]) for sh in tight[w]] for w in tight}; g=iter([x for w in wide for x in wide[w]]); B=desk(wide,[(e[:4]+(('grant',e[4][1],next(g),*e[4][3:]),e[5])) if e[4] and e[4][0]=='grant' else e for e in sorted({e[:2]:e for e in seen}.values(),key=lambda e:(e[0]!='owner',e[0],e[1]))]); T['broad objections: settled']+=B.ask(q,day)['standing']=='settled'

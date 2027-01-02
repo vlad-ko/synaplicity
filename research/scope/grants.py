@@ -124,19 +124,18 @@ class Desk:
         shapes+=[(w,p) for p in passes for w in sorted(late) if (w,p) not in shapes]; freed={h for h in held for p in passes if fits(p,book[2][h][1])}
         for n,(w,(act,about,given,reads)) in enumerate(shapes):
             need=norm((['x'],list(given),[]))[0][1] if given else (); hs=(CLASH,) if act=='forbid' else ((*sorted(about),0),) if act=='limit' else (about,)
-            for a,b in [((),())]+[x for r in sorted(reads) for x in (((r,),()),((),(r,)))]: R.append((hs,need+a,b)); W.append(None); tag.append(('shape',n))
+            for a,b in [((),())]+[x for r in sorted(reads) for x in (((r,),()),((),(r,)),(((r,ZERO,0),),()))]: R.append((hs,need+a,b)); W.append(None); tag.append(('shape',n))
         s._k=k; s._r=(Net(R,W),tag,shapes,held,late,freed); return s._r
     def near(s,q,day):
         net,tag,shapes,held,late,freed=s.ready(day); I=net.region(q); return net,tag,shapes,held,late,freed,I
     def forms(s,base,shapes,q):
         """A shape as a short list of records it could produce that matter to this question: with nothing extra, resting on something nearby, or excused by it."""
-        N0=Net(base,[None]*len(base)); inside={x for r in base for z in r for x in z if isinstance(x,str)}|{x for x in q if isinstance(x,str)}|{sh[1] for _,_,sh in shapes if sh[0]=='say'}; tests=[n for r in base for z in r[:2] for n in z if not isinstance(n,str) and n[0]!='!=']+[n for n in q if not isinstance(n,str)]; out=[]
+        inside={x for r in base for z in r for x in z if isinstance(x,str)}|{x for x in q if isinstance(x,str)}|{sh[1] for _,_,sh in shapes if sh[0]=='say'}; out=[]
         for n,who,(act,about,given,reads) in shapes:
             need=norm((['x'],list(given),[]))[0][1] if given else (); near=[r for r in sorted(reads) if r in inside]; extra=[((),())]+[((r,),()) for r in near]+[((),(r,)) for r in near]
             if act=='forbid' and not given: extra=[e for e in extra if e[0]] # an objection has to name something
-            if act=='limit': comp={N0.find(z) for z in about if z!=ZERO}; x0,y0=sorted(about); hs=[(h,) for h in dict.fromkeys([(x0,y0,0),(y0,x0,-1)]+[x for t in tests if any(N0.find(z) in comp for z in parts(t)) for x in (t,opposite(t))])] # the first two contradict each other, for a quantity nobody has mentioned yet
-            else: hs=[(CLASH if act=='forbid' else about,)]
-            twice=act=='limit' or act=='forbid' and len(extra)>1 # two records from one authority can matter together: limits that clash with each other, or two objections
+            hs=[(CLASH if act=='forbid' else about,)]
+            twice=act=='forbid' and len(extra)>1 # two objections from one authority can matter together
             for copy in range(2 if twice else 1): out+=[((h,need+a,b),who,('to come',n,copy)) for h in hs for a,b in extra]
         return out
     def sure(s,q,day,ignore=(),skip=(),budget=3000):
@@ -150,6 +149,9 @@ class Desk:
             if t and (t[0]=='held' or t[1] not in ignore): maybe[len(R)]=(t[0],i)
             R.append(net.rules[i]); W.append(net.switch[i])
         mine=[(n,*shapes[n]) for n in sorted({tag[i][1] for i in I if tag[i] and tag[i][0]=='shape'}) if shapes[n][0] not in ignore and shapes[n] not in skip]
+        # Numbers: a late limit, or a late statement resting on a comparison, can take endlessly many forms. Trying some is not proof, so don't claim it
+        comps={net.find(z) for r in R for side in r[:2] for n in side for z in parts(n)}|{net.find(z) for x in q for z in parts(x)}
+        if any(sh[0]=='limit' or any(z in net.Q and net.find(z) in comps for n in sh[2]|sh[3] for z in names(n)) for _,_,sh in mine): return None,None
         for r,w,g in s.forms(R,mine,q): maybe[len(R)]=g; R.append(r); W.append(f'{w}: still to come {len(R)}')
         ok,a=steady(Net(R,W),q,maybe,budget); return ok,(FLIP.get(a,a) if flip and ok else a)
     def now(s,q,day,admit=None):
