@@ -80,3 +80,9 @@ A caller can run out of checks while a decisive observation remains available. K
 A buyer saved June 12 and a seller saved June 19. Under a common calendar their saved dates differ. Identifying them as one signed contract field creates a conflict. What the contract says remains unresolved.
 
 In [R10](https://github.com/vlad-ko/synaplicity/tree/4508e10eb92a53c586ca40b6e41131750c1f0713/research/maps) a single dispute status hid useful answers. Keep the exact question, the verdict and its basis separate from translation issues. A caller can inspect a named alternative or withdraw it without erasing the records. If the comparison needs an unverified conversion or identity, withhold the cross-model verdict. A conditional answer must name its assumptions. The prototype accepts the author's choice of coordinate system and cannot check its meaning.
+
+## What would settle it?
+
+In [R11](https://github.com/vlad-ko/synaplicity/tree/c4476c67a8bc33c4176a8d6df86d306926b5473c/research/gaps), a plan names a fixed set of observations sufficient for every possible response under the stated model. A witness for insufficiency is a pair of situations with opposite answers and identical readings on all listed checks. A specific future reply can still be decisive. A timeout supplies no such witness.
+
+Keep the current answer open until evidence arrives. A proposed check must stay separate from a recorded observation. Include the catalogue revision, cost basis and guarantee scope. Recheck access before returning any reference or disclosing a difference between situations.

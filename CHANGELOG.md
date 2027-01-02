@@ -4,6 +4,10 @@ We want someone revisiting a decision to see what was known at the time. We owe 
 
 This log records changes in direction, including corrections. It is not a release list. The [charter](docs/charter.md) defines the current contract. The [research map](research/README.md) keeps the problems in view. The [roadmap](docs/roadmap.md) says what to test next.
 
+## 2027-01-01 · Explain why more of the same evidence may fail
+
+In [R11](https://github.com/vlad-ko/synaplicity/tree/c4476c67a8bc33c4176a8d6df86d306926b5473c/research/gaps), two opposite answers could survive even after every listed check. Preserve a pair as a reason to seek a different measurement. Distinguish a fixed guarantee from a useful next check, an incomplete search and a new observation suggested by a person. Keep this experimental until permissions, reliability and changing definitions are tested.
+
 ## 2027-01-01 · Preserve the scope of an answer when a mapping fails
 
 In [R10](https://github.com/vlad-ko/synaplicity/tree/4508e10eb92a53c586ca40b6e41131750c1f0713/research/maps), two calendar dates differed even while the proposal to treat them as a single field failed. Preserve an answer about the original entries alongside a separate translation issue. Never substitute it for the contractual commitment. This is an experimental design direction. We still need a test for queries whose very meaning depends on a translation.
