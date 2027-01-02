@@ -86,3 +86,9 @@ In [R10](https://github.com/vlad-ko/synaplicity/tree/4508e10eb92a53c586ca40b6e41
 In [R11](https://github.com/vlad-ko/synaplicity/tree/c4476c67a8bc33c4176a8d6df86d306926b5473c/research/gaps), a plan names a fixed set of observations sufficient for every possible response under the stated model. A witness for insufficiency is a pair of situations with opposite answers and identical readings on all listed checks. A specific future reply can still be decisive. A timeout supplies no such witness.
 
 Keep the current answer open until evidence arrives. A proposed check must stay separate from a recorded observation. Include the catalogue revision, cost basis and guarantee scope. Recheck access before returning any reference or disclosing a difference between situations.
+
+## Who can answer?
+
+In [R13](https://github.com/vlad-ko/synaplicity/tree/05a433f9b86f78524f5782d410d7594573504b4b/research/authority), a recommendation names an eligible provider, question, subject and revision. The proposed cost covers the fixed set. A response can shorten it. Revalidate the grant before using a late answer. A silent source removes an option for this attempt and supplies no negative evidence.
+
+If a plan promises to survive a source outage, state the failure model. Two mirrors of one registry can disappear together. A view with no guaranteed plan may still have a useful question. Keep hidden sources out of public explanations.

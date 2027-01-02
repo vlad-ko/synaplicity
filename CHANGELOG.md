@@ -4,6 +4,10 @@ We want someone revisiting a decision to see what was known at the time. We owe 
 
 This log records changes in direction, including corrections. It is not a release list. The [charter](docs/charter.md) defines the current contract. The [research map](research/README.md) keeps the problems in view. The [roadmap](docs/roadmap.md) says what to test next.
 
+## 2027-01-02 · Keep permission and source availability separate
+
+In [R13](https://github.com/vlad-ko/synaplicity/tree/05a433f9b86f78524f5782d410d7594573504b4b/research/authority), a copied report could come from several providers and still disappear in one outage. Test recommendations against shared origins. A grant covers a specific claim, subject and revision. It cannot guarantee a truthful reply. The fixed plan sometimes asked the wrong question first. Adaptive ordering helped most under simulated outages. Keep it experimental.
+
 ## 2027-01-01 · Explain why more of the same evidence may fail
 
 In [R11](https://github.com/vlad-ko/synaplicity/tree/c4476c67a8bc33c4176a8d6df86d306926b5473c/research/gaps), two opposite answers could survive even after every listed check. Preserve a pair as a reason to seek a different measurement. Distinguish a fixed guarantee from a useful next check, an incomplete search and a new observation suggested by a person. Keep this experimental until permissions, reliability and changing definitions are tested.
