@@ -1,0 +1,12 @@
+6 fixtures, 18 views Counter({'forward': 16, 'open': 6, 'ruled out': 5, 'must': 5, 'contradiction': 2, 'solver': 0})
+300 fixtures, 1200 views Counter({'forward': 948, 'open': 502, 'must': 254, 'contradiction': 252, 'ruled out': 192, 'solver': 0})
+incomplete must ['must', 'open']
+complete must ['must']
+late notice open ['open']
+withdraw notice, coverage lost must ['must', 'open']
+independent support must ['must']
+revision 1 sticky must replacement open
+revision 2 sticky must replacement must
+revision 3 sticky must replacement open
+revision 4 sticky must replacement open
+revision 5 sticky must replacement must

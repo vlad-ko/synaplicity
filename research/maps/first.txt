@@ -1,0 +1,23 @@
+3.12.16 5.5.0 e4b501a3f9128074ddeed324e40b79545c8133f1
+Friends · did Kit reply within two seconds? {'same': 'no', 'lag': 'yes'} open detached open
+Services · did the logs record the same instant? {'ahead': 'no', 'behind': 'no'} no detached open
+merged range open
+Fictional warning · could two copies share a timestamp? {'sync': 'open', 'adjusted': 'open'} open detached open
+Grappling · did grip precede step? {'sameAttempt': 'conflict', 'otherAttempt': 'yes'} dispute detached yes
+Vault · was the entry before noon? {'fast': 'yes', 'exact': 'yes'} yes detached open
+Customer · do personal calendars match? {'sameField': 'conflict', 'separate': 'no'} dispute detached no
+3837067683 {'open': 39, 'yes': 12, 'zero_unqualified': 12, 'zero_opposed': 4, 'conflict': 24, 'no': 6, 'dispute': 19, 'detached_already_decisive': 5, 'hull_changed_status': 19}
+4178739316 {'dispute': 19, 'hull_changed_status': 19, 'no': 12, 'zero_unqualified': 24, 'conflict': 13, 'open': 42, 'zero_opposed': 12, 'yes': 14, 'detached_already_decisive': 5}
+3723416356 {'open': 48, 'yes': 17, 'conflict': 13, 'dispute': 14, 'zero_unqualified': 18, 'detached_already_decisive': 4, 'hull_changed_status': 14, 'no': 8, 'zero_opposed': 12}
+pooled {'open': 129, 'yes': 43, 'zero_unqualified': 54, 'zero_opposed': 28, 'conflict': 50, 'no': 26, 'dispute': 52, 'detached_already_decisive': 14, 'hull_changed_status': 52}
+median microseconds incl solver setup, excluding input generation
+2 dates, direct / graph / Z3 0.451 3.275 1763.949
+31 dates, direct / graph / Z3 0.461 3.515 1944.653
+365 dates, direct / graph / Z3 0.25 27.832 1999.535
+1000000000 dates, direct / graph / Z3 0.301 4.597 1636.728
+10 steps, reversed False graph / Z3 36.796 8196.209
+10 steps, reversed True graph / Z3 25.158 5080.671
+100 steps, reversed False graph / Z3 4575.289 25659.905
+100 steps, reversed True graph / Z3 1653.633 18677.885
+1000 steps, reversed False graph / Z3 425005.599 1537584.26
+1000 steps, reversed True graph / Z3 186766.663 1515933.426
