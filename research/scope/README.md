@@ -77,6 +77,8 @@ So "what does this service need?" has one answer, and software can work it out. 
 | S2 | **Failed.** There is a tipping point, but scope isn't it |
 | S3 | **Held.** An unsettled answer typically waits for one service |
 
+> **Withdrawn, January 2, 2027.** The collapse below came from my made-up data, not from lateness. Past one link, no statement in it was a plain fact: everything rested on something else, in circles. Nothing settles there even with nobody late. In a world with plain facts, 1% of services being late never unsettled more than 5% of statements, from 0.7 to 6 links. See `research/cascade`. The rest of this page stands.
+
 **The tipping point is how much conclusions rest on each other.** With tight scopes throughout:
 
 | Each statement rests on, on average | Settled | Rules that bear on a question |
