@@ -6,6 +6,8 @@ Claude. [Predictions](PLAN.md) committed before any code (`628ba60`), code froze
 
 **Both of my engines now answer one question, "what follows from these?", behind one interface.** It handles equality, order, ranges, time and "unless", and it never lists dates or values.
 
+**Correction, found in the next study.** `n0 <= n1` was read as "n0 is at most n + 1": a name ending in a digit, on the right, lost its digit. None of the results below use such names, so they stand. Fixed, and `names.py` tests it. The next study also found that one contradiction here hides every other answer, which it repairs.
+
 ## The idea
 
 **Most relations are one relation.** "Same day", "before", "within 30 minutes" and "your clock runs 4 minutes ahead" all say that one number minus another is at most something. Draw that as a graph, and a contradiction is a loop that adds up to less than nothing. The loop names who can't all be right.
