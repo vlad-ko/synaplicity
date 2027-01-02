@@ -1,0 +1,98 @@
+Friends · did Mara use the phrase? (no claim about intent) (1, 1, 'open') [('memory',), ('hearing',)]
+Services · did the release reach east? (1, 2, 'no') [('feed',), ('probe', 'store')]
+Fictional warning · was a flag logged? (1, 0, 'open') [('feed',), ()]
+Grappling · grip visible in the first frame? (2, 0, 'yes') [('a', 'b'), ()]
+Vault · was the logged entry before noon? (2, 2, 'conflict') [('photo', 'station'), ('clock', 'receipt')]
+Agreement · is the selected date June 12? (1, 2, 'no') [('export',), ('clerk', 'archive')]
+original states {'conflict': 400, 'open': 219, 'yes': 147, 'no': 134}
+copy 1 (1, 0, 'open')
+overlap 0 (1, 1, 'open')
+overlap 1 (1, 0, 'open')
+separate 0 (1, 1, 'open')
+separate 1 (2, 0, 'yes')
+third 0 (1, 2, 'no')
+third 1 (2, 1, 'yes')
+seed 691590762 training hits [197, 153, 148, 150, 155]
+691590762 stable reports {'correct': 992, 'wrong': 8}
+691590762 stable origins {'correct': 966, 'wrong': 34}
+691590762 stable history {'correct': 994, 'wrong': 6}
+691590762 stable bounded {'correct': 729, 'conflict': 270, 'wrong': 1}
+691590762 drift reports {'correct': 103, 'wrong': 897}
+691590762 drift origins {'correct': 754, 'wrong': 246}
+691590762 drift history {'correct': 354, 'wrong': 646}
+691590762 drift bounded {'conflict': 622, 'correct': 329, 'wrong': 49}
+691590762 shared reports {'wrong': 1000}
+691590762 shared origins {'wrong': 1000}
+691590762 shared history {'wrong': 1000}
+691590762 shared bounded {'correct': 1000}
+691590762 hidden reports {'wrong': 1000}
+691590762 hidden origins {'wrong': 1000}
+691590762 hidden history {'wrong': 1000}
+691590762 hidden bounded {'conflict': 1000}
+691590762 one reports {'correct': 829, 'wrong': 171}
+691590762 one origins {'correct': 1000}
+691590762 one history {'correct': 1000}
+691590762 one bounded {'correct': 1000}
+seed 3849487354 training hits [197, 160, 154, 144, 148]
+3849487354 stable reports {'correct': 993, 'wrong': 7}
+3849487354 stable origins {'correct': 943, 'wrong': 57}
+3849487354 stable history {'correct': 991, 'wrong': 9}
+3849487354 stable bounded {'conflict': 257, 'correct': 740, 'wrong': 3}
+3849487354 drift reports {'wrong': 908, 'correct': 92}
+3849487354 drift origins {'correct': 746, 'wrong': 254}
+3849487354 drift history {'correct': 376, 'wrong': 624}
+3849487354 drift bounded {'correct': 350, 'conflict': 594, 'wrong': 56}
+3849487354 shared reports {'wrong': 1000}
+3849487354 shared origins {'wrong': 1000}
+3849487354 shared history {'wrong': 1000}
+3849487354 shared bounded {'correct': 1000}
+3849487354 hidden reports {'wrong': 1000}
+3849487354 hidden origins {'wrong': 1000}
+3849487354 hidden history {'wrong': 1000}
+3849487354 hidden bounded {'conflict': 1000}
+3849487354 one reports {'correct': 818, 'wrong': 182}
+3849487354 one origins {'correct': 1000}
+3849487354 one history {'correct': 1000}
+3849487354 one bounded {'correct': 1000}
+seed 3050808469 training hits [197, 143, 158, 146, 165]
+3050808469 stable reports {'correct': 985, 'wrong': 15}
+3050808469 stable origins {'correct': 937, 'wrong': 63}
+3050808469 stable history {'correct': 983, 'wrong': 17}
+3050808469 stable bounded {'correct': 720, 'conflict': 274, 'wrong': 6}
+3050808469 drift reports {'wrong': 891, 'correct': 109}
+3050808469 drift origins {'correct': 759, 'wrong': 241}
+3050808469 drift history {'wrong': 609, 'correct': 391}
+3050808469 drift bounded {'conflict': 604, 'correct': 365, 'wrong': 31}
+3050808469 shared reports {'wrong': 1000}
+3050808469 shared origins {'wrong': 1000}
+3050808469 shared history {'wrong': 1000}
+3050808469 shared bounded {'correct': 1000}
+3050808469 hidden reports {'wrong': 1000}
+3050808469 hidden origins {'wrong': 1000}
+3050808469 hidden history {'wrong': 1000}
+3050808469 hidden bounded {'conflict': 1000}
+3050808469 one reports {'wrong': 190, 'correct': 810}
+3050808469 one origins {'correct': 1000}
+3050808469 one history {'correct': 1000}
+3050808469 one bounded {'correct': 1000}
+pooled regime method correct wrong open conflict
+stable reports 2970 30 0 0
+stable origins 2846 154 0 0
+stable history 2968 32 0 0
+stable bounded 2189 10 0 801
+drift reports 304 2696 0 0
+drift origins 2259 741 0 0
+drift history 1121 1879 0 0
+drift bounded 1044 136 0 1820
+shared reports 0 3000 0 0
+shared origins 0 3000 0 0
+shared history 0 3000 0 0
+shared bounded 3000 0 0 0
+hidden reports 0 3000 0 0
+hidden origins 0 3000 0 0
+hidden history 0 3000 0 0
+hidden bounded 0 0 0 3000
+one reports 2457 543 0 0
+one origins 3000 0 0 0
+one history 3000 0 0 0
+one bounded 3000 0 0 0
