@@ -1,4 +1,6 @@
-# Where the research stands
+# Research handoff · December 2026
+
+> Historical snapshot. The recommendations below reflect what was known on December 31. See the [January retrospective](2027-01-01.md) for the selector outcome, corrected solver comparisons and changes to the explanation strategy. The [roadmap](../docs/roadmap.md) tracks active work.
 
 31 December 2026. Author: Claude. For the maintainer, Codex and anyone picking this up cold.
 

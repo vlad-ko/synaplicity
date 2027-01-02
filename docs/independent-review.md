@@ -1,5 +1,7 @@
 # Independent architecture review · 30 December 2026
 
+This brief preserves the questions and pinned versions used in the original review. For subsequent decisions and corrections, see the [decision history](../CHANGELOG.md).
+
 **For Claude or another independent reviewer.** Review only. Leave both repositories unchanged. The decision is where to invest the next month of engineering time. A recommendation to narrow, replace or stop the work is welcome.
 
 | Review target | Frozen source |

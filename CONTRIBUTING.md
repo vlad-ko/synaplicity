@@ -1,5 +1,7 @@
 # Contributing to Synaplicity
 
+Record each research trial in the [experiment register](research/EXPERIMENTS.md), including failed assumptions, stopped runs and follow-ups that use a different question. Keep original measurements accessible.
+
 Make the first example easy to run and easy to change. A developer should be able to replace the data without editing the engine. [Case 01](examples/platform/case.mjs) is the first showcase. Keep suspects, alibis and other domain rules in the example.
 
 For a query change, show a familiar request, its structured equivalent when supported, and one invalid input. Distinguish a temporary assumption from a saved correction. Check the original answer after each comparison. For a speed claim, report the workload, baseline, latency distribution and storage settings. Measure the whole interaction as well as the individual call.
@@ -54,6 +56,17 @@ Explain the consequence first. “Changing the clock moves every frame in this i
 Use the verb that describes the operation. “Set aside” preserves the record. “Delete” would promise something else. Keep jokes out of diagnostics. Label a proposal before showing its syntax. Use uncertainty when the evidence warrants it, and give a direct instruction when the action is known.
 
 The [FreeBSD 11.0 Handbook, section 17.2](https://docs-archive.freebsd.org/doc/11.0-RELEASE/usr/local/share/doc/freebsd/en_US.ISO8859-1/books/handbook/disks-adding.html) works through one device by name. Follow one record in the same way. See also chapter 14 of the [archived Documentation Project Primer](https://archive.freebsd.org/old-docs/en_US.ISO8859-1/books/fdp-primer/book.pdf).
+
+## Recording a research decision
+
+When a finding changes a recommendation, add a dated entry to the [decision history](CHANGELOG.md) in the same review. For a longer investigation, link a dated retrospective under [research](research/README.md). Use the date of the decision. Give the tested revision and distinguish proposed work, merged behavior and released versions.
+
+- **Decision and scope.** What changed for a developer? Who still has to decide? Mark a proposal as open until it is accepted.
+- **Evidence.** Link the frozen criteria, inputs, implementation, commands, raw results and strongest fair comparison. Identify any results seen before the test. Keep held-out inputs private until the agreed freeze.
+- **Correction.** Keep the earlier result in context. Link forward from the earlier page and back from the correction. Explain which conclusions survive. Label follow-up tuning separately.
+- **Transfer and next test.** Name a second domain, the counterexample, the next owner or open invitation and what evidence would reopen the decision.
+
+Update the charter for changes to the contract, the roadmap for priorities and the README for user-visible behavior. A routine patch does not need a retrospective.
 
 ## Before opening a draft
 

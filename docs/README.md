@@ -4,7 +4,13 @@
 
 Our aim is to make exploring alternative histories as familiar as reading one record. The [storage charter](charter.md) lays out the research thesis and the evidence that would change our design.
 
+[Could I build this with AI?](why.md) compares a direct function with replaying a history in memory and SQLite.
+
 Start with [one case, three versions](walkthrough.md). It takes a single investigation from a temporary question to a saved correction. The rest of the documentation follows the decisions a developer makes when moving from that example to an application.
+
+To catch up, read the [decision history](../CHANGELOG.md). The [research map](../research/README.md) links each experiment to the original problem. The [January retrospective](../research/2027-01-01.md) records corrections, limitations and pending decisions.
+
+[What can a downstream service conclude?](results.md) explores the proposed result contract and why two 90% answers can combine in different ways.
 
 ## 1. Does the model fit?
 

@@ -14,9 +14,15 @@ The first storage measurements exposed a cost we could remove. Every new branch 
 
 ## Choosing how to answer a query
 
-The next experiment starts with a correction to a report. A summary may answer a familiar question cheaply. A new question can depend on information the summary discarded. Rebuilding it could cost more than giving the whole task to an incremental solver.
+Two studies asked different questions. [The first selector](https://github.com/vlad-ko/synaplicity/pull/52) failed against a solver that remembered its reasons. The [new planner](https://github.com/vlad-ko/synaplicity/blob/483fd24e546b672801274d4f4b8c62c1a03fc3a4/research/planner/PLAN.md) chooses between listing possibilities and solving after removing irrelevant work. Combining pieces served as a control. A [corrected baseline](../research/2027-01-01.md#4-which-performance-claims-still-hold) changed the comparison.
 
-Test a selector against always using the solver for verdicts. Use a shared tree for counts where appropriate. Compare counts, minimal explanations and historical reads separately against methods that return the same result. A timeout must remain visible, even when a fallback succeeds.
+The [blind test](../research/2027-01-01.md#the-blind-planner-test) passed. The planner saved 25 ms over the best fixed method on 80 small questions. It tied the solver on total time in a broader trial. We recommend pausing work on Boolean planning while retaining the evidence about individual response times. Keep simplification, bounded listing and a strong solver available for comparison. The cutoff of 15 came after scoring and remains unvalidated.
+
+**Proposed next experiment.** When a conclusion holds in every modeled world, test a declared set of possible omissions. Can three displays share a feed? Can two readers share a convention? Keep the original evidence and observer permissions fixed. Return a counterexample in a separate branch, the assumptions it changes and a check that could distinguish the explanations. Report ties, exhausted budgets and cases where no available observation distinguishes them. A failed search rules out only the candidates actually checked.
+
+Freeze the candidate set and cost measure before scoring. Include independent sources, hidden common context and causes outside the candidate set. Measure false alarms as well as overturned errors, and verify the original answer survives replay. Compare learned suggestions against a fixed list at equal search cost.
+
+**If we reopen planning**
 
 - Freeze the selection rule before the evaluation. Reserve unseen streams with changing questions, corrections, restorations, new rules and both sparse and tangled dependencies.
 - Check current and historical answers against independent replay after reopening. Include a small exhaustive case and a workload where the selector loses.
@@ -24,6 +30,12 @@ Test a selector against always using the solver for verdicts. Use a shared tree 
 - Keep the simpler default if switching fails to improve complete workloads within the same resource budget. Record which workloads justify another trial.
 
 [Compare the research and counterexamples](https://github.com/vlad-ko/synaplicity/issues/46). A faster in-memory path leaves the physical storage question open.
+
+## Which relationship deserves investigation?
+
+Keep the [established answer and proposed link](../research/2027-01-01.md#5-what-should-adapt) side by side. Test whether matching observations within comparable conditions can retain sensitivity when inspected repeatedly. Use fresh cases with weak links, changing partners, delayed outcomes and common causes hidden from the learner. Report false alarms, missed links and time to detection. Verify the original revision, a sibling and a reopened history after each proposed change.
+
+Then ask which additional observation would distinguish the alternatives. Compare warning provenance with two readers who picked the same line. If no permitted observation separates the explanations, preserve that uncertainty. The policy for promoting a link remains open.
 
 ## What would justify the next investment?
 
@@ -38,6 +50,10 @@ The [growing history experiment](native-growth.md) compares repeated reads betwe
 ### What would justify a new storage format?
 
 Keep SQLite as the durable reference. A candidate must preserve saved revisions and isolation after reopening. Test interrupted writes, recovery time, migration and total memory before considering a new default. A fast in-memory lookup answers only part of that question. The [native report](native.md#promotion-criteria) describes the remaining work.
+
+## Choosing the next experiment
+
+Start with the [research map](../research/README.md). Pick one small question and a second domain that might break the answer. Record the result before choosing the next optimization.
 
 ## Related investigations
 

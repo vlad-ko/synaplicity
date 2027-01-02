@@ -14,11 +14,19 @@ Imagine a missile warning appears on three screens. All three reports trace back
 
 We want an application to expose that shared source **before someone acts**. Waiting for another report can also delay a genuine warning. A reviewer needs to see where each report came from, which ones repeat each other and what evidence is still missing.
 
+### Could I build this with AI?
+
+Yes. A small function can check a supplied set of reports. When a correction arrives, can you reproduce the original decision, test a different explanation on a fork and show exactly which sources still support each answer? [Run the comparison](docs/why.md) on a checkout outage and a station clock.
+
 ## Our research thesis
 
 We call this research **digital neuroplasticity**. We think a store designed around evolving relationships can make it practical to ask what holds across many alternatives at once. Histories could share the evidence they have in common. A correction could update only the conclusions that depend on it. The engine could learn faster ways to retrieve familiar connections without giving a claim more weight each time someone repeats it.
 
 The prototype preserves revisions and follows links the application supplies. It cannot uncover an origin nobody recorded. People and the applications they build decide which evidence to trust and when to act.
+
+We’re working toward an embeddable engine that developers can use from different languages. The current prototype runs in JavaScript. The [decision history](CHANGELOG.md) explains why we kept the storage layer interchangeable and which performance claims changed under stronger tests.
+
+The [research map](research/README.md) connects a public warning, a slow service, a conversation and a two-centimeter shift in a grappler’s position. Each tests a different part of the same ambition.
 
 ## Put the clock to the test
 
@@ -88,6 +96,7 @@ Start with [invented records and a reproducible example](CONTRIBUTING.md).
 | Build a first example | [One case, three versions](docs/walkthrough.md) |
 | Integrate a reader or save data | [Host contract](docs/host.md) · [History and SQLite](docs/history.md) · [Query reference](docs/queries.md) |
 | Understand the architecture | [Storage charter](docs/charter.md) · [Roadmap](docs/roadmap.md) |
+| Catch up on the research | [Decision history](CHANGELOG.md) · [January retrospective](research/2027-01-01.md) |
 | Evaluate performance | [Benchmark guide](docs/storage-benchmarks.md) · [Native experiments](docs/native.md) |
 | Review or contribute | [Independent review brief](docs/independent-review.md) · [Contributing](CONTRIBUTING.md) |
 
