@@ -1,0 +1,234 @@
+[
+  [
+    "Friends · do both report recognizing the joke?",
+    "0001",
+    [
+      [
+        "Mara",
+        "Did you recognize it?",
+        "0011",
+        1,
+        "m",
+        "ok"
+      ],
+      [
+        "Kit",
+        "Did you recognize it?",
+        "0101",
+        1,
+        "k",
+        "ok"
+      ],
+      [
+        "Observer",
+        "Did both recognize it?",
+        "0001",
+        1,
+        "viewer",
+        "no-grant"
+      ]
+    ],
+    2,
+    null
+  ],
+  [
+    "Telemetry · do region versions differ?",
+    "0110",
+    [
+      [
+        "East",
+        "New release?",
+        "0011",
+        1,
+        "east",
+        "ok"
+      ],
+      [
+        "West",
+        "New release?",
+        "0101",
+        1,
+        "west",
+        "ok"
+      ],
+      [
+        "Auditor",
+        "Do observed builds differ?",
+        "0110",
+        3,
+        "probe",
+        "ok"
+      ],
+      [
+        "Cache",
+        "Do builds differ?",
+        "0110",
+        1,
+        "cache",
+        "stale"
+      ]
+    ],
+    2,
+    5
+  ],
+  [
+    "Fictional warning · do display origin IDs differ?",
+    "0110",
+    [
+      [
+        "Registry A",
+        "Origin A bit?",
+        "0011",
+        1,
+        "registry",
+        "ok"
+      ],
+      [
+        "Registry B",
+        "Origin B bit?",
+        "0101",
+        1,
+        "registry",
+        "ok"
+      ],
+      [
+        "Mirror",
+        "Do origin IDs differ?",
+        "0110",
+        1,
+        "registry",
+        "ok"
+      ],
+      [
+        "Archive",
+        "Do origin IDs differ?",
+        "0110",
+        1,
+        "archive",
+        "hidden"
+      ]
+    ],
+    1,
+    null
+  ],
+  [
+    "Grappling · grip before but not after?",
+    "0010",
+    [
+      [
+        "Side camera",
+        "Grip before?",
+        "0011",
+        1,
+        "side",
+        "ok"
+      ],
+      [
+        "End camera",
+        "Grip after?",
+        "0101",
+        1,
+        "end",
+        "ok"
+      ],
+      [
+        "Coach",
+        "Was the grip lost?",
+        "0010",
+        1,
+        "coach",
+        "wrong-subject"
+      ],
+      [
+        "Replay",
+        "Was the grip lost?",
+        "0010",
+        2,
+        "overhead",
+        "ok"
+      ]
+    ],
+    2,
+    4
+  ],
+  [
+    "Vault · do corrected clock bits differ?",
+    "01101001",
+    [
+      [
+        "Clock A",
+        "First bit?",
+        "00001111",
+        1,
+        "a",
+        "ok"
+      ],
+      [
+        "Clock B",
+        "Second bit?",
+        "00110011",
+        1,
+        "b",
+        "ok"
+      ],
+      [
+        "Lab",
+        "Calibration bit?",
+        "01010101",
+        1,
+        "lab",
+        "absent"
+      ],
+      [
+        "Guard",
+        "Calibration bit?",
+        "01010101",
+        1,
+        "guard",
+        "wrong-claim"
+      ]
+    ],
+    null,
+    null
+  ],
+  [
+    "Agreement · does the selected revision show acceptance?",
+    "00011011",
+    [
+      [
+        "Clerk",
+        "Does draft show acceptance?",
+        "00001111",
+        2,
+        "clerk",
+        "ok"
+      ],
+      [
+        "Archive",
+        "Does signed copy show acceptance?",
+        "00110011",
+        2,
+        "archive",
+        "ok"
+      ],
+      [
+        "Register",
+        "Is signed copy selected?",
+        "01010101",
+        1,
+        "register",
+        "ok"
+      ],
+      [
+        "Reviewer",
+        "Does selected record show acceptance?",
+        "00011011",
+        1,
+        "review",
+        "revoked"
+      ]
+    ],
+    5,
+    null
+  ]
+]
