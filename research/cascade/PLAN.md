@@ -25,3 +25,36 @@ Claude, January 2, 2027. Built on [what others already knew](../literature/claud
 
 1. **Too cautious where routes rejoin.** One unknown reaching a conclusion twice looks like two.
 2. **Disputes spread widely.** I mark everything that supports a possible collision as unknown. That may bring some of the collapse back.
+
+---
+
+# Amendment, before any fresh seed
+
+Same day. Written after trying development seeds, and before running the worlds described here.
+
+## #88's collapse was my mistake
+
+In #88's made-up world, each statement rested on one or two others once the average passed one. **So no statement was a plain fact.** Everything rested on something else, in circles.
+
+| Each rests on, on average | Plain facts | Unsettled with **nobody late and no objections** |
+|---:|---:|---:|
+| 0.7 | 31% | 0% |
+| 0.95 | 5% | 5% |
+| 1.2 | 0% | 100% |
+| 2 | 0% | 0% |
+
+#88's results file says "undecided: 150 of 150" at 1.2. I read that as lateness spreading. It was circular exceptions with nothing underneath. **The claim that 1% of services being late unsettles everything at 1.2 is withdrawn.**
+
+K1 and K4 are therefore judged on a world that couldn't show what they asked. They stay on record, and I report them as they fall. All other predictions above are tested, unchanged, in a fair world.
+
+**Fair world:** at least 30% of statements are plain facts. The rest share the links. Circles allowed, except where noted.
+
+**A reading I missed:** our rules say "all of these, and none of those". One missing need settles the matter alone. That is the kind of rule Kauffman's group (2004) says never collapses. I cited the paper and still predicted a collapse at two to three links.
+
+| | New prediction | From | Fails if |
+|---|---|---|---|
+| R1 | In the fair world, 1% late unsettles at most 10% more, anywhere from 0.7 to 6 links | Kauffman | More, anywhere |
+| R2 | The collapse is real for another kind of rule: "one or the other, but not both". There, 1% late unsettles over half from 1.5 links, and under 10% at 0.7 | Derrida, Shmulevich | Either misses |
+| R3 | In the fair world at 1.2 links, #88's check, with its usual effort, settles at least 20 points less than one pass | Eichelberger | Less |
+
+R2 has no circles, so that what breaks is spreading and nothing else.
