@@ -1,0 +1,6 @@
+Friends · do both report recognizing the joke? (2, 2, 'Mara') None
+Telemetry · do region versions differ? (2, 2, 'East') (5, 5, 'East')
+Fictional warning · do display origin IDs differ? (1, 1, 'Mirror') None
+Grappling · grip before but not after? (2, 2, 'Side camera') (4, 4, 'Side camera')
+Vault · do corrected clock bits differ? None None
+Agreement · does the selected revision show acceptance? (3, 5, 'Register') None

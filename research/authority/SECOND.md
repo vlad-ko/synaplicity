@@ -1,0 +1,3 @@
+# Follow-up after the agreement case
+
+The fixed set was optimal yet its first choice made the worst path cost five instead of three. See adapt.py. Test this on a second 300 tables from the first three 8-digit hex groups of this commit, same generator and both outage policies. Compare exact adaptive worst cost with forcing the original first question then optimizing. Predict at least one strictly worse first question and at least one saving over fixed sets. Replay the chosen policy on every world and stable outage. Require no cost above fixed and no feasibility difference. The new holdout uses the same distribution. Do not count a timeout as infeasibility.

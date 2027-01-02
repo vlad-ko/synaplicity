@@ -1,0 +1,20 @@
+Friends · do both report recognizing the joke? 2 None {'status': 'open', 'ask': 'Mara', 'question': 'Did you recognize it?', 'subject': 'case', 'revision': 2, 'fixedCost': 2, 'toleratedOriginLosses': 0}
+one loss: []
+Telemetry · do region versions differ? 2 5 {'status': 'open', 'ask': 'East', 'question': 'New release?', 'subject': 'case', 'revision': 2, 'fixedCost': 2, 'toleratedOriginLosses': 0}
+one loss: ['Auditor', 'East', 'West']
+Fictional warning · do display origin IDs differ? 1 None {'status': 'open', 'ask': 'Mirror', 'question': 'Do origin IDs differ?', 'subject': 'case', 'revision': 2, 'fixedCost': 1, 'toleratedOriginLosses': 0}
+one loss: []
+Grappling · grip before but not after? 2 4 {'status': 'open', 'ask': 'Side camera', 'question': 'Grip before?', 'subject': 'case', 'revision': 2, 'fixedCost': 2, 'toleratedOriginLosses': 0}
+one loss: ['Replay', 'Side camera', 'End camera']
+Vault · do corrected clock bits differ? None None {'status': 'no guaranteed plan'}
+one loss: []
+Agreement · does the selected revision show acceptance? 5 None {'status': 'open', 'ask': 'Clerk', 'question': 'Does draft show acceptance?', 'subject': 'case', 'revision': 2, 'fixedCost': 5, 'toleratedOriginLosses': 0}
+one loss: []
+friends 0 {'status': 'settled', 'value': 0}
+friends 1 {'status': 'open', 'ask': 'Kit', 'question': 'Did you recognize it?', 'subject': 'case', 'revision': 2, 'fixedCost': 1, 'toleratedOriginLosses': 0}
+friends None {'status': 'no guaranteed plan'}
+expected failure: inaccurate authorized response misclassifies world 3
+4228893992 {'ordinary': 89, 'resilient': 22, 'visibility_plan': 99, 'unauthorized': 44, 'provider_plan': 32, 'false_resilience': 12, 'hidden': 38}
+2349346276 {'ordinary': 86, 'resilient': 19, 'visibility_plan': 98, 'unauthorized': 45, 'provider_plan': 30, 'false_resilience': 11, 'hidden': 35}
+1089624726 {'ordinary': 82, 'resilient': 16, 'visibility_plan': 98, 'unauthorized': 46, 'provider_plan': 24, 'false_resilience': 8, 'hidden': 42}
+pooled {'ordinary': 257, 'resilient': 57, 'visibility_plan': 295, 'unauthorized': 135, 'provider_plan': 86, 'false_resilience': 31, 'hidden': 115}
