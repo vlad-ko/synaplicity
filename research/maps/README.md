@@ -66,3 +66,25 @@ diff -u follow.txt repeat-follow.txt
 ```
 
 Compare the classification rows in first.txt. Timings will vary. Leave Python assertions enabled.
+
+## Exploratory cross-check with [#82](https://github.com/vlad-ko/synaplicity/pull/82)
+
+[Adapter](cross82.py) and [output](cross82.txt). Run from this directory with Python assertions enabled, z3-solver, python-sat and PYTHONPATH pointing to research/relations in #82 at a6cc2d44aae752c6733db767fd45323a0902c75d. The adapter uses the unchanged Question.ask_parts interface with two inequalities per interval. It uses R10's branch aggregation. It tests the arithmetic and leaves mapping choice to the caller.
+
+All 18 hand views agreed with R10. All 1,200 generated views agreed with exhaustive evaluation, including 252 contradictions. The forward counter omits early contradictions. No solver fallback fired. These fixtures alone do not test #82's exception solver or reproduce the 60,000-question study.
+
+### Missing exception, five ordered revisions
+
+Fictional policy. Eligibility supports renewal unless a notice is established. A separate signed confirmation can support renewal on its own. A peer derives billable from renewal. Compare caching any must indefinitely with replacing the active support at every revision, granting it only if renewal holds across the admitted notice completions.
+
+| Revision | Evidence | Sticky peer | Replacing peer |
+|---|---|---|---|
+| 1 | No notice visible, coverage incomplete | must | open |
+| 2 | Complete for the relevant window, no notice | must | must |
+| 3 | Late notice breaks coverage | must | open |
+| 4 | Notice withdrawn, coverage still incomplete | must | open |
+| 5 | Independent signed confirmation | must | must |
+
+The first peer's error combines two choices. It accepts a local default as established at revision 1, then retains stale support after revision 2. A visible exception removes this route. It does not prove the opposite. Blindly withholding all answers under incomplete coverage would miss revision 5.
+
+This is a simulated handoff with one binary exception and ordered replacement, no network. Completeness is supplied externally. The two policies differ in both coverage and invalidation. No claim about delivery order, overlapping gaps or recursive exceptions. Test each policy separately and include delayed duplicates before committing to a protocol.
