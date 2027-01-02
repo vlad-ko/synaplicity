@@ -1,0 +1,2 @@
+0 {'plans': 250, 'better': 15, 'skipping': 1410, 'optimal': 1381}
+1 {'plans': 54, 'better': 40, 'skipping': 662, 'optimal': 528}

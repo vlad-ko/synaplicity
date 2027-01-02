@@ -1,0 +1,2 @@
+0 {'plans': 250, 'cheaper': 16, 'first_miss': 11, 'fixed': 1413, 'optimal': 1381, 'forced': 1399}
+1 {'plans': 54, 'cheaper': 51, 'first_miss': 9, 'fixed': 724, 'optimal': 528, 'forced': 542}
